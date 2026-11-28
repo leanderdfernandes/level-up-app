@@ -84,15 +84,14 @@ function Faculty() {
 
 function Cell({ r, on, hand, onPress }) {
   const c = useTheme(), a = useRef(new Animated.Value(on ? 1 : 0)).current;
-  useEffect(() => { Animated.timing(a, { toValue: on ? 1 : 0, duration: 260, easing: EASE, useNativeDriver: false }).start(); }, [on]);
+  useEffect(() => { Animated.timing(a, { toValue: on ? 1 : 0, duration: 260, easing: EASE, useNativeDriver: true }).start(); }, [on]);
   return (
     <Pressable onPress={onPress} style={{ width: '15.2%', aspectRatio: 1 }}>
-      <Animated.View style={{ flex: 1, borderRadius: 12, alignItems: 'center', justifyContent: 'center', borderWidth: 1,
-        backgroundColor: a.interpolate({ inputRange: [0, 1], outputRange: [c.surface, c.greenZone] }), borderColor: a.interpolate({ inputRange: [0, 1], outputRange: [c.hair, c.greenTint] }),
-        transform: [{ scale: a.interpolate({ inputRange: [0, 0.5, 1], outputRange: [1, 1.08, 1] }) }] }}>
+      <View style={{ flex: 1, borderRadius: 12, borderWidth: 1, borderColor: on ? c.greenTint : c.hair, backgroundColor: c.surface, overflow: 'hidden', alignItems: 'center', justifyContent: 'center' }}>
+        <Animated.View style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: c.greenZone, opacity: a, transform: [{ scale: a.interpolate({ inputRange: [0, 1], outputRange: [0.6, 1] }) }] }} />
         <Txt w="m" size={14} color={on ? c.greenText : c.ink3}>{pad2(r)}</Txt>
         {hand ? <View style={{ position: 'absolute', top: 5, right: 5, width: 6, height: 6, borderRadius: 3, backgroundColor: c.caution }} /> : null}
-      </Animated.View>
+      </View>
     </Pressable>
   );
 }

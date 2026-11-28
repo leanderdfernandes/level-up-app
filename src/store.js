@@ -25,7 +25,7 @@ export function StoreProvider({ children }) {
     const next = fn(ref.current); ref.current = next; setSt(next);
     AsyncStorage.setItem(KEY, JSON.stringify(next)).catch(() => {});
   };
-  const reset = () => update(x => fresh(x.role));
+  const reset = () => update(x => ({ ...fresh(x.role), appearance: x.appearance }));
   return <Ctx.Provider value={{ st, update, reset, get: () => ref.current }}>{children}</Ctx.Provider>;
 }
 export const useStore = () => useContext(Ctx);

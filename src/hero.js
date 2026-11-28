@@ -25,7 +25,7 @@ export function HeroScreen({ id, glyph, small, title, sub, sticky, children }) {
     <View style={{ flex: 1, backgroundColor: c.canvas }}>
       {focused ? <StatusBar barStyle={lightBar || c.dark ? 'light-content' : 'dark-content'} /> : null}
       {/* the photo, behind everything: parallax up, stretch on pull-down */}
-      <Animated.View style={{ position: 'absolute', top: 0, left: 0, right: 0, height: H, transform: [
+      <Animated.View renderToHardwareTextureAndroid style={{ position: 'absolute', top: 0, left: 0, right: 0, height: H, transform: [
         { translateY: y.interpolate({ inputRange: [-H, 0, H], outputRange: [-H / 2, 0, -H * 0.45], extrapolateRight: 'clamp' }) },
         { scale: y.interpolate({ inputRange: [-H, 0], outputRange: [2, 1], extrapolateRight: 'clamp' }) }] }}>
         <Cover id={id} glyph={glyph} height={H} radius={0} />

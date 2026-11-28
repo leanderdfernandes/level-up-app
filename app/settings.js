@@ -5,7 +5,7 @@ import { router } from 'expo-router';
 import { COURSES, PHASE_LABEL, setCourse, useStore } from '../src/store';
 import { useTheme } from '../src/theme';
 import { H as HP, setHapticsEnabled } from '../src/haptics';
-import { Btn, Card, Icon, Nav, Row, Screen, Txt } from '../src/ui';
+import { Btn, Card, Icon, Nav, Row, Screen, Seg, Txt } from '../src/ui';
 
 const CLOCK = ['daybefore', 'before', 'class', 'ending', 'quiz', 'done'];
 
@@ -48,6 +48,13 @@ export default function Settings() {
           <View style={{ padding: 16, borderTopWidth: 1, borderColor: c.hair, gap: 8 }}>
             <Btn kind="outline" icon="restart-alt" title="Reset demo" onPress={doReset} />
             <Txt size={12} dim>Back to Fri 11 Sep before class, for both roles and both courses.</Txt>
+          </View>
+        </Group>
+        <Group title="Appearance">
+          <View style={{ padding: 16, gap: 10 }}>
+            <Txt w="m">Theme</Txt>
+            <Seg tabs={['System', 'Light', 'Dark']} value={{ system: 'System', light: 'Light', dark: 'Dark' }[st.appearance || 'system']} onChange={v => update(x => ({ ...x, appearance: v.toLowerCase() }))} />
+            <Txt size={12} dim>System follows your phone's dark mode.</Txt>
           </View>
         </Group>
         <Group title="Account">

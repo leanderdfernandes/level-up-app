@@ -1,7 +1,7 @@
 import React from 'react';
 import { View } from 'react-native';
 import { router } from 'expo-router';
-import { bank, COURSES, dayLabel, NEW_COURSE, useStore } from '../../src/store';
+import { bank, COURSES, dayLabel, NEW_COURSE, useStore, weekActivity } from '../../src/store';
 
 const nextClass = id => { const cur = COURSES[id].session; if (cur.isToday) return `today ${COURSES[id].time} · ${COURSES[id].room}`; const n = bank(id).plan.find(p => p.day > cur.day); return n ? `next class ${dayLabel(n.day)}, ${COURSES[id].time}` : 'term finished'; };
 import { useTheme } from '../../src/theme';
@@ -52,7 +52,7 @@ export default function Courses() {
   const tiles = [...Object.values(COURSES), { id: 'fluid', name: 'Fluid Mechanics', code: 'MEC-202', glyph: 'water-drop', dead: true }];
   return (
     <View style={{ flex: 1 }}>
-      <Nav back={false} title="Courses" small="Sem 3 · Jul–Nov 2026" />
+      <Nav back={false} title="Courses" small="Sem 3 · Jul–Nov 2026" right={<View style={{ marginRight: 12 }}><Pill tone="honey" icon="local-fire-department" text={`${weekActivity(Object.fromEntries(Object.entries(st.courses).map(([k, v]) => [k, v.s]))).filter(Boolean).length} days this week`} /></View>} />
       <Screen>
         <RevisionRow st={st} />
         <H>Your courses</H>

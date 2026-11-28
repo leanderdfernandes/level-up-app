@@ -31,7 +31,7 @@ function Node({ t, i, st, id, width }) {
   const fg = fac ? c.onGreen : c.onL[lvl];
   const free = Math.max(0, width - size), left = free * X[i % X.length], textLeft = left < free / 2;
   return (
-    <Animated.View style={{ height: size + 38, marginBottom: 4, opacity: pop, transform: [{ translateX: shake }] }}>
+    <Animated.View renderToHardwareTextureAndroid style={{ height: size + 38, marginBottom: 4, opacity: pop, transform: [{ translateX: shake }] }}>
       <Pressable onPress={tap} style={{ position: 'absolute', left, top: 22 }} hitSlop={8}>
         <Animated.View style={{ transform: [{ scale: pop.interpolate({ inputRange: [0, 1], outputRange: [0.4, 1] }) }] }}>
           {ring ? <View style={{ position: 'absolute', left: -6, top: -6, width: size + 12, height: size + 12, borderRadius: (size + 12) / 2, borderWidth: 3, borderColor: c.honey }} /> : null}

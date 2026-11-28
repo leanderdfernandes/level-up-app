@@ -115,11 +115,12 @@ export function Cover({ id, glyph = 'precision-manufacturing', height = 84, radi
   );
 }
 
-// A bar that fills when it mounts.
+// A bar that fills when it mounts (native-driven: scaleX from the left edge).
 export function Bar({ value, h = 8, delay = 0, color }) {
   const c = useTheme(), a = useRef(new Animated.Value(0)).current;
-  useEffect(() => { Animated.timing(a, { toValue: value, duration: 700, delay, easing: EASE, useNativeDriver: false }).start(); }, [value]);
-  return <View style={{ height: h, borderRadius: h, backgroundColor: c.sunken, overflow: 'hidden' }}><Animated.View style={{ width: a.interpolate({ inputRange: [0, 1], outputRange: ['0%', '100%'] }), height: h, borderRadius: h, backgroundColor: color || c.green }} /></View>;
+  useEffect(() => { Animated.timing(a, { toValue: 1, duration: 700, delay, easing: EASE, useNativeDriver: true }).start(); }, [value]);
+  return <View style={{ height: h, borderRadius: h, backgroundColor: c.sunken, overflow: 'hidden' }}>
+    <Animated.View style={{ width: `${Math.round(value * 100)}%`, height: h, borderRadius: h, backgroundColor: color || c.green, transformOrigin: 'left', transform: [{ scaleX: a }] }} /></View>;
 }
 
 // Class split: [mastered, proficient, developing, emerging, notenough]
@@ -159,7 +160,7 @@ export function Tabs({ tabs, value, onChange }) {
 export function Rise({ delay = 0, children, style, dy = 14 }) {
   const a = useRef(new Animated.Value(0)).current;
   useEffect(() => { Animated.timing(a, { toValue: 1, duration: 420, delay, easing: EASE, useNativeDriver: true }).start(); }, []);
-  return <Animated.View style={[style, { opacity: a, transform: [{ translateY: a.interpolate({ inputRange: [0, 1], outputRange: [dy, 0] }) }] }]}>{children}</Animated.View>;
+  return <Animated.View renderToHardwareTextureAndroid shouldRasterizeIOS style={[style, { opacity: a, transform: [{ translateY: a.interpolate({ inputRange: [0, 1], outputRange: [dy, 0] }) }] }]}>{children}</Animated.View>;
 }
 
 // Ring that closes to `value` (0..1) while the centre counts up to `count`. onClose fires as it lands.
@@ -197,7 +198,7 @@ export function BeeFlight({ width = 340, height = 110, delay = 150, duration = 1
     <View style={{ width, height, alignSelf: 'center' }} pointerEvents="none">
       {pts.slice(0, -2).map((p, i) => <Animated.View key={i} style={{ position: 'absolute', left: p.x, top: p.y, width: 5, height: 5, borderRadius: 3, backgroundColor: c.honey,
         opacity: a.interpolate({ inputRange: [Math.max(0, ins[i] - 0.001), ins[i] + 0.04], outputRange: [0, 0.9], extrapolate: 'clamp' }) }} />)}
-      <Animated.Image source={BEE} style={{ position: 'absolute', width: 56, height: 50, left: -28, top: -25,
+      <Animated.Image source={BEE} renderToHardwareTextureAndroid style={{ position: 'absolute', width: 56, height: 50, left: -28, top: -25,
         transform: [{ translateX: a.interpolate({ inputRange: ins, outputRange: pts.map(p => p.x + 8) }) }, { translateY: a.interpolate({ inputRange: ins, outputRange: pts.map(p => p.y) }) },
           { rotate: a.interpolate({ inputRange: [0, 0.85, 1], outputRange: ['-18deg', '6deg', '0deg'] }) }, { scale: a.interpolate({ inputRange: [0, 0.2, 1], outputRange: [0.6, 1, 1] }) }] }} />
     </View>

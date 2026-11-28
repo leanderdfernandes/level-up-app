@@ -13,6 +13,15 @@ import { Bar, Btn, EASE, Icon, Nav, Pill, Row, Txt } from '../src/ui';
 
 const strip = ({ key, solution, ...rest }) => rest; // the renderer never sees the answer
 const RIGHT = ['Right', 'Nice', 'Spot on'];
+// For "Before you go": what she answered vs the answer, in plain words (choice and number formats; others say "see why").
+const plain = h => String(h || '').replace(/<[^>]+>/g, ' ').replace(/\[\[\w+\]\]/g, '___').replace(/\s+/g, ' ').trim();
+function explain(item, key, resp) {
+  const opt = id => plain(item.ask?.options?.find(o => o.id === id)?.html);
+  const stem = plain(item.stem).slice(0, 70);
+  if (item.ask?.type === 'choice' && !item.ask.multi && !item.ask.reason) return { stem, mine: resp ? opt(resp) : 'No answer', right: opt(key.answer) };
+  if (item.ask?.type === 'number') return { stem, mine: resp?.v != null && resp.v !== '' ? `${resp.v} ${resp.unit || ''}`.trim() : 'No answer', right: `${key.answer} ${key.unit || ''}`.trim() };
+  return { stem, mine: null, right: plain(item.solution?.html).slice(0, 90) };
+}
 
 export default function Quiz() {
   const { get, update } = useStore(), c = useTheme(), ins = useSafeAreaInsets();
@@ -46,7 +55,7 @@ export default function Quiz() {
     res.ok ? H.right() : res.score > 0 ? H.nearly() : H.wrong();
     setCourse(update, id, co => ({ ...co, s: E.record(ix, co.s, item, res, { mode: mode === 'revision' ? 'recheck' : mode === 'class' ? 'quiz' : mode, why: cur.why }).state }));
     setDone(res);
-    setAnswers(a => [...a, { id, item: item.id, kc: item.kc, ok: res.ok, routed: cur.routed, topic: cur.topic ?? ix.kcs[item.kc].topic }]);
+    setAnswers(a => [...a, { id, item: item.id, kc: item.kc, ok: res.ok, routed: cur.routed, topic: cur.topic ?? ix.kcs[item.kc].topic, ...(res.ok ? {} : explain(item, key, resp)) }]);
     banner.setValue(0); Animated.timing(banner, { toValue: 1, duration: 320, easing: EASE, useNativeDriver: true }).start();
   };
 
@@ -56,7 +65,7 @@ export default function Quiz() {
       const co = st.courses[id0], s = co.s, score = answers.filter(a => a.ok).length;
       const byTopic = COURSES[id0].quizTopics.map(n => { const a = answers.filter(x => x.topic === n); return { n, right: a.filter(x => x.ok).length, of: a.length }; });
       const ups = ix.topics.filter(t => E.topicState(s, t.n).shown > (co.start[t.n] ?? 0)).length;
-      setCourse(update, id0, x => ({ ...x, stu: { ...x.stu, phase: 'done', quiz: { score, total, byTopic, ups } } }));
+      setCourse(update, id0, x => ({ ...x, stu: { ...x.stu, phase: 'done', quiz: { score, total, byTopic, ups, missed: answers.map((a, i) => ({ ...a, q: i + 1 })).filter(a => !a.ok).map(({ q, stem, mine, right }) => ({ q, stem, mine, right })) } } }));
       return router.replace({ pathname: '/levelup', params: { c: id0 } });
     }
     if (mode === 'revision') {
@@ -97,7 +106,7 @@ export default function Quiz() {
       <Animated.View style={{ padding: 16, paddingBottom: 16 + ins.bottom, gap: 10, backgroundColor: done ? (done.ok ? c.greenZone : c.cautionBg) : c.canvas, borderTopWidth: done ? 0 : 1, borderColor: c.hair,
         transform: [{ translateY: done ? banner.interpolate({ inputRange: [0, 1], outputRange: [40, 0] }) : 0 }] }}>
         {done ? <Row gap={8}><Icon name={done.ok ? 'check-circle' : 'info'} size={24} color={done.ok ? c.greenText : c.caution} /><Txt w="s" size={19} color={done.ok ? c.greenText : c.caution}>{word}</Txt></Row> : null}
-        {done ? <Btn title={answers.length < total ? 'Continue' : mode === 'class' ? 'See your levels' : 'Done'} onPress={next} />
+        {done ? <Btn title={answers.length < total ? 'Continue' : mode === 'class' ? 'Finish quiz' : 'Done'} onPress={next} />
           : <Btn title="Check answer" disabled={!ready} onPress={submit} />}
       </Animated.View>
     </View>

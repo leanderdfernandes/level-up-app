@@ -8,7 +8,7 @@ import Svg, { Path } from 'react-native-svg';
 import { COURSES, levelOf, topicName, useStore } from '../src/store';
 import { useTheme, F, LEVEL_NAMES } from '../src/theme';
 import { play } from '../src/haptics';
-import { Btn, EASE, Icon, POP, Row, Txt } from '../src/ui';
+import { BeeFlight, Btn, EASE, Icon, POP, Row, Txt } from '../src/ui';
 
 const S0 = 1380, GAP = 340;
 const NAME = l => (l === 0 ? 'New' : LEVEL_NAMES[l]);
@@ -40,14 +40,14 @@ export default function LevelUp() {
       ...rv.flatMap((r, i) => { const S = S0 + i * GAP, up = rows[i].to !== rows[i].from; return up ? [
         t(r.out, 1, 260, S, Easing.in(Easing.quad)),
         t(r.in, 1, 420, S + 60, POP),
-        t(r.bar, 1, 600, S + 40, Easing.bezier(0.2, 0.9, 0.3, 1.05), false),
+        t(r.bar, 1, 600, S + 40, Easing.bezier(0.2, 0.9, 0.3, 1.05)),
         Animated.sequence([Animated.delay(S + 260), t(r.pop, 1, 180, 0, POP), t(r.pop, 0, 220, 0)]),
-        Animated.sequence([Animated.delay(S), t(r.wash, 1, 200, 0, EASE, false), t(r.wash, 0, 700, 300, EASE, false)]),
+        Animated.sequence([Animated.delay(S), t(r.wash, 1, 200, 0, EASE), t(r.wash, 0, 700, 300, EASE)]),
       ] : []; }),
       t(end, 1, 360, S0 + rows.length * GAP + 300),
     ]).start();
     const ups = rows.map((r, i) => [r, i]).filter(([r]) => r.to !== r.from);
-    return play([[680, 'win'], ...ups.slice(-3).map(([, i], k, arr) => [S0 + i * GAP + 260, ['rise1', 'rise2', 'rise3'][k + 3 - arr.length]])]);
+    return play([[720, 'win'], ...ups.slice(-3).map(([, i], k, arr) => [S0 + i * GAP + 260 + 180, ['rise1', 'rise2', 'rise3'][k + 3 - arr.length]])]); // each on its frame: tick squash, then each chip's peak
   }, []);
 
   const pct = l => [0, 25, 50, 75, 100][l];
@@ -55,8 +55,10 @@ export default function LevelUp() {
   return (
     <View style={{ flex: 1, backgroundColor: c.canvas, paddingTop: ins.top + 8, paddingHorizontal: 16, paddingBottom: ins.bottom + 16 }}>
       <Pressable onPress={back} hitSlop={10} style={{ width: 44, height: 44, justifyContent: 'center' }}><Icon name="close" /></Pressable>
+      {/* the Hive bee flies the arc and lands by the wordmark as the tick squashes */}
+      <View style={{ position: 'absolute', top: ins.top + 20, left: 0, right: 0, alignItems: 'center' }} pointerEvents="none"><BeeFlight width={330} height={92} delay={60} duration={900} /></View>
       {/* wordmark: Le ✓ el-Up */}
-      <View style={{ height: 96, alignItems: 'center', justifyContent: 'center' }}>
+      <View style={{ height: 96, alignItems: 'center', justifyContent: 'center', marginTop: 24 }}>
         <Row gap={0}>
           <Animated.Text style={{ fontFamily: F.s, fontSize: 30, color: c.green, opacity: word, transform: [{ translateX: word.interpolate({ inputRange: [0, 1], outputRange: [16, 0] }) }] }}>Le</Animated.Text>
           <Animated.View style={{ width: 30, height: 30, marginHorizontal: -1, transform: [
@@ -69,12 +71,12 @@ export default function LevelUp() {
           <Animated.Text style={{ fontFamily: F.s, fontSize: 30, color: c.green, opacity: word, transform: [{ translateX: word.interpolate({ inputRange: [0, 1], outputRange: [-16, 0] }) }] }}>el-Up</Animated.Text>
         </Row>
       </View>
-      <Animated.View style={{ alignItems: 'center', opacity: head, transform: [{ translateY: head.interpolate({ inputRange: [0, 1], outputRange: [10, 0] }) }] }}>
+      <Animated.View renderToHardwareTextureAndroid style={{ alignItems: 'center', opacity: head, transform: [{ translateY: head.interpolate({ inputRange: [0, 1], outputRange: [10, 0] }) }] }}>
         <Txt w="s" size={28} style={{ lineHeight: 34 }}>{rows.some(r => r.to > r.from) ? 'Nice work, Riya' : 'Keep going, Riya'}</Txt>
         <Txt dim style={{ marginTop: 4 }}>Your levels after {cfg.session.isToday ? 'today' : cfg.session.label}’s quiz</Txt>
       </Animated.View>
 
-      <Animated.View style={{ marginTop: 24, backgroundColor: c.surface, borderRadius: 16, borderWidth: 1, borderColor: c.hair, paddingHorizontal: 14, overflow: 'hidden',
+      <Animated.View renderToHardwareTextureAndroid style={{ marginTop: 24, backgroundColor: c.surface, borderRadius: 16, borderWidth: 1, borderColor: c.hair, paddingHorizontal: 14, overflow: 'hidden',
         opacity: card, transform: [{ translateY: card.interpolate({ inputRange: [0, 1], outputRange: [24, 0] }) }] }}>
         {rows.map((r, i) => {
           const v = rv[i], up = r.to !== r.from, cap = r.to > r.from ? (r.from ? `Up from ${NAME(r.from)}` : 'First level') : r.to ? `Holding at ${NAME(r.to)}` : 'Not enough answers yet';
@@ -102,8 +104,8 @@ export default function LevelUp() {
               </Row>
               <View style={{ height: 8, flexDirection: 'row', gap: 2, borderRadius: 999, overflow: 'hidden' }}>
                 {[0, 1, 2, 3].map(k => <View key={k} style={{ flex: 1, backgroundColor: r.to === 0 ? c.sunken : c.sunken }} />)}
-                <Animated.View style={{ position: 'absolute', left: 0, top: 0, bottom: 0, backgroundColor: r.to >= 3 ? c.green : r.to ? c.l[r.to] : 'transparent',
-                  width: up ? v.bar.interpolate({ inputRange: [0, 1], outputRange: [`${pct(r.from)}%`, `${pct(r.to)}%`] }) : `${pct(r.to)}%` }} />
+                <Animated.View style={{ position: 'absolute', left: 0, top: 0, bottom: 0, backgroundColor: r.to >= 3 ? c.green : r.to ? c.greenTint : 'transparent',
+                  width: `${pct(r.to)}%`, transformOrigin: 'left', transform: [{ scaleX: up && r.to ? v.bar.interpolate({ inputRange: [0, 1], outputRange: [pct(r.from) / pct(r.to), 1] }) : 1 }] }} />
                 {[1, 2, 3].map(k => <View key={k} style={{ position: 'absolute', left: `${k * 25}%`, top: 0, bottom: 0, width: 2, backgroundColor: c.surface }} />)}
               </View>
             </View>

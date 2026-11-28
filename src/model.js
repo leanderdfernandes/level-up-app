@@ -132,3 +132,9 @@ export function studentState(id, roll) {
 }
 const STORY_ATT = { 23: 84, 38: 68, 11: 74, 4: 71 };
 export const attendanceOf = roll => STORY_ATT[roll] ?? 76 + (hash(roll + 5) % 22);
+
+// Streak: the days this week (Mon–Sun) with any answer in any course, straight from the engine's answer log.
+export function weekActivity(states) {
+  const mon = TODAY - (TODAY % 7);
+  return Array.from({ length: 7 }, (_, i) => Object.values(states).some(s => s.answers.some(a => a.day === mon + i)));
+}
