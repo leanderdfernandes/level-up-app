@@ -37,9 +37,12 @@ export function HeroScreen({ id, glyph, small, title, sub, sticky, children }) {
         <View style={{ paddingTop: H - 20 }}>
           {/* the page rises over the photo with a rounded top */}
           <View style={{ backgroundColor: c.canvas, borderTopLeftRadius: 20, borderTopRightRadius: 20, paddingHorizontal: 16, paddingTop: 18, paddingBottom: 4 }}>
-            {small ? <Txt size={12} dim>{small}</Txt> : null}
-            <Txt w="s" size={26} style={{ lineHeight: 32 }}>{title}</Txt>
-            {sub ? <Txt size={13} dim>{sub}</Txt> : null}
+            {/* the big title hands over to the bar's title: it fades before it can slide under the bar */}
+            <Animated.View renderToHardwareTextureAndroid style={{ opacity: y.interpolate({ inputRange: [fade - 110, fade - 40], outputRange: [1, 0], extrapolate: 'clamp' }) }}>
+              {small ? <Txt size={12} dim>{small}</Txt> : null}
+              <Txt w="s" size={26} style={{ lineHeight: 32 }}>{title}</Txt>
+              {sub ? <Txt size={13} dim>{sub}</Txt> : null}
+            </Animated.View>
           </View>
         </View>
         {sticky ? <View onLayout={e => setTabsY(e.nativeEvent.layout.y)} style={{ backgroundColor: c.canvas }}>{sticky}</View> : null}
