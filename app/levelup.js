@@ -8,7 +8,7 @@ import Svg, { Path } from 'react-native-svg';
 import { COURSES, levelOf, topicName, useStore } from '../src/store';
 import { useTheme, F, LEVEL_NAMES } from '../src/theme';
 import { play } from '../src/haptics';
-import { BeeFlight, Btn, EASE, Icon, POP, Row, Txt } from '../src/ui';
+import { Btn, EASE, Icon, POP, Row, Txt } from '../src/ui';
 
 const S0 = 1380, GAP = 340;
 const NAME = l => (l === 0 ? 'New' : LEVEL_NAMES[l]);
@@ -55,10 +55,8 @@ export default function LevelUp() {
   return (
     <View style={{ flex: 1, backgroundColor: c.canvas, paddingTop: ins.top + 8, paddingHorizontal: 16, paddingBottom: ins.bottom + 16 }}>
       <Pressable onPress={back} hitSlop={10} style={{ width: 44, height: 44, justifyContent: 'center' }}><Icon name="close" /></Pressable>
-      {/* the Hive bee flies the arc and lands by the wordmark as the tick squashes */}
-      <View style={{ position: 'absolute', top: ins.top + 20, left: 0, right: 0, alignItems: 'center' }} pointerEvents="none"><BeeFlight width={330} height={92} delay={60} duration={900} /></View>
       {/* wordmark: Le ✓ el-Up */}
-      <View style={{ height: 96, alignItems: 'center', justifyContent: 'center', marginTop: 24 }}>
+      <View style={{ height: 96, alignItems: 'center', justifyContent: 'center' }}>
         <Row gap={0}>
           <Animated.Text style={{ fontFamily: F.s, fontSize: 30, color: c.green, opacity: word, transform: [{ translateX: word.interpolate({ inputRange: [0, 1], outputRange: [16, 0] }) }] }}>Le</Animated.Text>
           <Animated.View style={{ width: 30, height: 30, marginHorizontal: -1, transform: [

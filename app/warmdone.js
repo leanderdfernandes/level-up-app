@@ -13,7 +13,7 @@ export default function WarmDone() {
   const r = +right, n = +of || 1;
   useEffect(() => { const t = setTimeout(() => (r / n >= 0.5 ? HP.win() : null), 1000); return () => clearTimeout(t); }, []);
   return (
-    <Screen footer={<Btn title="Done" onPress={() => router.back()} />}>
+    <Screen footer={<Btn title="Back to schedule" onPress={() => router.dismissTo({ pathname: '/course', params: { c: id, tab: 'Schedule' } })} />}>
       <View style={{ alignItems: 'center', gap: 8, marginTop: 40 }}>
         <Ring value={r / n} count={r} sub={`of ${n} right`} size={170} delay={150} duration={800} />
         <Rise delay={850}><Txt w="s" size={24}>{r === n ? "You're ready" : 'Check done'}</Txt></Rise>

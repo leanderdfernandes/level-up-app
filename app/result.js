@@ -6,7 +6,7 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { bank, COURSES, current, dayLabel, E, levelOf, topicName, useStore, weekActivity } from '../src/store';
 import { useTheme, F, LEVEL_NAMES } from '../src/theme';
 import { H as HP, play } from '../src/haptics';
-import { Bar, Btn, Card, EASE, Icon, LevelChip, POP, Ring, Row, Rise, Screen, Txt } from '../src/ui';
+import { Bar, BeeFlight, Btn, Card, EASE, Icon, LevelChip, POP, Ring, Row, Rise, Screen, Txt } from '../src/ui';
 
 export default function Result() {
   const { st } = useStore(), c = useTheme(), { c: id = 'mec' } = useLocalSearchParams();
@@ -73,6 +73,7 @@ function Before({ st, id, q }) {
   const c = useTheme(), co = st.courses[id], [clear, setClear] = useState(null), [doubt, setDoubt] = useState(''), [sent, setSent] = useState(false), [anon, setAnon] = useState(false), [why, setWhy] = useState(true);
   const tn = COURSES[id].quizTopics[0], l = levelOf(co.s, tn), t = E.topicState(co.s, tn);
   return <>
+    <View style={{ marginTop: -36, marginBottom: -24 }} pointerEvents="none"><BeeFlight width={320} height={80} delay={200} /></View>
     <Txt w="s" size={32} style={{ lineHeight: 40 }}>Before you go</Txt>
     <Rise><Card>
       <Txt w="m">Was today's class clear?</Txt>
