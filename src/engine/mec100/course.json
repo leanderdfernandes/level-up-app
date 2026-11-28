@@ -1,0 +1,1390 @@
+{
+ "schema": "levelup.course/1",
+ "code": "MEC-100",
+ "title": "Fundamentals of Mechanical Engineering",
+ "programme": "B.E. Mechanical Engineering",
+ "semester": "I",
+ "credits": 3,
+ "hours": 45,
+ "ay": "2024-25",
+ "coOriginal": [
+  {
+   "id": "CO1",
+   "text": "Understand the principles of static equilibrium for rigid bodies, beams, theory of friction, centroid and moment of inertia of plane areas, D’Alembert’s principle, laws of thermodynamics, heat and work concept and manufacturing processes."
+  },
+  {
+   "id": "CO2",
+   "text": "Comprehend the principles of static equilibrium … (same content as CO1)."
+  },
+  {
+   "id": "CO3",
+   "text": "Analyze the rigid bodies, beams, moment of inertia and centroid for plane composite areas, rigid body kinetic forces using D’Alembert’s principle, thermodynamic properties and processes and manufacturing processes."
+  },
+  {
+   "id": "CO4",
+   "text": "Evaluate the forces in rigid bodies and beams in static equilibrium, moment of inertia for composite plane areas, D’Alembert’s principle for rigid body kinetics, heat and work of thermodynamic processes, and specify manufacturing processes."
+  }
+ ],
+ "coIssues": [
+  "Each CO spans the whole syllabus, so no question maps to one CO by content.",
+  "“Understand” and “Comprehend” are the same Bloom level (BTL 2); CO1 and CO2 cannot be told apart.",
+  "Verbs like “understand” are not observable; NBA asks for an action a question can test, with a condition and a level."
+ ],
+ "cos": [
+  {
+   "id": "CO1",
+   "btl": [
+    3
+   ],
+   "verb": "Resolve",
+   "text": "Resolve and combine coplanar force systems to find their resultant and its moment about a point.",
+   "topics": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "CO2",
+   "btl": [
+    3
+   ],
+   "verb": "Apply",
+   "text": "Apply the conditions of equilibrium, using free body diagrams and Lami’s theorem, to find support reactions of determinate beams and forces in friction problems (inclined plane, ladder, wedge).",
+   "topics": [
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
+   ]
+  },
+  {
+   "id": "CO3",
+   "btl": [
+    3
+   ],
+   "verb": "Calculate",
+   "text": "Calculate the centroid and moment of inertia of composite plane areas using the parallel and perpendicular axis theorems.",
+   "topics": [
+    15,
+    16,
+    17,
+    18,
+    19
+   ]
+  },
+  {
+   "id": "CO4",
+   "btl": [
+    3
+   ],
+   "verb": "Solve",
+   "text": "Solve rigid-body kinetics problems using the work–energy principle, impulse–momentum and D’Alembert’s principle.",
+   "topics": [
+    20,
+    21,
+    22
+   ]
+  },
+  {
+   "id": "CO5",
+   "btl": [
+    3
+   ],
+   "verb": "Apply",
+   "text": "Apply the ideas of system, property and path function and the zeroth, first and second laws to calculate displacement work, heat and energy change in simple thermodynamic processes.",
+   "topics": [
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32
+   ]
+  },
+  {
+   "id": "CO6",
+   "btl": [
+    5
+   ],
+   "verb": "Select",
+   "text": "Select, with reasons, a suitable manufacturing process and machine tool (cutting, joining, casting, forging, sheet metal, CNC, FDM) for a given component.",
+   "topics": [
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41
+   ]
+  }
+ ],
+ "school": [
+  {
+   "id": "S1",
+   "name": "Vectors (school physics)",
+   "kt": "C",
+   "cl": 2,
+   "pre": []
+  },
+  {
+   "id": "S2",
+   "name": "Newton’s laws (school physics)",
+   "kt": "C",
+   "cl": 2,
+   "pre": []
+  },
+  {
+   "id": "S3",
+   "name": "Trigonometry: sin, cos, tan",
+   "kt": "P",
+   "cl": 3,
+   "pre": []
+  },
+  {
+   "id": "S4",
+   "name": "Units and simple algebra",
+   "kt": "P",
+   "cl": 3,
+   "pre": []
+  },
+  {
+   "id": "S5",
+   "name": "Heat and temperature (school physics)",
+   "kt": "C",
+   "cl": 2,
+   "pre": []
+  },
+  {
+   "id": "S6",
+   "name": "Areas of simple shapes",
+   "kt": "P",
+   "cl": 3,
+   "pre": []
+  }
+ ],
+ "units": [
+  {
+   "n": 1,
+   "name": "Basic concepts, equilibrium and friction",
+   "hours": 14,
+   "topics": [
+    {
+     "n": 1,
+     "name": "Rigid body and laws of motion",
+     "co": "CO1",
+     "kcs": [
+      {
+       "id": "K1.1",
+       "name": "Rigid body idealisation",
+       "kt": "C",
+       "cl": 2,
+       "pre": [
+        "S2"
+       ]
+      },
+      {
+       "id": "K1.2",
+       "name": "Newton’s laws applied to a body",
+       "kt": "C",
+       "cl": 3,
+       "pre": [
+        "S2"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "name": "Force systems and transmissibility",
+     "co": "CO1",
+     "kcs": [
+      {
+       "id": "K2.1",
+       "name": "Force as a vector",
+       "kt": "F",
+       "cl": 1,
+       "pre": [
+        "S1"
+       ]
+      },
+      {
+       "id": "K2.2",
+       "name": "Principle of transmissibility",
+       "kt": "C",
+       "cl": 2,
+       "pre": [
+        "K2.1",
+        "K1.1"
+       ]
+      },
+      {
+       "id": "K2.3",
+       "name": "Classifying force systems",
+       "kt": "C",
+       "cl": 2,
+       "pre": [
+        "K2.1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "name": "Concurrent and non-concurrent forces",
+     "co": "CO1",
+     "kcs": [
+      {
+       "id": "K3.1",
+       "name": "Concurrent vs non-concurrent",
+       "kt": "C",
+       "cl": 2,
+       "pre": [
+        "K2.3"
+       ]
+      },
+      {
+       "id": "K3.2",
+       "name": "Resultant of collinear forces",
+       "kt": "P",
+       "cl": 3,
+       "pre": [
+        "K2.1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "name": "Composition and resolution",
+     "co": "CO1",
+     "kcs": [
+      {
+       "id": "K4.1",
+       "name": "Vector resolution",
+       "kt": "P",
+       "cl": 3,
+       "pre": [
+        "S1",
+        "S3"
+       ],
+       "threshold": true
+      },
+      {
+       "id": "K4.2",
+       "name": "Resultant by components",
+       "kt": "P",
+       "cl": 3,
+       "pre": [
+        "K4.1"
+       ]
+      },
+      {
+       "id": "K4.3",
+       "name": "Direction of the resultant",
+       "kt": "P",
+       "cl": 3,
+       "pre": [
+        "K4.2"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "name": "Moment of a force and principle of moments",
+     "co": "CO1",
+     "kcs": [
+      {
+       "id": "K5.1",
+       "name": "Moment arm",
+       "kt": "C",
+       "cl": 3,
+       "pre": [
+        "K4.1"
+       ],
+       "threshold": true
+      },
+      {
+       "id": "K5.2",
+       "name": "Principle of moments (Varignon)",
+       "kt": "P",
+       "cl": 3,
+       "pre": [
+        "K5.1"
+       ]
+      },
+      {
+       "id": "K5.3",
+       "name": "Couple",
+       "kt": "C",
+       "cl": 2,
+       "pre": [
+        "K5.1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 6,
+     "name": "Resultant of force systems",
+     "co": "CO1",
+     "kcs": [
+      {
+       "id": "K6.1",
+       "name": "Resultant of parallel forces and its position",
+       "kt": "P",
+       "cl": 3,
+       "pre": [
+        "K5.2",
+        "K3.2"
+       ]
+      },
+      {
+       "id": "K6.2",
+       "name": "Resultant of a general coplanar system",
+       "kt": "P",
+       "cl": 4,
+       "pre": [
+        "K4.2",
+        "K6.1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 7,
+     "name": "Equilibrium and Lami’s theorem",
+     "co": "CO2",
+     "kcs": [
+      {
+       "id": "K7.1",
+       "name": "Conditions of equilibrium",
+       "kt": "C",
+       "cl": 2,
+       "pre": [
+        "K4.2",
+        "K5.2"
+       ]
+      },
+      {
+       "id": "K7.2",
+       "name": "Lami’s theorem",
+       "kt": "P",
+       "cl": 3,
+       "pre": [
+        "K7.1"
+       ]
+      },
+      {
+       "id": "K7.3",
+       "name": "When Lami’s theorem applies",
+       "kt": "C",
+       "cl": 4,
+       "pre": [
+        "K7.2",
+        "K3.1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 8,
+     "name": "Free body diagrams",
+     "co": "CO2",
+     "kcs": [
+      {
+       "id": "K8.1",
+       "name": "Drawing an FBD",
+       "kt": "P",
+       "cl": 3,
+       "pre": [
+        "K7.1",
+        "K1.2"
+       ],
+       "threshold": true
+      },
+      {
+       "id": "K8.2",
+       "name": "Reaction directions at contacts",
+       "kt": "C",
+       "cl": 2,
+       "pre": [
+        "K8.1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 9,
+     "name": "Types of beams, loads and supports",
+     "co": "CO2",
+     "kcs": [
+      {
+       "id": "K9.1",
+       "name": "Support types and their reactions",
+       "kt": "F",
+       "cl": 1,
+       "pre": [
+        "K8.2"
+       ]
+      },
+      {
+       "id": "K9.2",
+       "name": "Types of beams",
+       "kt": "F",
+       "cl": 1,
+       "pre": []
+      },
+      {
+       "id": "K9.3",
+       "name": "UDL as an equivalent point load",
+       "kt": "P",
+       "cl": 3,
+       "pre": [
+        "K6.1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 10,
+     "name": "Support reactions",
+     "co": "CO2",
+     "kcs": [
+      {
+       "id": "K10.1",
+       "name": "Support reactions",
+       "kt": "P",
+       "cl": 3,
+       "pre": [
+        "K9.1",
+        "K7.1",
+        "K5.2"
+       ]
+      },
+      {
+       "id": "K10.2",
+       "name": "Reactions with UDL, overhang or cantilever",
+       "kt": "P",
+       "cl": 4,
+       "pre": [
+        "K10.1",
+        "K9.3"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 11,
+     "name": "Laws of friction",
+     "co": "CO2",
+     "kcs": [
+      {
+       "id": "K11.1",
+       "name": "Limiting friction",
+       "kt": "C",
+       "cl": 3,
+       "pre": [
+        "K8.1"
+       ],
+       "threshold": true
+      },
+      {
+       "id": "K11.2",
+       "name": "Friction and contact area",
+       "kt": "C",
+       "cl": 2,
+       "pre": []
+      },
+      {
+       "id": "K11.3",
+       "name": "Static vs kinetic friction",
+       "kt": "C",
+       "cl": 2,
+       "pre": [
+        "K11.1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 12,
+     "name": "Angle of friction and repose",
+     "co": "CO2",
+     "kcs": [
+      {
+       "id": "K12.1",
+       "name": "Angle of repose",
+       "kt": "P",
+       "cl": 3,
+       "pre": [
+        "K11.1",
+        "K4.1"
+       ]
+      },
+      {
+       "id": "K12.2",
+       "name": "Block on an inclined plane",
+       "kt": "P",
+       "cl": 4,
+       "pre": [
+        "K12.1",
+        "K8.1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 13,
+     "name": "Ladder friction",
+     "co": "CO2",
+     "kcs": [
+      {
+       "id": "K13.1",
+       "name": "Ladder FBD",
+       "kt": "C",
+       "cl": 3,
+       "pre": [
+        "K8.1",
+        "K11.1"
+       ]
+      },
+      {
+       "id": "K13.2",
+       "name": "Ladder in limiting equilibrium",
+       "kt": "P",
+       "cl": 4,
+       "pre": [
+        "K13.1",
+        "K7.1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 14,
+     "name": "Wedge friction",
+     "co": "CO2",
+     "kcs": [
+      {
+       "id": "K14.1",
+       "name": "Wedge FBD and friction directions",
+       "kt": "C",
+       "cl": 3,
+       "pre": [
+        "K8.1",
+        "K11.1"
+       ]
+      },
+      {
+       "id": "K14.2",
+       "name": "Force on a wedge",
+       "kt": "P",
+       "cl": 4,
+       "pre": [
+        "K14.1",
+        "K7.2"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "name": "Centroid, moment of inertia, kinetics of rigid bodies",
+   "hours": 10,
+   "topics": [
+    {
+     "n": 15,
+     "name": "Centroid",
+     "co": "CO3",
+     "kcs": [
+      {
+       "id": "K15.1",
+       "name": "Centroid of a plane area",
+       "kt": "F",
+       "cl": 1,
+       "pre": [
+        "S6"
+       ]
+      },
+      {
+       "id": "K15.2",
+       "name": "Centroid of a composite area",
+       "kt": "P",
+       "cl": 3,
+       "pre": [
+        "K15.1",
+        "K5.2"
+       ]
+      },
+      {
+       "id": "K15.3",
+       "name": "Using symmetry",
+       "kt": "C",
+       "cl": 2,
+       "pre": [
+        "K15.1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 16,
+     "name": "Second moment of area and radius of gyration",
+     "co": "CO3",
+     "kcs": [
+      {
+       "id": "K16.1",
+       "name": "Second moment of area",
+       "kt": "P",
+       "cl": 3,
+       "pre": [
+        "K15.1"
+       ]
+      },
+      {
+       "id": "K16.2",
+       "name": "Radius of gyration",
+       "kt": "P",
+       "cl": 3,
+       "pre": [
+        "K16.1"
+       ]
+      },
+      {
+       "id": "K16.3",
+       "name": "Why depth matters more than width",
+       "kt": "C",
+       "cl": 2,
+       "pre": [
+        "K16.1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 17,
+     "name": "Parallel and perpendicular axes theorems",
+     "co": "CO3",
+     "kcs": [
+      {
+       "id": "K17.1",
+       "name": "Parallel-axis theorem",
+       "kt": "P",
+       "cl": 3,
+       "pre": [
+        "K16.1",
+        "K15.1"
+       ],
+       "threshold": true
+      },
+      {
+       "id": "K17.2",
+       "name": "Perpendicular-axis theorem",
+       "kt": "C",
+       "cl": 2,
+       "pre": [
+        "K16.1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 18,
+     "name": "Polar moment of inertia",
+     "co": "CO3",
+     "kcs": [
+      {
+       "id": "K18.1",
+       "name": "Polar moment of inertia",
+       "kt": "P",
+       "cl": 3,
+       "pre": [
+        "K17.2"
+       ]
+      },
+      {
+       "id": "K18.2",
+       "name": "Polar moment of a circular section",
+       "kt": "P",
+       "cl": 3,
+       "pre": [
+        "K18.1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 19,
+     "name": "Composite sections",
+     "co": "CO3",
+     "kcs": [
+      {
+       "id": "K19.1",
+       "name": "Moment of inertia of a composite section",
+       "kt": "P",
+       "cl": 4,
+       "pre": [
+        "K17.1",
+        "K15.2"
+       ]
+      },
+      {
+       "id": "K19.2",
+       "name": "Choosing the reference axis",
+       "kt": "C",
+       "cl": 4,
+       "pre": [
+        "K19.1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 20,
+     "name": "Work–energy principle",
+     "co": "CO4",
+     "kcs": [
+      {
+       "id": "K20.1",
+       "name": "Work done by a force",
+       "kt": "P",
+       "cl": 3,
+       "pre": [
+        "K4.1"
+       ]
+      },
+      {
+       "id": "K20.2",
+       "name": "Work–energy principle",
+       "kt": "P",
+       "cl": 3,
+       "pre": [
+        "K20.1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 21,
+     "name": "Impulse–momentum",
+     "co": "CO4",
+     "kcs": [
+      {
+       "id": "K21.1",
+       "name": "Impulse equals change in momentum",
+       "kt": "P",
+       "cl": 3,
+       "pre": [
+        "K1.2"
+       ]
+      },
+      {
+       "id": "K21.2",
+       "name": "Direction of impulse",
+       "kt": "C",
+       "cl": 3,
+       "pre": [
+        "K21.1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 22,
+     "name": "D’Alembert’s principle",
+     "co": "CO4",
+     "kcs": [
+      {
+       "id": "K22.1",
+       "name": "Direction of the inertia force",
+       "kt": "C",
+       "cl": 3,
+       "pre": [
+        "K1.2",
+        "K8.1"
+       ]
+      },
+      {
+       "id": "K22.2",
+       "name": "Dynamic equilibrium",
+       "kt": "P",
+       "cl": 3,
+       "pre": [
+        "K22.1",
+        "K7.1"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "name": "Introduction to thermodynamics; heat, work and energy",
+   "hours": 12,
+   "topics": [
+    {
+     "n": 23,
+     "name": "Systems and boundaries",
+     "co": "CO5",
+     "kcs": [
+      {
+       "id": "K23.1",
+       "name": "Closed, open and isolated systems",
+       "kt": "C",
+       "cl": 2,
+       "pre": []
+      },
+      {
+       "id": "K23.2",
+       "name": "Adiabatic and diathermic boundaries",
+       "kt": "C",
+       "cl": 2,
+       "pre": [
+        "K23.1"
+       ]
+      },
+      {
+       "id": "K23.3",
+       "name": "Homogeneous and heterogeneous systems",
+       "kt": "F",
+       "cl": 1,
+       "pre": []
+      }
+     ]
+    },
+    {
+     "n": 24,
+     "name": "Macroscopic and microscopic view, equilibrium",
+     "co": "CO5",
+     "kcs": [
+      {
+       "id": "K24.1",
+       "name": "Macroscopic vs microscopic view",
+       "kt": "C",
+       "cl": 2,
+       "pre": []
+      },
+      {
+       "id": "K24.2",
+       "name": "Thermodynamic equilibrium",
+       "kt": "C",
+       "cl": 2,
+       "pre": [
+        "K24.1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 25,
+     "name": "Properties, state, process, cycle",
+     "co": "CO5",
+     "kcs": [
+      {
+       "id": "K25.1",
+       "name": "Intensive and extensive properties",
+       "kt": "C",
+       "cl": 2,
+       "pre": []
+      },
+      {
+       "id": "K25.2",
+       "name": "State, process and cycle",
+       "kt": "F",
+       "cl": 1,
+       "pre": []
+      },
+      {
+       "id": "K25.3",
+       "name": "Quasi-static process",
+       "kt": "C",
+       "cl": 2,
+       "pre": [
+        "K25.2",
+        "K24.2"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 26,
+     "name": "Point and path functions",
+     "co": "CO5",
+     "kcs": [
+      {
+       "id": "K26.1",
+       "name": "Point vs path function",
+       "kt": "C",
+       "cl": 2,
+       "pre": [
+        "K25.2"
+       ],
+       "threshold": true
+      },
+      {
+       "id": "K26.2",
+       "name": "Property change over a cycle",
+       "kt": "C",
+       "cl": 3,
+       "pre": [
+        "K26.1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 27,
+     "name": "Temperature and zeroth law",
+     "co": "CO5",
+     "kcs": [
+      {
+       "id": "K27.1",
+       "name": "Zeroth law",
+       "kt": "C",
+       "cl": 2,
+       "pre": [
+        "K24.2",
+        "S5"
+       ]
+      },
+      {
+       "id": "K27.2",
+       "name": "Temperature scales",
+       "kt": "P",
+       "cl": 3,
+       "pre": [
+        "S4"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 28,
+     "name": "Work transfer and displacement work",
+     "co": "CO5",
+     "kcs": [
+      {
+       "id": "K28.1",
+       "name": "Work sign convention",
+       "kt": "C",
+       "cl": 2,
+       "pre": [
+        "K23.1"
+       ]
+      },
+      {
+       "id": "K28.2",
+       "name": "Displacement work at constant pressure",
+       "kt": "P",
+       "cl": 3,
+       "pre": [
+        "K28.1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 29,
+     "name": "Work in processes on a P–V diagram",
+     "co": "CO5",
+     "kcs": [
+      {
+       "id": "K29.1",
+       "name": "Work as area under the P–V curve",
+       "kt": "C",
+       "cl": 3,
+       "pre": [
+        "K28.2"
+       ]
+      },
+      {
+       "id": "K29.2",
+       "name": "Work in standard processes",
+       "kt": "P",
+       "cl": 3,
+       "pre": [
+        "K29.1"
+       ]
+      },
+      {
+       "id": "K29.3",
+       "name": "Comparing work along different paths",
+       "kt": "C",
+       "cl": 4,
+       "pre": [
+        "K29.1",
+        "K26.1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 30,
+     "name": "Other work modes and net work",
+     "co": "CO5",
+     "kcs": [
+      {
+       "id": "K30.1",
+       "name": "Other modes of work transfer",
+       "kt": "F",
+       "cl": 1,
+       "pre": [
+        "K28.1"
+       ]
+      },
+      {
+       "id": "K30.2",
+       "name": "Net work of a cycle",
+       "kt": "P",
+       "cl": 3,
+       "pre": [
+        "K29.1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 31,
+     "name": "Heat, specific and latent heat",
+     "co": "CO5",
+     "kcs": [
+      {
+       "id": "K31.1",
+       "name": "Heat as energy in transit",
+       "kt": "C",
+       "cl": 2,
+       "pre": [
+        "K26.1"
+       ]
+      },
+      {
+       "id": "K31.2",
+       "name": "Sensible heat (Q = mcΔT)",
+       "kt": "P",
+       "cl": 3,
+       "pre": [
+        "S5",
+        "S4"
+       ]
+      },
+      {
+       "id": "K31.3",
+       "name": "Latent heat",
+       "kt": "C",
+       "cl": 3,
+       "pre": [
+        "K31.2"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 32,
+     "name": "First and second law statements",
+     "co": "CO5",
+     "kcs": [
+      {
+       "id": "K32.1",
+       "name": "First law for a process and a cycle",
+       "kt": "P",
+       "cl": 3,
+       "pre": [
+        "K28.1",
+        "K31.1",
+        "K26.2"
+       ]
+      },
+      {
+       "id": "K32.2",
+       "name": "Kelvin–Planck and Clausius statements",
+       "kt": "C",
+       "cl": 2,
+       "pre": [
+        "K32.1"
+       ]
+      },
+      {
+       "id": "K32.3",
+       "name": "Perpetual motion machines",
+       "kt": "C",
+       "cl": 4,
+       "pre": [
+        "K32.1",
+        "K32.2"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "name": "Manufacturing processes",
+   "hours": 9,
+   "topics": [
+    {
+     "n": 33,
+     "name": "Turning, drilling, milling",
+     "co": "CO6",
+     "kcs": [
+      {
+       "id": "K33.1",
+       "name": "Identify the cutting operation",
+       "kt": "F",
+       "cl": 1,
+       "pre": []
+      },
+      {
+       "id": "K33.2",
+       "name": "Cutting speed",
+       "kt": "P",
+       "cl": 3,
+       "pre": [
+        "S4"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 34,
+     "name": "Welding, brazing, soldering",
+     "co": "CO6",
+     "kcs": [
+      {
+       "id": "K34.1",
+       "name": "Welding vs brazing vs soldering",
+       "kt": "C",
+       "cl": 2,
+       "pre": []
+      },
+      {
+       "id": "K34.2",
+       "name": "Arc and gas welding",
+       "kt": "F",
+       "cl": 1,
+       "pre": [
+        "K34.1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 35,
+     "name": "Patterns, moulding, foundry",
+     "co": "CO6",
+     "kcs": [
+      {
+       "id": "K35.1",
+       "name": "Sand casting sequence",
+       "kt": "P",
+       "cl": 3,
+       "pre": []
+      },
+      {
+       "id": "K35.2",
+       "name": "Pattern allowances",
+       "kt": "C",
+       "cl": 2,
+       "pre": [
+        "K35.1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 36,
+     "name": "Open and closed die forging",
+     "co": "CO6",
+     "kcs": [
+      {
+       "id": "K36.1",
+       "name": "Open vs closed die forging",
+       "kt": "C",
+       "cl": 2,
+       "pre": []
+      },
+      {
+       "id": "K36.2",
+       "name": "Forging operations",
+       "kt": "F",
+       "cl": 1,
+       "pre": [
+        "K36.1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 37,
+     "name": "Shearing, punching, blanking, piercing, bending",
+     "co": "CO6",
+     "kcs": [
+      {
+       "id": "K37.1",
+       "name": "Punching vs blanking",
+       "kt": "C",
+       "cl": 2,
+       "pre": []
+      },
+      {
+       "id": "K37.2",
+       "name": "Sheet metal operations",
+       "kt": "F",
+       "cl": 1,
+       "pre": []
+      },
+      {
+       "id": "K37.3",
+       "name": "Shearing force",
+       "kt": "P",
+       "cl": 3,
+       "pre": [
+        "K37.1",
+        "S4"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 38,
+     "name": "Lathe: parts, types, specs",
+     "co": "CO6",
+     "kcs": [
+      {
+       "id": "K38.1",
+       "name": "Parts of a lathe",
+       "kt": "F",
+       "cl": 1,
+       "pre": []
+      },
+      {
+       "id": "K38.2",
+       "name": "Lathe specification",
+       "kt": "F",
+       "cl": 1,
+       "pre": [
+        "K38.1"
+       ]
+      },
+      {
+       "id": "K38.3",
+       "name": "Lathe operations",
+       "kt": "F",
+       "cl": 2,
+       "pre": [
+        "K38.1",
+        "K33.1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 39,
+     "name": "Drilling, grinding, saw and milling machines",
+     "co": "CO6",
+     "kcs": [
+      {
+       "id": "K39.1",
+       "name": "Match the machine to the job",
+       "kt": "C",
+       "cl": 3,
+       "pre": [
+        "K33.1"
+       ]
+      },
+      {
+       "id": "K39.2",
+       "name": "Up milling vs down milling",
+       "kt": "C",
+       "cl": 2,
+       "pre": [
+        "K33.1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 40,
+     "name": "CNC basics",
+     "co": "CO6",
+     "kcs": [
+      {
+       "id": "K40.1",
+       "name": "CNC vs conventional machines",
+       "kt": "F",
+       "cl": 1,
+       "pre": [
+        "K38.1"
+       ]
+      },
+      {
+       "id": "K40.2",
+       "name": "Basic G and M codes",
+       "kt": "P",
+       "cl": 3,
+       "pre": [
+        "K40.1"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 41,
+     "name": "Additive manufacturing and FDM",
+     "co": "CO6",
+     "kcs": [
+      {
+       "id": "K41.1",
+       "name": "FDM process steps",
+       "kt": "P",
+       "cl": 2,
+       "pre": []
+      },
+      {
+       "id": "K41.2",
+       "name": "Additive vs subtractive",
+       "kt": "C",
+       "cl": 4,
+       "pre": [
+        "K41.1",
+        "K33.1"
+       ]
+      },
+      {
+       "id": "K41.3",
+       "name": "Choose a process for a part",
+       "kt": "C",
+       "cl": 5,
+       "pre": [
+        "K41.2",
+        "K34.1",
+        "K36.1",
+        "K37.1",
+        "K35.1"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

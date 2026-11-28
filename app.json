@@ -1,24 +1,44 @@
 {
   "expo": {
-    "name": "app",
-    "slug": "app",
+    "name": "LevelUp",
+    "slug": "levelup-demo",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/icon.png",
-    "userInterfaceStyle": "light",
+    "icon": "./assets/icon-hive.png",
+    "userInterfaceStyle": "automatic",
     "ios": {
       "supportsTablet": true
     },
     "android": {
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
-        "foregroundImage": "./assets/android-icon-foreground.png",
-        "backgroundImage": "./assets/android-icon-background.png",
-        "monochromeImage": "./assets/android-icon-monochrome.png"
-      }
+        "backgroundColor": "#FFFFFF",
+        "foregroundImage": "./assets/adaptive-hive.png"
+      },
+      "package": "com.thegritcity.levelup"
     },
     "web": {
       "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-font"
+    ],
+    "scheme": "levelup",
+    "extra": {
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "d5d7a6d7-ef86-4fd9-aaf9-5963b8f84064"
+      }
+    },
+    "owner": "leanderfernades",
+    "splash": {
+      "image": "./assets/hive-logo.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#F1F1EF"
     }
   }
 }

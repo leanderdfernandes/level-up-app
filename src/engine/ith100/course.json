@@ -1,0 +1,133 @@
+{
+  "schema": "levelup.course/1",
+  "code": "ITH-100",
+  "title": "Fundamentals of Computing using Python",
+  "programme": "B.E. Information Technology; B.E. IT & Engineering",
+  "semester": "II", "credits": 3, "ltp": "3-0-0", "hours": 45, "ay": "2024-25",
+  "source": "B.E. IT and IT & Engineering Programme Syllabus, issued 11/11/2024, pp. 25–27",
+  "notes": [
+    "Lecture-only course (L-T-P 3-0-0, no lab), so questions are about reading, tracing, ordering and fixing code. Students never write code from scratch.",
+    "The syllabus line 'inserting, modifying and deleting elements of tuples' clashes with tuples being immutable. P9.6 teaches this directly: you can’t change a tuple, but you can build a new one.",
+    "Command-line arguments and files are shown with a simulated terminal and file pane. Nothing runs when a student answers; every answer is worked out in advance and checked against real Python 3.13 when the questions are built.",
+    "Questions must give the same output every time. No printed sets of strings, no id() or memory addresses, no default object reprs, and no `is` on small ints or strings."
+  ],
+  "coOriginal": [
+    { "id": "CO1", "text": "Describe various concepts of Python programming and object-oriented programming." },
+    { "id": "CO2", "text": "Demonstrate the knowledge of Python programming using various data types, operators, and control statements." },
+    { "id": "CO3", "text": "Apply Python programming knowledge using arrays, strings, functions, lists and tuples." },
+    { "id": "CO4", "text": "Create python program for real world applications using files, exception handling and object-oriented programming concepts." }
+  ],
+  "coIssues": [
+    "“Describe” (CO1) and “Demonstrate the knowledge of” (CO2) can’t be observed as stated. Each needs a task a question can check.",
+    "CO3 leaves out dictionaries, which the syllabus teaches in Unit 3.",
+    "CO4 says “Create” (BTL 6). With no lab, a closed question can reach BTL 3–4 (complete, order, fix a program), so we assess CO4 at BTL 3 and say so."
+  ],
+  "cos": [
+    { "id": "CO1", "btl": [2], "verb": "Explain", "text": "Explain how Python runs a program and how its built-in types, names and OOP features behave.", "topics": [1, 2, 12] },
+    { "id": "CO2", "btl": [3], "verb": "Trace", "text": "Trace programs that use operators, input/output and control statements, and predict their output.", "topics": [3, 4, 5] },
+    { "id": "CO3", "btl": [3], "verb": "Apply", "text": "Apply arrays, strings, functions, lists, tuples and dictionaries to complete, order and fix short programs.", "topics": [6, 7, 8, 9, 10] },
+    { "id": "CO4", "btl": [3], "verb": "Build", "text": "Build and debug short programs that use exceptions, classes and objects, and text files.", "topics": [11, 13, 14] }
+  ],
+  "school": [
+    { "id": "S1", "name": "Programming in C (Semester I): variables, if, loops", "kt": "P", "cl": 3, "pre": [] },
+    { "id": "S2", "name": "Binary numbers (school maths)", "kt": "P", "cl": 3, "pre": [] },
+    { "id": "S3", "name": "Order of operations in arithmetic (school maths)", "kt": "P", "cl": 3, "pre": [] },
+    { "id": "S4", "name": "Tables: rows and columns", "kt": "C", "cl": 2, "pre": [] }
+  ],
+  "units": [
+    { "n": 1, "name": "Basics, types, operators, I/O and control", "hours": 10, "topics": [
+      { "n": 1, "name": "Python and how it runs", "co": "CO1", "kcs": [
+        { "id": "P1.1", "name": "Features of Python", "kt": "F", "cl": 1, "pre": [], "fmt": ["multi", "sort"], "traps": ["Thinks Python must be compiled to machine code before running"] },
+        { "id": "P1.2", "name": "Source → bytecode → Python virtual machine", "kt": "C", "cl": 2, "pre": ["P1.1"], "fmt": ["order", "mcq"], "traps": ["Thinks the PVM is a separate machine", "Thinks .pyc files are machine code"] },
+        { "id": "P1.3", "name": "Python compared with C", "kt": "C", "cl": 2, "pre": ["P1.1", "S1"], "fmt": ["sort", "match"], "traps": ["Expects braces and semicolons", "Expects declared variable types"] } ] },
+      { "n": 2, "name": "Data types, literals and names", "co": "CO1", "kcs": [
+        { "id": "P2.1", "name": "Comments and docstrings", "kt": "F", "cl": 1, "pre": [], "fmt": ["tap", "mcq"], "traps": ["Thinks a docstring is ignored like a comment"] },
+        { "id": "P2.2", "name": "Built-in types and type()", "kt": "F", "cl": 2, "pre": [], "fmt": ["match", "predict"], "traps": ["Thinks 3.0 is an int", "Thinks '5' is a number"] },
+        { "id": "P2.3", "name": "Literals: int bases, float, string, bool, None", "kt": "F", "cl": 2, "pre": ["P2.2", "S2"], "fmt": ["match", "predict"], "traps": ["Reads 0b101 as one hundred and one", "Thinks True is a string"] },
+        { "id": "P2.4", "name": "Identifiers, reserved words, naming conventions, constants", "kt": "F", "cl": 1, "pre": [], "fmt": ["multi", "spot"], "traps": ["Starts a name with a digit", "Uses a keyword or a hyphen", "Thinks UPPER_CASE makes a value constant"] },
+        { "id": "P2.5", "name": "Sets: no duplicates, no order", "kt": "C", "cl": 2, "pre": ["P2.2"], "fmt": ["predict", "number"], "traps": ["Expects duplicates to be kept", "Expects s[0] to work on a set"] },
+        { "id": "P2.6", "name": "Names point to objects; type conversion", "kt": "C", "cl": 3, "pre": ["P2.2"], "fmt": ["predict", "output"], "threshold": true, "traps": ["Thinks int('3.5') works", "Thinks a name holds the value itself, like a C variable"] } ] },
+      { "n": 3, "name": "Operators", "co": "CO2", "kcs": [
+        { "id": "P3.1", "name": "Arithmetic: / // % **", "kt": "P", "cl": 3, "pre": ["P2.2", "S3"], "fmt": ["match", "output", "number"], "traps": ["Mixes up / and //", "Thinks -7 // 2 is -3", "Thinks % gives the quotient"] },
+        { "id": "P3.2", "name": "Assignment, augmented assignment and unary minus", "kt": "P", "cl": 3, "pre": ["P3.1"], "fmt": ["trace", "output"], "traps": ["Reads x = x + 1 as an equation", "Expects x++ to work"] },
+        { "id": "P3.3", "name": "Relational and logical operators, short-circuit", "kt": "C", "cl": 3, "pre": ["P3.1"], "fmt": ["predict", "tap"], "traps": ["Uses = for ==", "Thinks 'and' always checks both sides", "Thinks 0 < x < 10 is an error"] },
+        { "id": "P3.4", "name": "Bitwise operators on binary", "kt": "P", "cl": 3, "pre": ["S2"], "fmt": ["number", "cloze"], "traps": ["Confuses & with and", "Expects ~5 to be 2", "Reads << as 'less than'"] },
+        { "id": "P3.5", "name": "Membership (in) and identity (is vs ==)", "kt": "C", "cl": 2, "pre": ["P2.6"], "fmt": ["predict", "result"], "traps": ["Uses 'is' to compare values", "Thinks 'in' checks dict values"] },
+        { "id": "P3.6", "name": "Precedence and associativity", "kt": "P", "cl": 3, "pre": ["P3.1", "P3.3", "S3"], "fmt": ["tap", "number", "order"], "traps": ["Works strictly left to right", "Thinks 2 ** 3 ** 2 is 64", "Puts 'not' after 'and'"] } ] },
+      { "n": 4, "name": "Input and output", "co": "CO2", "kcs": [
+        { "id": "P4.1", "name": "print: sep, end and f-strings", "kt": "P", "cl": 3, "pre": ["P2.2"], "fmt": ["output", "cloze"], "traps": ["Expects no space between print arguments", "Forgets end='' joins lines"] },
+        { "id": "P4.2", "name": "input() always returns a string", "kt": "C", "cl": 3, "pre": ["P2.6"], "fmt": ["predict", "spot"], "threshold": true, "traps": ["Adds two inputs and expects a sum, not '34'", "Forgets int() around input()"] },
+        { "id": "P4.3", "name": "Command-line arguments with sys.argv", "kt": "C", "cl": 3, "pre": ["P4.2"], "fmt": ["tap", "predict"], "traps": ["Thinks argv[0] is the first argument", "Thinks arguments arrive as numbers"] } ] },
+      { "n": 5, "name": "Control statements", "co": "CO2", "kcs": [
+        { "id": "P5.1", "name": "if, if-else, if-elif-else", "kt": "P", "cl": 3, "pre": ["P3.3"], "fmt": ["predict", "order", "spot"], "traps": ["Expects every true branch of an elif chain to run", "Indentation puts a line outside the branch"] },
+        { "id": "P5.2", "name": "while loops: condition and update", "kt": "P", "cl": 3, "pre": ["P5.1"], "fmt": ["trace", "output", "spot"], "traps": ["Forgets to update the loop variable", "Off by one on the last pass"] },
+        { "id": "P5.3", "name": "for loops and range()", "kt": "P", "cl": 3, "pre": ["P5.1"], "fmt": ["output", "trace", "number"], "threshold": true, "traps": ["Counts range's stop value", "Expects range(5) to start at 1", "Forgets a negative step needs start > stop"] },
+        { "id": "P5.4", "name": "Nested loops", "kt": "P", "cl": 4, "pre": ["P5.3"], "fmt": ["number", "output", "trace"], "traps": ["Adds inner and outer counts instead of multiplying", "Thinks the inner variable keeps its value between outer passes"] },
+        { "id": "P5.5", "name": "break, continue and pass", "kt": "C", "cl": 3, "pre": ["P5.2", "P5.3"], "fmt": ["predict", "output"], "traps": ["Thinks break leaves every loop", "Swaps continue and pass"] },
+        { "id": "P5.6", "name": "assert", "kt": "C", "cl": 2, "pre": ["P3.3"], "fmt": ["predict", "mcq"], "traps": ["Thinks assert prints a warning and carries on"] } ] } ] },
+
+    { "n": 2, "name": "Arrays and strings", "hours": 12, "topics": [
+      { "n": 6, "name": "Arrays with numpy", "co": "CO3", "kcs": [
+        { "id": "P6.1", "name": "Why arrays: one type, fixed-size items (array module)", "kt": "C", "cl": 2, "pre": ["P2.2"], "fmt": ["mcq", "sort"], "traps": ["Thinks an array can mix int and str like a list"] },
+        { "id": "P6.2", "name": "Creating arrays: array(), arange(), zeros(), ones()", "kt": "P", "cl": 3, "pre": ["P6.1", "P5.3"], "fmt": ["result", "match"], "traps": ["Counts arange's stop value", "Passes zeros(2, 3) instead of zeros((2, 3))"] },
+        { "id": "P6.3", "name": "Attributes: ndim, shape, size", "kt": "C", "cl": 2, "pre": ["P6.2", "S4"], "fmt": ["match", "number"], "traps": ["Gives shape as (columns, rows)", "Thinks size is the number of rows"] },
+        { "id": "P6.4", "name": "1D indexing and slicing", "kt": "P", "cl": 3, "pre": ["P6.2"], "fmt": ["tap", "result"], "traps": ["Includes the stop index", "Reads a[-1] as an error"] },
+        { "id": "P6.5", "name": "2D indexing and slicing", "kt": "P", "cl": 3, "pre": ["P6.4", "P6.3"], "fmt": ["tap", "result", "cloze"], "threshold": true, "traps": ["Swaps rows and columns", "Ignores the step", "Reads a[1] as one cell, not a row"] },
+        { "id": "P6.6", "name": "Element-wise maths on arrays", "kt": "C", "cl": 3, "pre": ["P6.2"], "fmt": ["result", "predict"], "traps": ["Expects array * 2 to repeat it like a list", "Expects a + b to join arrays"] },
+        { "id": "P6.7", "name": "A slice is a view of the same data", "kt": "C", "cl": 4, "pre": ["P6.4"], "fmt": ["result", "predict"], "traps": ["Expects changing a slice to leave the original alone"] } ] },
+      { "n": 7, "name": "Strings and characters", "co": "CO3", "kcs": [
+        { "id": "P7.1", "name": "Length and indexing (with negative indices)", "kt": "P", "cl": 3, "pre": ["P2.2"], "fmt": ["tap", "output"], "traps": ["Starts counting at 1", "Thinks s[len(s)] is the last character"] },
+        { "id": "P7.2", "name": "Slicing: start, stop, step", "kt": "P", "cl": 3, "pre": ["P7.1"], "fmt": ["tap", "output", "cloze"], "threshold": true, "traps": ["Includes the stop index", "Thinks s[::-1] is an error"] },
+        { "id": "P7.3", "name": "Concatenate, repeat and compare strings", "kt": "C", "cl": 3, "pre": ["P7.1"], "fmt": ["predict", "output"], "traps": ["Thinks 'Z' < 'a' is False", "Expects 'ab' * 2 to be an error"] },
+        { "id": "P7.4", "name": "Strings can’t be changed in place", "kt": "C", "cl": 2, "pre": ["P7.1"], "fmt": ["predict", "spot"], "traps": ["Writes s[0] = 'H'", "Expects s.upper() to change s"] },
+        { "id": "P7.5", "name": "Membership, find(), index() and count()", "kt": "P", "cl": 3, "pre": ["P7.1"], "fmt": ["number", "predict"], "traps": ["Expects find to raise an error when missing (it gives -1)", "Counts overlapping matches"] },
+        { "id": "P7.6", "name": "strip, case methods and other string methods", "kt": "P", "cl": 3, "pre": ["P7.4"], "fmt": ["match", "output"], "traps": ["Thinks strip removes spaces in the middle"] },
+        { "id": "P7.7", "name": "Formatting strings (f-strings and format)", "kt": "P", "cl": 3, "pre": ["P4.1"], "fmt": ["output", "cloze"], "traps": ["Forgets the f before the quote", "Reads {x:.2f} as truncating, not rounding"] } ] } ] },
+
+    { "n": 3, "name": "Functions, lists, tuples and dictionaries", "hours": 13, "topics": [
+      { "n": 8, "name": "Functions", "co": "CO3", "kcs": [
+        { "id": "P8.1", "name": "Function vs method; define and call", "kt": "C", "cl": 2, "pre": ["P5.1"], "fmt": ["sort", "order"], "traps": ["Thinks defining a function runs it"] },
+        { "id": "P8.2", "name": "return vs print; None", "kt": "C", "cl": 3, "pre": ["P8.1"], "fmt": ["predict", "output", "spot"], "threshold": true, "traps": ["Thinks print returns the value", "Expects code after return to run", "Returns inside a loop"] },
+        { "id": "P8.3", "name": "Returning several values", "kt": "P", "cl": 3, "pre": ["P8.2", "P9.6"], "fmt": ["predict", "cloze"], "traps": ["Expects only the last value to come back"] },
+        { "id": "P8.4", "name": "Parameters: positional, keyword and default", "kt": "P", "cl": 3, "pre": ["P8.1"], "fmt": ["match", "predict", "spot"], "traps": ["Puts a positional argument after a keyword one", "Puts a default parameter before a non-default one"] },
+        { "id": "P8.5", "name": "Variable-length arguments (*args, **kwargs)", "kt": "P", "cl": 3, "pre": ["P8.4"], "fmt": ["predict", "result"], "traps": ["Thinks *args is a list (it is a tuple)"] },
+        { "id": "P8.6", "name": "Local and global variables", "kt": "C", "cl": 4, "pre": ["P8.1"], "fmt": ["predict", "tap"], "threshold": true, "traps": ["Expects a local to change the global with the same name", "Forgets 'global' before assigning"] },
+        { "id": "P8.7", "name": "Passing a list to a function", "kt": "C", "cl": 4, "pre": ["P8.1", "P9.5"], "fmt": ["result", "predict"], "traps": ["Expects the caller's list to stay unchanged after append inside the function"] },
+        { "id": "P8.8", "name": "Recursion: base case and the call stack", "kt": "C", "cl": 4, "pre": ["P8.2"], "fmt": ["number", "trace", "spot"], "threshold": true, "traps": ["Leaves out the base case", "Adds on the way down instead of on the way back up"] },
+        { "id": "P8.9", "name": "Modules, packages, import and __name__", "kt": "C", "cl": 2, "pre": ["P8.1"], "fmt": ["mcq", "predict"], "traps": ["Thinks import runs nothing", "Confuses 'import m' with 'from m import f'"] } ] },
+      { "n": 9, "name": "Lists and tuples", "co": "CO3", "kcs": [
+        { "id": "P9.1", "name": "Creating lists, including with range()", "kt": "P", "cl": 3, "pre": ["P5.3"], "fmt": ["result", "match"], "traps": ["Expects list(range(3)) to be [1, 2, 3]"] },
+        { "id": "P9.2", "name": "Index, update, concatenate, repeat", "kt": "P", "cl": 3, "pre": ["P9.1", "P7.1"], "fmt": ["output", "result"], "traps": ["Expects [0] * 3 to be [0, 3]"] },
+        { "id": "P9.3", "name": "List methods: append, extend, insert, remove, pop, sort", "kt": "P", "cl": 3, "pre": ["P9.2"], "fmt": ["match", "result", "trace"], "traps": ["Writes x = x.sort()", "Mixes up append and extend", "Thinks remove takes an index"] },
+        { "id": "P9.4", "name": "Biggest, smallest and sum of a list", "kt": "P", "cl": 3, "pre": ["P9.2", "P5.3"], "fmt": ["order", "cloze", "spot"], "traps": ["Starts the running max at 0 for negative numbers"] },
+        { "id": "P9.5", "name": "Aliasing vs copying", "kt": "C", "cl": 4, "pre": ["P2.6", "P9.3"], "fmt": ["predict", "result"], "threshold": true, "traps": ["Thinks b = a copies the list"] },
+        { "id": "P9.6", "name": "Tuples: create, access, nest; can’t change in place", "kt": "C", "cl": 3, "pre": ["P9.2"], "fmt": ["predict", "spot", "multi"], "traps": ["Thinks (5) is a tuple", "Expects t[0] = 1 to work", "Doesn't know a new tuple can be built from slices"] } ] },
+      { "n": 10, "name": "Dictionaries", "co": "CO3", "kcs": [
+        { "id": "P10.1", "name": "Create a dict and read values (KeyError vs get)", "kt": "P", "cl": 3, "pre": ["P2.2"], "fmt": ["predict", "output"], "traps": ["Reads by position, d[0]", "Expects d['x'] on a missing key to give None"] },
+        { "id": "P10.2", "name": "Add, update and delete keys; keys are unique", "kt": "P", "cl": 3, "pre": ["P10.1"], "fmt": ["result", "trace"], "traps": ["Expects a repeated key to keep both values"] },
+        { "id": "P10.3", "name": "keys(), values(), items() and looping", "kt": "P", "cl": 3, "pre": ["P10.1", "P5.3"], "fmt": ["cloze", "output"], "traps": ["Thinks 'for x in d' gives the values", "Unpacks one name from items()"] },
+        { "id": "P10.4", "name": "Counting with a dict", "kt": "P", "cl": 4, "pre": ["P10.2", "P10.3"], "fmt": ["order", "trace", "spot"], "traps": ["Adds 1 to a missing key without setting it first"] } ] } ] },
+
+    { "n": 4, "name": "Exceptions, OOP and files", "hours": 10, "topics": [
+      { "n": 11, "name": "Exceptions", "co": "CO4", "kcs": [
+        { "id": "P11.1", "name": "Syntax errors vs runtime errors; reading a traceback", "kt": "C", "cl": 2, "pre": ["P5.1"], "fmt": ["sort", "tap"], "traps": ["Thinks earlier lines run when there is a syntax error"] },
+        { "id": "P11.2", "name": "try and except: which lines run", "kt": "P", "cl": 3, "pre": ["P11.1"], "fmt": ["output", "tap", "trace"], "threshold": true, "traps": ["Expects the rest of the try block to run after an error", "Thinks except runs even when nothing fails"] },
+        { "id": "P11.3", "name": "Common exception types", "kt": "F", "cl": 2, "pre": ["P11.1"], "fmt": ["match", "predict"], "traps": ["Calls int('abc') a TypeError", "Calls a missing dict key an IndexError"] },
+        { "id": "P11.4", "name": "else and finally", "kt": "C", "cl": 3, "pre": ["P11.2"], "fmt": ["output", "order"], "traps": ["Thinks finally is skipped after an error", "Thinks else runs after an error"] },
+        { "id": "P11.5", "name": "raise and your own exception classes", "kt": "P", "cl": 3, "pre": ["P11.2", "P13.1"], "fmt": ["cloze", "spot"], "traps": ["Doesn't inherit from Exception"] } ] },
+      { "n": 12, "name": "Object-oriented ideas", "co": "CO1", "kcs": [
+        { "id": "P12.1", "name": "Classes and objects", "kt": "C", "cl": 2, "pre": [], "fmt": ["sort", "match"], "traps": ["Thinks the class is the object"] },
+        { "id": "P12.2", "name": "Encapsulation and abstraction", "kt": "C", "cl": 2, "pre": ["P12.1"], "fmt": ["sort", "mcq"], "traps": ["Swaps encapsulation and abstraction"] },
+        { "id": "P12.3", "name": "Inheritance and overriding", "kt": "C", "cl": 3, "pre": ["P12.1", "P13.1"], "fmt": ["predict", "output"], "traps": ["Expects the parent method to run when the child overrides it"] },
+        { "id": "P12.4", "name": "Polymorphism", "kt": "C", "cl": 3, "pre": ["P12.3"], "fmt": ["output", "mcq"], "traps": ["Thinks one name means one behaviour"] } ] },
+      { "n": 13, "name": "Classes and objects in Python", "co": "CO4", "kcs": [
+        { "id": "P13.1", "name": "Define a class: __init__ and self", "kt": "P", "cl": 3, "pre": ["P8.4", "P12.1"], "fmt": ["cloze", "order", "spot"], "threshold": true, "traps": ["Forgets self in the parameter list", "Writes name = n instead of self.name = n"] },
+        { "id": "P13.2", "name": "Instance variables vs class variables", "kt": "C", "cl": 4, "pre": ["P13.1"], "fmt": ["predict", "result"], "traps": ["Expects changing a class variable to touch only one object", "Assigns through an instance and expects the class value to change"] },
+        { "id": "P13.3", "name": "Instance, class and static methods", "kt": "C", "cl": 3, "pre": ["P13.1"], "fmt": ["match", "sort"], "traps": ["Gives a static method self"] } ] },
+      { "n": 14, "name": "Files", "co": "CO4", "kcs": [
+        { "id": "P14.1", "name": "Text files vs binary files", "kt": "F", "cl": 2, "pre": [], "fmt": ["sort", "mcq"], "traps": ["Thinks images are text files"] },
+        { "id": "P14.2", "name": "open() modes: r, w, a; 'w' wipes the file", "kt": "C", "cl": 3, "pre": ["P14.1"], "fmt": ["result", "predict"], "threshold": true, "traps": ["Expects 'w' to add to the end", "Expects 'r' to create a missing file"] },
+        { "id": "P14.3", "name": "Reading: read, readline, readlines, looping over lines", "kt": "P", "cl": 3, "pre": ["P14.2"], "fmt": ["output", "result"], "traps": ["Forgets each line keeps its \\n", "Expects readline to restart from the top"] },
+        { "id": "P14.4", "name": "Writing and closing; the with statement", "kt": "P", "cl": 3, "pre": ["P14.2"], "fmt": ["result", "cloze", "order"], "traps": ["Expects write() to add a newline", "Forgets the file is closed after the with block"] } ] } ] }
+  ]
+}

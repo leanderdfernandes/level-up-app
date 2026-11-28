@@ -1,0 +1,1507 @@
+{
+ "decimal-shift": {
+  "name": "Decimal point in the wrong place (×10 or ÷10 slip)",
+  "kind": "Careless mistake",
+  "fix": "Check the size of your answer: does it make sense for the numbers given?"
+ },
+ "unit-slip": {
+  "name": "Right number, wrong unit",
+  "kind": "Careless mistake",
+  "fix": "Check which unit the answer is in."
+ },
+ "sign-slip": {
+  "name": "Right size, wrong sign or direction",
+  "kind": "Careless mistake",
+  "fix": "Check the sign convention you chose."
+ },
+ "no-pattern": {
+  "name": "No pattern yet",
+  "kind": "No pattern yet",
+  "fix": "Look at the worked solution."
+ },
+ "mu-at-rest": {
+  "name": "Friction always equals μN, even when the block isn’t sliding",
+  "kind": "Wrong idea",
+  "fix": "At rest, friction only grows to match the push. It reaches μN only when the block is about to slip."
+ },
+ "weight-as-friction": {
+  "name": "Took the weight as the friction force",
+  "kind": "Wrong idea",
+  "fix": "Friction acts along the surface; weight acts down. They are different forces."
+ },
+ "push-added": {
+  "name": "Added opposing pushes instead of subtracting",
+  "kind": "Careless mistake",
+  "fix": "Pushes in opposite directions cancel: use the net push."
+ },
+ "no-friction-at-rest": {
+  "name": "No friction acts when nothing moves",
+  "kind": "Wrong idea",
+  "fix": "Static friction acts whenever something pushes along the surface, even if nothing moves."
+ },
+ "friction-along-motion": {
+  "name": "Friction drawn in the direction of (possible) motion",
+  "kind": "Wrong idea",
+  "fix": "Friction opposes the motion, or the tendency to move."
+ },
+ "friction-normal-mixup": {
+  "name": "Mixed up friction with the normal force",
+  "kind": "Wrong idea",
+  "fix": "Normal force is perpendicular to the surface; friction is along it."
+ },
+ "friction-area": {
+  "name": "Friction depends on contact area",
+  "kind": "Wrong idea",
+  "fix": "For dry friction, F = μN. Contact area does not appear."
+ },
+ "friction-speed": {
+  "name": "Friction grows with sliding speed",
+  "kind": "Wrong idea",
+  "fix": "Kinetic friction is roughly constant at ordinary speeds."
+ },
+ "static-while-sliding": {
+  "name": "Used μs once the block is sliding",
+  "kind": "Not learned yet",
+  "fix": "Once sliding, use the kinetic coefficient μk, which is smaller."
+ },
+ "friction-equals-push-sliding": {
+  "name": "Friction equals the push, even while sliding",
+  "kind": "Wrong idea",
+  "fix": "Friction matches the push only at rest. While sliding it is μkN, and the extra push accelerates the block."
+ },
+ "kinetic-for-start": {
+  "name": "Used μk to find when sliding starts",
+  "kind": "Not learned yet",
+  "fix": "Sliding starts when the push beats limiting static friction, μsN."
+ },
+ "skip-fbd": {
+  "name": "Skipped the free body diagram",
+  "kind": "Not learned yet",
+  "fix": "Draw the FBD first; N and the friction direction come from it."
+ },
+ "punch-blank-kept": {
+  "name": "Mixed up which piece is kept in blanking vs punching",
+  "kind": "Wrong idea",
+  "fix": "Blanking keeps the piece that is cut out. Punching keeps the sheet with the hole."
+ },
+ "pierce-blank": {
+  "name": "Took piercing for the operation that makes the outer shape",
+  "kind": "Not learned yet",
+  "fix": "Piercing makes a hole; the outer profile is blanked."
+ },
+ "bend-fibres": {
+  "name": "Inner and outer fibres swapped in bending",
+  "kind": "Wrong idea",
+  "fix": "The outside of the bend stretches; the inside is compressed."
+ },
+ "bend-is-cut": {
+  "name": "Treated bending as a cutting (shearing) operation",
+  "kind": "Wrong idea",
+  "fix": "Bending changes shape without cutting the sheet."
+ },
+ "area-not-perimeter": {
+  "name": "Used the hole area instead of perimeter × thickness",
+  "kind": "Wrong idea",
+  "fix": "The sheet shears along the edge of the hole: sheared area = perimeter × thickness."
+ },
+ "half-perimeter": {
+  "name": "Used half the perimeter (a + b instead of 2(a + b))",
+  "kind": "Careless mistake",
+  "fix": "Perimeter of a rectangle is 2(a + b)."
+ },
+ "square-thickness": {
+  "name": "Thought shearing force grows with thickness squared",
+  "kind": "Wrong idea",
+  "fix": "F = L·t·τ is linear in t: double t, double F."
+ },
+ "rigid-means-fixed": {
+  "name": "Thought a rigid body cannot move",
+  "kind": "Wrong idea",
+  "fix": "Rigid means it does not deform. It can still move and turn."
+ },
+ "rigid-is-point": {
+  "name": "Treated a rigid body as a point with no size",
+  "kind": "Wrong idea",
+  "fix": "A rigid body keeps its size and shape, so where a force acts still matters."
+ },
+ "rigid-real": {
+  "name": "Thought real bodies never deform",
+  "kind": "Wrong idea",
+  "fix": "Every real body deforms a little. We ignore it only when it is tiny."
+ },
+ "rigid-limits": {
+  "name": "Does not know when the rigid-body model is fine",
+  "kind": "Not learned yet",
+  "fix": "Use it when the deformation is tiny and does not change the answer."
+ },
+ "force-needed-for-motion": {
+  "name": "Thought a net force is needed to keep a body moving",
+  "kind": "Wrong idea",
+  "fix": "Steady motion needs no net force. A net force changes the speed."
+ },
+ "third-law-pairs-confused": {
+  "name": "Mixed up which two forces form an action–reaction pair",
+  "kind": "Wrong idea",
+  "fix": "A pair acts on two different bodies. Two forces on the same body are not a pair."
+ },
+ "force-times-mass": {
+  "name": "Multiplied by the mass instead of dividing",
+  "kind": "Careless mistake",
+  "fix": "a = F ÷ m. A bigger mass gives a smaller acceleration."
+ },
+ "ignored-opposing-force": {
+  "name": "Used one force and ignored the opposing ones",
+  "kind": "Wrong idea",
+  "fix": "Use the net force: add all forces along the line, with signs."
+ },
+ "force-scalar": {
+  "name": "Treated a force as a size only, with no direction",
+  "kind": "Wrong idea",
+  "fix": "A force is a vector: it has a size and a direction."
+ },
+ "mass-as-force": {
+  "name": "Gave the mass in kg as the force",
+  "kind": "Careless mistake",
+  "fix": "Force is in newtons. Weight = mass × g."
+ },
+ "weight-g-misused": {
+  "name": "Divided by g instead of multiplying",
+  "kind": "Careless mistake",
+  "fix": "Weight W = m × g, so multiply the mass by g."
+ },
+ "transmit-off-line": {
+  "name": "Moved a force off its line of action",
+  "kind": "Wrong idea",
+  "fix": "A force may slide only along its own line of action. Moving it sideways changes the effect."
+ },
+ "transmit-never": {
+  "name": "Does not know a force can slide along its line",
+  "kind": "Not learned yet",
+  "fix": "On a rigid body, a force can be applied anywhere along its line of action."
+ },
+ "internal-effects-same": {
+  "name": "Thought sliding a force also keeps the stress inside the same",
+  "kind": "Wrong idea",
+  "fix": "Outside effects stay the same. Stress and stretch inside the body can change."
+ },
+ "slide-changes-moment": {
+  "name": "Thought sliding a force along its line changes its moment",
+  "kind": "Wrong idea",
+  "fix": "The moment arm is the perpendicular distance to the line, so sliding along the line changes nothing."
+ },
+ "collinear-vs-parallel": {
+  "name": "Confused collinear forces with parallel forces",
+  "kind": "Wrong idea",
+  "fix": "Collinear: one shared line. Parallel: side-by-side lines that never meet."
+ },
+ "concurrent-parallel-mixup": {
+  "name": "Confused concurrent forces with parallel forces",
+  "kind": "Wrong idea",
+  "fix": "Concurrent lines meet at one point. Parallel lines never meet."
+ },
+ "coplanar-vs-concurrent": {
+  "name": "Thought coplanar forces must all meet at one point",
+  "kind": "Wrong idea",
+  "fix": "Coplanar means in one plane. Their lines need not meet."
+ },
+ "concurrent-needs-same-point": {
+  "name": "Thought concurrent forces must act at the same point of the body",
+  "kind": "Wrong idea",
+  "fix": "Only the lines of action must meet. The forces can touch the body at different places."
+ },
+ "concurrent-rotates": {
+  "name": "Thought concurrent forces spin the body about their meeting point",
+  "kind": "Wrong idea",
+  "fix": "Their resultant passes through the meeting point, so they cannot turn the body about it."
+ },
+ "collinear-add-all": {
+  "name": "Added the sizes of collinear forces, ignoring direction",
+  "kind": "Wrong idea",
+  "fix": "Opposite forces subtract. Give each force a sign, then add."
+ },
+ "collinear-direction-lost": {
+  "name": "Lost track of direction when combining collinear forces",
+  "kind": "Careless mistake",
+  "fix": "Pick a positive direction first, then add the forces with their signs."
+ },
+ "resultant-direction-wrong": {
+  "name": "Resultant drawn the wrong way along the line",
+  "kind": "Careless mistake",
+  "fix": "The resultant points the way of the larger total."
+ },
+ "sin-cos-swap": {
+  "name": "Used sin where cos belongs (or the reverse) in a component",
+  "kind": "Wrong idea",
+  "fix": "The component along the side next to the angle uses cos; the opposite side uses sin."
+ },
+ "comp-not-resolved": {
+  "name": "Used the whole force instead of its component",
+  "kind": "Not learned yet",
+  "fix": "Resolve the force first: only part of it acts along each axis."
+ },
+ "tan-for-component": {
+  "name": "Used tan to get a component",
+  "kind": "Wrong idea",
+  "fix": "Components use sin and cos. tan is the ratio of the two components."
+ },
+ "component-direction-wrong": {
+  "name": "Drew a component pointing the wrong way",
+  "kind": "Careless mistake",
+  "fix": "Each component points the same way as the force along that axis."
+ },
+ "resultant-sum-magnitudes": {
+  "name": "Added the sizes of the forces to get the resultant",
+  "kind": "Wrong idea",
+  "fix": "Forces are vectors. Add components, then combine with Pythagoras."
+ },
+ "pythag-forgotten": {
+  "name": "Added Rx and Ry instead of using R = √(Rx² + Ry²)",
+  "kind": "Not learned yet",
+  "fix": "Rx and Ry are at right angles, so R = √(Rx² + Ry²)."
+ },
+ "missing-component-sign": {
+  "name": "Ignored the sign of a component",
+  "kind": "Careless mistake",
+  "fix": "A component pointing the other way is negative. Subtract it."
+ },
+ "tan-inverted": {
+  "name": "Used Rx ÷ Ry instead of Ry ÷ Rx",
+  "kind": "Careless mistake",
+  "fix": "tan θ = Ry ÷ Rx when θ is measured from the x-axis."
+ },
+ "quadrant-ignored": {
+  "name": "Gave the first-quadrant angle when R points elsewhere",
+  "kind": "Wrong idea",
+  "fix": "Check the signs of Rx and Ry to see which quadrant R is in."
+ },
+ "arm-not-perpendicular": {
+  "name": "Moment arm taken along the line to the force, not perpendicular",
+  "kind": "Wrong idea",
+  "fix": "The arm is the shortest (perpendicular) distance from the pivot to the line of action."
+ },
+ "moment-no-distance": {
+  "name": "Gave a force (or part of it) without multiplying by the arm",
+  "kind": "Not learned yet",
+  "fix": "Moment = force × perpendicular distance, in N·m."
+ },
+ "arm-along-force-line": {
+  "name": "Used a length along the force’s own line as the arm",
+  "kind": "Wrong idea",
+  "fix": "Measure from the pivot, straight to the line of action, at 90°."
+ },
+ "moment-trig-swap": {
+  "name": "Used cos instead of sin for the perpendicular part",
+  "kind": "Wrong idea",
+  "fix": "Perpendicular to the rod is F sin θ when θ is measured from the rod."
+ },
+ "moments-same-sign": {
+  "name": "Added clockwise and anticlockwise moments without signs",
+  "kind": "Wrong idea",
+  "fix": "Pick one turning direction as positive. The other is negative."
+ },
+ "forces-added-first": {
+  "name": "Added the forces, then multiplied by one distance",
+  "kind": "Wrong idea",
+  "fix": "Take the moment of each force on its own, then add."
+ },
+ "balance-equal-distance": {
+  "name": "Thought balance needs equal distances",
+  "kind": "Wrong idea",
+  "fix": "Balance needs equal moments: force × distance on each side."
+ },
+ "moment-ratio-inverted": {
+  "name": "Inverted the ratio when balancing moments",
+  "kind": "Careless mistake",
+  "fix": "The bigger force sits closer: F1 × d1 = F2 × d2."
+ },
+ "couple-cancels": {
+  "name": "Thought a couple does nothing because the forces cancel",
+  "kind": "Wrong idea",
+  "fix": "The forces cancel but the moment does not: the body turns."
+ },
+ "couple-doubled": {
+  "name": "Counted both forces: moment of a couple as 2 × F × d",
+  "kind": "Careless mistake",
+  "fix": "Couple moment = F × the distance between the forces. One force only."
+ },
+ "couple-point-dependent": {
+  "name": "Thought a couple’s moment depends on the pivot point",
+  "kind": "Wrong idea",
+  "fix": "A couple has the same moment about every point."
+ },
+ "couple-sense-reversed": {
+  "name": "Drew the couple turning the opposite way",
+  "kind": "Careless mistake",
+  "fix": "Check which end each force pushes, then which way the body turns."
+ },
+ "position-average": {
+  "name": "Placed the resultant midway between the forces",
+  "kind": "Wrong idea",
+  "fix": "The resultant sits nearer the bigger force. Use x̄ = ΣFx ÷ ΣF."
+ },
+ "forgot-divide-by-R": {
+  "name": "Stopped at ΣF·x and forgot to divide by R",
+  "kind": "Careless mistake",
+  "fix": "ΣF·x is a moment. Divide by R to get a distance."
+ },
+ "nearer-is-lighter": {
+  "name": "Thought the nearer force or support carries less",
+  "kind": "Wrong idea",
+  "fix": "The one nearer the resultant (or the load) carries more."
+ },
+ "split-equally": {
+  "name": "Shared the load equally between supports",
+  "kind": "Wrong idea",
+  "fix": "Equal sharing only happens when the load is in the middle."
+ },
+ "resultant-through-origin": {
+  "name": "Assumed the resultant passes through the reference point",
+  "kind": "Wrong idea",
+  "fix": "R passes through O only if ΣMO = 0. Otherwise it acts at d = ΣMO ÷ R."
+ },
+ "moment-divided-by-component": {
+  "name": "Divided the moment by Rx or Ry instead of R",
+  "kind": "Careless mistake",
+  "fix": "The arm is ΣMO ÷ R, using the full resultant."
+ },
+ "horizontal-force-no-moment": {
+  "name": "Thought a horizontal force has no moment about O",
+  "kind": "Wrong idea",
+  "fix": "A force off the pivot’s line turns the body, whichever way it points."
+ },
+ "force-balance-enough": {
+  "name": "Thought ΣF = 0 is enough for equilibrium",
+  "kind": "Wrong idea",
+  "fix": "Also ΣM = 0. Two equal opposite forces on different lines still turn the body."
+ },
+ "equilibrium-only-at-rest": {
+  "name": "Thought equilibrium means only at rest",
+  "kind": "Wrong idea",
+  "fix": "Steady straight-line motion is also equilibrium: net force and moment are zero."
+ },
+ "equilibrium-no-forces": {
+  "name": "Thought equilibrium means no forces act",
+  "kind": "Wrong idea",
+  "fix": "Forces can act. They just balance."
+ },
+ "equilibrant-same-as-resultant": {
+  "name": "Drew the balancing force along the resultant, not against it",
+  "kind": "Wrong idea",
+  "fix": "The balancing force is equal to the resultant but points the opposite way."
+ },
+ "lami-adjacent-angle": {
+  "name": "Used the angle next to the force instead of the one opposite",
+  "kind": "Wrong idea",
+  "fix": "In Lami’s theorem each force pairs with the angle between the other two."
+ },
+ "lami-ratio-inverted": {
+  "name": "Inverted the ratio of forces and sines",
+  "kind": "Careless mistake",
+  "fix": "F1 ÷ sin α1 = F2 ÷ sin α2, so F2 = F1 × sin α2 ÷ sin α1."
+ },
+ "lami-cos": {
+  "name": "Used cos instead of sin in Lami’s theorem",
+  "kind": "Wrong idea",
+  "fix": "Lami’s theorem uses the sine of each angle."
+ },
+ "lami-four-forces": {
+  "name": "Applied Lami’s theorem to more than three forces",
+  "kind": "Wrong idea",
+  "fix": "Lami’s theorem needs exactly three forces."
+ },
+ "lami-parallel-forces": {
+  "name": "Applied Lami’s theorem to parallel (non-concurrent) forces",
+  "kind": "Wrong idea",
+  "fix": "The three forces must be concurrent: lines meeting at one point."
+ },
+ "lami-not-equilibrium": {
+  "name": "Applied Lami’s theorem to a body that is not in equilibrium",
+  "kind": "Wrong idea",
+  "fix": "The body must be in equilibrium (net force zero)."
+ },
+ "lami-too-strict": {
+  "name": "Rejected a case where Lami’s theorem does apply",
+  "kind": "Not learned yet",
+  "fix": "Three concurrent coplanar forces in equilibrium: Lami’s theorem works."
+ },
+ "drop-reaction": {
+  "name": "Left a reaction off the free body diagram",
+  "kind": "Not learned yet",
+  "fix": "Every place the body touches something needs a reaction. Check each contact."
+ },
+ "normal-vertical": {
+  "name": "Drew the normal reaction vertical on a slope or wall",
+  "kind": "Wrong idea",
+  "fix": "The normal reaction is at right angles to the surface, whatever the slope."
+ },
+ "fbd-internal-forces": {
+  "name": "Included forces the body exerts on others, or internal forces",
+  "kind": "Wrong idea",
+  "fix": "Draw only forces acting ON the body. Its push on the surface belongs to the surface."
+ },
+ "smooth-friction": {
+  "name": "Gave a smooth surface a friction force",
+  "kind": "Wrong idea",
+  "fix": "A smooth surface pushes only at right angles to itself. No friction."
+ },
+ "reaction-into-surface": {
+  "name": "Drew the reaction pointing into the surface",
+  "kind": "Wrong idea",
+  "fix": "A surface can only push the body away from itself."
+ },
+ "rope-pushes": {
+  "name": "Drew a rope or cable pushing the body",
+  "kind": "Wrong idea",
+  "fix": "A rope can only pull, along its own length."
+ },
+ "rough-no-friction": {
+  "name": "Left friction out at a rough contact",
+  "kind": "Wrong idea",
+  "fix": "A rough contact gives a normal reaction and a friction force along the surface."
+ },
+ "roller-two-reactions": {
+  "name": "Gave a roller more than one reaction",
+  "kind": "Wrong idea",
+  "fix": "A roller can roll along the surface, so it gives one force, at right angles to the surface."
+ },
+ "pin-one-reaction": {
+  "name": "Gave a pin only one reaction",
+  "kind": "Wrong idea",
+  "fix": "A pin stops movement in any direction: two force components."
+ },
+ "pin-has-moment": {
+  "name": "Gave a pin a moment reaction",
+  "kind": "Wrong idea",
+  "fix": "A pin lets the beam turn, so it gives no moment."
+ },
+ "fixed-no-moment": {
+  "name": "Forgot the moment at a fixed support",
+  "kind": "Wrong idea",
+  "fix": "A fixed support also stops the beam turning: two forces and a moment."
+ },
+ "beam-type-mixup": {
+  "name": "Mixed up the names of beam types",
+  "kind": "Not learned yet",
+  "fix": "Cantilever: one fixed end. Simply supported: pin and roller at the ends. Overhanging: an end sticks out past a support."
+ },
+ "overhang-as-simple": {
+  "name": "Called an overhanging beam simply supported",
+  "kind": "Wrong idea",
+  "fix": "If the beam sticks out past a support, it is overhanging."
+ },
+ "udl-intensity-as-load": {
+  "name": "Used the UDL intensity w as the total load",
+  "kind": "Wrong idea",
+  "fix": "Total load = w × length. w is only the load per metre."
+ },
+ "udl-half-load": {
+  "name": "Halved the UDL load as if it were triangular",
+  "kind": "Wrong idea",
+  "fix": "A uniform load has total w × L. The ½ belongs to a triangular load."
+ },
+ "udl-wrong-place": {
+  "name": "Put the UDL’s point load at an end or at the beam centre",
+  "kind": "Wrong idea",
+  "fix": "The equivalent load acts at the middle of the loaded length."
+ },
+ "udl-whole-span": {
+  "name": "Used the whole span instead of the loaded length",
+  "kind": "Careless mistake",
+  "fix": "Multiply w by the length that is actually loaded."
+ },
+ "reactions-swapped": {
+  "name": "Swapped the two reactions",
+  "kind": "Careless mistake",
+  "fix": "The support nearer the load carries more. Check with ΣFy = 0."
+ },
+ "reaction-equals-load": {
+  "name": "Took one reaction as the whole load",
+  "kind": "Wrong idea",
+  "fix": "The two reactions share the load: RA + RB = total load."
+ },
+ "equal-split-offcentre": {
+  "name": "Split the load equally when it is not at the centre",
+  "kind": "Wrong idea",
+  "fix": "Equal shares only when the load is at midspan. Otherwise take moments."
+ },
+ "moment-arm-wrong": {
+  "name": "Used the wrong distance (moment arm) in a moment equation",
+  "kind": "Not learned yet",
+  "fix": "Arm = perpendicular distance from the pivot to the force."
+ },
+ "udl-total-per-support": {
+  "name": "Gave each support the whole UDL",
+  "kind": "Wrong idea",
+  "fix": "The supports share the load. Their reactions add up to w × L."
+ },
+ "overhang-ignored": {
+  "name": "Ignored the overhang when taking moments",
+  "kind": "Not learned yet",
+  "fix": "Measure the load’s arm from the pivot, including the overhang."
+ },
+ "overhang-moment-arm": {
+  "name": "Used the overhang length as the arm about the wrong support",
+  "kind": "Wrong idea",
+  "fix": "Take moments about one support: the arm to the other support is the span."
+ },
+ "cantilever-moment-dropped": {
+  "name": "Left the moment out of a cantilever wall reaction",
+  "kind": "Wrong idea",
+  "fix": "A fixed wall gives a force and a moment."
+ },
+ "sin-for-repose": {
+  "name": "Used sin or cos instead of tan for the angle of repose",
+  "kind": "Wrong idea",
+  "fix": "At the limit W sin α = μ W cos α, so tan α = μ."
+ },
+ "repose-depends-on-weight": {
+  "name": "Thought the angle of repose depends on the weight",
+  "kind": "Wrong idea",
+  "fix": "W cancels out of tan α = μ. A heavier block slips at the same angle."
+ },
+ "slope-sin-cos-swap": {
+  "name": "Swapped sin and cos when resolving the weight on a slope",
+  "kind": "Careless mistake",
+  "fix": "Along the slope: W sin α. At right angles to it: W cos α."
+ },
+ "n-equals-w-slope": {
+  "name": "Took N = W on a slope",
+  "kind": "Wrong idea",
+  "fix": "On a slope only part of the weight presses on the surface: N = W cos α."
+ },
+ "ladder-wall-friction": {
+  "name": "Gave a smooth wall a vertical (friction) force",
+  "kind": "Wrong idea",
+  "fix": "A smooth wall pushes only at right angles to itself: horizontal."
+ },
+ "ladder-weight-at-end": {
+  "name": "Put the ladder’s weight at its end instead of its middle",
+  "kind": "Wrong idea",
+  "fix": "A uniform ladder’s weight acts at its midpoint."
+ },
+ "lami-misuse": {
+  "name": "Used Lami’s theorem on more than three forces",
+  "kind": "Not learned yet",
+  "fix": "Lami needs exactly three concurrent forces. For four forces use ΣFx, ΣFy and ΣM."
+ },
+ "ladder-mu-on-wall": {
+  "name": "Used μ on the wall reaction for the floor friction",
+  "kind": "Wrong idea",
+  "fix": "Floor friction is limited by μ × the floor’s normal reaction N."
+ },
+ "ladder-angle-ignored": {
+  "name": "Thought the ladder angle does not affect slipping",
+  "kind": "Wrong idea",
+  "fix": "R = W/(2 tan θ): a steeper ladder needs less friction."
+ },
+ "ladder-angle-backwards": {
+  "name": "Got the effect of the ladder angle backwards",
+  "kind": "Wrong idea",
+  "fix": "Steeper ladder: smaller wall push, less friction needed, less likely to slip."
+ },
+ "ladder-person-ignored": {
+  "name": "Left the person’s weight out of the moment equation",
+  "kind": "Careless mistake",
+  "fix": "Every load adds its own moment about the foot."
+ },
+ "force-on-wrong-body": {
+  "name": "Drew the force the wedge exerts, not the force on the wedge",
+  "kind": "Wrong idea",
+  "fix": "The FBD shows forces acting ON the wedge. The block pushes into it."
+ },
+ "friction-never-flips": {
+  "name": "Kept friction pointing the same way when the motion reversed",
+  "kind": "Wrong idea",
+  "fix": "Friction always opposes the motion. Reverse the motion and friction flips."
+ },
+ "wedge-wrong-trig": {
+  "name": "Used sin, cos or the inverse of tan for the wedge force",
+  "kind": "Wrong idea",
+  "fix": "Smooth wedge: P = W tan α."
+ },
+ "wedge-force-equals-load": {
+  "name": "Took the pushing force equal to the load",
+  "kind": "Wrong idea",
+  "fix": "P = W tan α. It equals W only at 45°."
+ },
+ "wedge-friction-skipped": {
+  "name": "Left friction out of the wedge force",
+  "kind": "Not learned yet",
+  "fix": "Friction on the rough floor adds μN to the force needed."
+ },
+ "wedge-angle-backwards": {
+  "name": "Thought a smaller wedge angle needs more push",
+  "kind": "Wrong idea",
+  "fix": "P = W tan α, and tan α gets smaller with α."
+ },
+ "centroid-tri-half": {
+  "name": "Put a triangle’s centroid at half its height",
+  "kind": "Wrong idea",
+  "fix": "A triangle is wider near the base, so its centroid is one third of the height up from the base."
+ },
+ "centroid-wrong-end": {
+  "name": "Measured the centroid distance from the wrong end",
+  "kind": "Careless mistake",
+  "fix": "Check which edge the distance is measured from: 1/3 h from the base is 2/3 h from the apex."
+ },
+ "centroid-corner": {
+  "name": "Took a corner of the shape as the centroid",
+  "kind": "Wrong idea",
+  "fix": "The centroid is the balance point of the area, inside the shape, not at a corner."
+ },
+ "centroid-average": {
+  "name": "Averaged the part centroids without weighting by area",
+  "kind": "Wrong idea",
+  "fix": "Weight each centroid by its area: ȳ = ΣAy ÷ ΣA."
+ },
+ "centroid-ref-mix": {
+  "name": "Measured part distances from different reference lines",
+  "kind": "Careless mistake",
+  "fix": "Measure every y from the same reference line."
+ },
+ "symmetry-both": {
+  "name": "Thought one axis of symmetry fixes the whole centroid",
+  "kind": "Wrong idea",
+  "fix": "One axis of symmetry fixes only one coordinate. The other still has to be calculated."
+ },
+ "centroid-box-centre": {
+  "name": "Took the middle of the bounding box as the centroid",
+  "kind": "Wrong idea",
+  "fix": "The centroid is area-weighted, so it leans toward the heavier part of the shape."
+ },
+ "symmetry-ignored": {
+  "name": "Put the centroid off the axis of symmetry",
+  "kind": "Not learned yet",
+  "fix": "The centroid of a symmetric shape always lies on its axis of symmetry."
+ },
+ "bh3-swap": {
+  "name": "Swapped b and h in I = bh³/12",
+  "kind": "Careless mistake",
+  "fix": "The depth h (measured perpendicular to the axis) is the one that is cubed."
+ },
+ "bh3-over-3-centroid": {
+  "name": "Used bh³/3 about the centroid",
+  "kind": "Wrong idea",
+  "fix": "bh³/12 is about the centroid. bh³/3 is only about the base edge."
+ },
+ "forgot-twelve": {
+  "name": "Forgot to divide by 12",
+  "kind": "Careless mistake",
+  "fix": "I = bh³ ÷ 12 for a rectangle about its centroidal axis."
+ },
+ "k-no-root": {
+  "name": "Gave I/A as k, with no square root",
+  "kind": "Careless mistake",
+  "fix": "k = √(I/A). I/A is k²."
+ },
+ "k-sqrt-I-only": {
+  "name": "Took k as the square root of I alone",
+  "kind": "Wrong idea",
+  "fix": "k needs the area too: k = √(I ÷ A)."
+ },
+ "k-ignores-i": {
+  "name": "Thought k depends only on the area",
+  "kind": "Wrong idea",
+  "fix": "k = √(I/A): same area but more I gives a larger k."
+ },
+ "k-is-half-depth": {
+  "name": "Took k as half the depth",
+  "kind": "Wrong idea",
+  "fix": "For a rectangle k = h/√12 ≈ 0.29 h, much less than h/2."
+ },
+ "depth-linear": {
+  "name": "Thought I grows in step with depth",
+  "kind": "Wrong idea",
+  "fix": "I grows with the cube of the depth, so doubling depth gives 8× the I."
+ },
+ "depth-squared": {
+  "name": "Thought I grows with the square of depth",
+  "kind": "Wrong idea",
+  "fix": "I = bh³/12: depth is cubed, not squared."
+ },
+ "width-cubed": {
+  "name": "Cubed the width instead of the depth",
+  "kind": "Wrong idea",
+  "fix": "Depth is cubed; width appears only once."
+ },
+ "width-ignored": {
+  "name": "Forgot that width changes too",
+  "kind": "Careless mistake",
+  "fix": "Turning a plank on edge swaps b and h: use bh³ for both positions."
+ },
+ "same-area-same-i": {
+  "name": "Thought same area means same I",
+  "kind": "Wrong idea",
+  "fix": "Area counts how much material there is; I counts how far it is from the axis."
+ },
+ "parallel-no-ad2": {
+  "name": "Forgot the Ad² term",
+  "kind": "Not learned yet",
+  "fix": "I = Ic + A d². Moving the axis adds A d²."
+ },
+ "parallel-ad-no-square": {
+  "name": "Used A d instead of A d²",
+  "kind": "Careless mistake",
+  "fix": "The shift distance d is squared."
+ },
+ "parallel-sign": {
+  "name": "Subtracted Ad² when moving away from the centroid (or added it when moving toward)",
+  "kind": "Wrong idea",
+  "fix": "Away from the centroid, I rises: add A d². Toward it, I falls: subtract A d²."
+ },
+ "parallel-between-noncentroidal": {
+  "name": "Applied the parallel-axis theorem between two non-centroidal axes",
+  "kind": "Wrong idea",
+  "fix": "One of the two axes must pass through the centroid. Go to the centroid first, then out."
+ },
+ "perp-difference": {
+  "name": "Subtracted instead of adding: Iz = Ix − Iy",
+  "kind": "Wrong idea",
+  "fix": "Iz = Ix + Iy."
+ },
+ "perp-average": {
+  "name": "Averaged Ix and Iy",
+  "kind": "Wrong idea",
+  "fix": "The theorem adds them: Iz = Ix + Iy."
+ },
+ "perp-axis-in-plane": {
+  "name": "Thought the z axis lies in the plane of the shape",
+  "kind": "Not learned yet",
+  "fix": "z is perpendicular to the page, through the point where x and y cross."
+ },
+ "perp-split-missed": {
+  "name": "Took Ix = Iz for a symmetric plate",
+  "kind": "Wrong idea",
+  "fix": "Iz = Ix + Iy, so if Ix = Iy each is half of Iz."
+ },
+ "j-ix-only": {
+  "name": "Took J as Ixx only",
+  "kind": "Wrong idea",
+  "fix": "J = Ix + Iy: both axes in the plane count."
+ },
+ "j-halved": {
+  "name": "Took J as the average of Ix and Iy",
+  "kind": "Wrong idea",
+  "fix": "J is the sum Ix + Iy, not the average."
+ },
+ "j-product": {
+  "name": "Multiplied Ix and Iy",
+  "kind": "Wrong idea",
+  "fix": "Add them: J = Ix + Iy."
+ },
+ "j-is-i-circle": {
+  "name": "Used πd⁴/64 (the I of a circle) for J",
+  "kind": "Wrong idea",
+  "fix": "For a solid circle J = πd⁴/32. πd⁴/64 is Ix."
+ },
+ "j-radius-for-d": {
+  "name": "Put the radius into πd⁴/32",
+  "kind": "Careless mistake",
+  "fix": "In πd⁴/32, d is the diameter."
+ },
+ "j-d-squared": {
+  "name": "Treated J like an area, growing with d²",
+  "kind": "Wrong idea",
+  "fix": "J grows with d⁴, because r² comes in as well as the area."
+ },
+ "hole-added": {
+  "name": "Added the hole instead of subtracting it",
+  "kind": "Wrong idea",
+  "fix": "A hole removes material: subtract its area and its I."
+ },
+ "composite-no-ad2": {
+  "name": "Added only each part’s own Ic, no Ad²",
+  "kind": "Not learned yet",
+  "fix": "Each part also needs A d², from its centroid to the whole centroid."
+ },
+ "composite-wrong-d": {
+  "name": "Measured d from the wrong line, not from the whole centroid",
+  "kind": "Careless mistake",
+  "fix": "d runs from the part’s centroid to the centroid of the whole section."
+ },
+ "part-subtracted": {
+  "name": "Subtracted a solid part",
+  "kind": "Wrong idea",
+  "fix": "Solid parts add; only holes subtract."
+ },
+ "i-base-as-centroidal": {
+  "name": "Used I about the base as I about the centroid",
+  "kind": "Wrong idea",
+  "fix": "I about the base is larger. Subtract A ȳ² to get the centroidal I."
+ },
+ "centroid-moves-with-reference": {
+  "name": "Thought the centroid moves when the reference line changes",
+  "kind": "Wrong idea",
+  "fix": "The centroid is fixed in the shape. Only the number you measure changes."
+ },
+ "mass-as-weight": {
+  "name": "Used mass instead of weight as the force",
+  "kind": "Careless mistake",
+  "fix": "Lifting force = weight = m g. Multiply the mass by 10."
+ },
+ "work-angle-wrong": {
+  "name": "Ignored the angle, or used sin θ for cos θ",
+  "kind": "Wrong idea",
+  "fix": "Only the part of the force along the movement does work: F d cos θ."
+ },
+ "work-friction-positive": {
+  "name": "Counted the work of friction as positive",
+  "kind": "Wrong idea",
+  "fix": "Friction opposes the motion, so its work is negative."
+ },
+ "friction-no-work": {
+  "name": "Thought friction does no work",
+  "kind": "Wrong idea",
+  "fix": "Friction acts along the movement, so it does (negative) work."
+ },
+ "energy-momentum-mix": {
+  "name": "Mixed up kinetic energy and momentum",
+  "kind": "Wrong idea",
+  "fix": "Work changes kinetic energy ½mv², not momentum mv."
+ },
+ "ke-no-half": {
+  "name": "Left out the ½ in kinetic energy",
+  "kind": "Careless mistake",
+  "fix": "KE = ½ m v²."
+ },
+ "ke-v-not-squared": {
+  "name": "Did not square the speed",
+  "kind": "Wrong idea",
+  "fix": "KE depends on v²: double the speed, four times the energy."
+ },
+ "friction-work-ignored": {
+  "name": "Left friction out of the work–energy sum",
+  "kind": "Not learned yet",
+  "fix": "Net work = push work minus friction work."
+ },
+ "impulse-no-time": {
+  "name": "Gave m Δv as the force, forgetting to divide by time",
+  "kind": "Careless mistake",
+  "fix": "F t = m Δv, so F = m Δv ÷ t."
+ },
+ "impulse-final-only": {
+  "name": "Used only the final momentum, not the change",
+  "kind": "Wrong idea",
+  "fix": "Impulse = final momentum − initial momentum."
+ },
+ "momentum-impulse-mix": {
+  "name": "Mixed up momentum (mv) and impulse (Ft)",
+  "kind": "Not learned yet",
+  "fix": "Momentum is m v. Impulse is F t. Impulse changes momentum."
+ },
+ "impulse-sign-ignored": {
+  "name": "Ignored direction: subtracted speeds on a rebound",
+  "kind": "Wrong idea",
+  "fix": "On a rebound the velocity reverses, so the speeds add: m(v + u)."
+ },
+ "impulse-direction-velocity": {
+  "name": "Put the impulse along the velocity",
+  "kind": "Wrong idea",
+  "fix": "Impulse points along the force, not the velocity."
+ },
+ "inertia-along-acc": {
+  "name": "Drew the inertia force along the acceleration",
+  "kind": "Wrong idea",
+  "fix": "The inertia force acts opposite to the acceleration."
+ },
+ "inertia-opposes-velocity": {
+  "name": "Drew the inertia force against the velocity",
+  "kind": "Wrong idea",
+  "fix": "Inertia is opposite to the acceleration, not the velocity. When slowing down, those are different."
+ },
+ "inertia-forgotten": {
+  "name": "Balanced the forces without the inertia force",
+  "kind": "Not learned yet",
+  "fix": "Add the inertia force m a before setting the sum to zero."
+ },
+ "dalembert-sign-wrong": {
+  "name": "Used m(g − a) for a lift accelerating up",
+  "kind": "Wrong idea",
+  "fix": "Up with acceleration a: T = m(g + a). Down with a: T = m(g − a)."
+ },
+ "closed-vs-isolated": {
+  "name": "Treated a closed system as isolated (thinks nothing at all crosses)",
+  "kind": "Wrong idea",
+  "fix": "Closed: no mass crosses, but heat and work can. Isolated: nothing crosses."
+ },
+ "open-means-no-boundary": {
+  "name": "Thought an open system has no boundary, or that only energy crosses it",
+  "kind": "Wrong idea",
+  "fix": "An open system has a boundary too. Mass flows across it, along with energy."
+ },
+ "adiabatic-is-isothermal": {
+  "name": "Took adiabatic to mean constant temperature",
+  "kind": "Wrong idea",
+  "fix": "Adiabatic means no heat crosses. The temperature can still change, for example by compression."
+ },
+ "diathermic-no-heat": {
+  "name": "Thought a diathermic wall blocks heat",
+  "kind": "Wrong idea",
+  "fix": "Diathermic walls let heat through. Adiabatic walls block it."
+ },
+ "mixture-is-heterogeneous": {
+  "name": "Thought any mixture is heterogeneous",
+  "kind": "Wrong idea",
+  "fix": "A mixture that is uniform throughout, like salt water or air, is homogeneous."
+ },
+ "one-substance-homogeneous": {
+  "name": "Thought one substance always means homogeneous",
+  "kind": "Wrong idea",
+  "fix": "Ice in water is one substance but two phases, so it is heterogeneous."
+ },
+ "macro-needs-molecules": {
+  "name": "Thought the macroscopic view needs data on single molecules",
+  "kind": "Wrong idea",
+  "fix": "The macroscopic view uses measurable averages (P, T, V). It needs no molecule data."
+ },
+ "micro-is-instruments": {
+  "name": "Thought the microscopic view is the one that uses instruments",
+  "kind": "Wrong idea",
+  "fix": "Microscopic follows single molecules. Gauges and thermometers measure macroscopic properties."
+ },
+ "equilibrium-is-steady": {
+  "name": "Took a steady state for equilibrium",
+  "kind": "Wrong idea",
+  "fix": "In equilibrium nothing flows at all. A steady flow of heat is not equilibrium."
+ },
+ "partial-equilibrium": {
+  "name": "Thought one kind of balance is enough",
+  "kind": "Wrong idea",
+  "fix": "Equilibrium needs thermal, mechanical and chemical balance together."
+ },
+ "intensive-extensive-swap": {
+  "name": "Swapped intensive and extensive properties",
+  "kind": "Wrong idea",
+  "fix": "Intensive (T, P, density) do not depend on the amount. Extensive (mass, V, energy) do."
+ },
+ "intensive-halves": {
+  "name": "Thought an intensive property halves when the system is cut in half",
+  "kind": "Wrong idea",
+  "fix": "Cut a system in half: mass and volume halve, but T and P stay the same."
+ },
+ "state-process-swap": {
+  "name": "Mixed up state and process",
+  "kind": "Not learned yet",
+  "fix": "A state is a condition. A process is the change between two states."
+ },
+ "cycle-is-any-process": {
+  "name": "Called any process a cycle",
+  "kind": "Wrong idea",
+  "fix": "A cycle ends in the same state it started in."
+ },
+ "cycle-needs-same-path": {
+  "name": "Thought a cycle must return along the same path",
+  "kind": "Wrong idea",
+  "fix": "A cycle only has to end at its start state. The way back can be different."
+ },
+ "fast-is-quasi": {
+  "name": "Thought a fast process can be quasi-static",
+  "kind": "Wrong idea",
+  "fix": "Quasi-static means so slow that the system is always almost in equilibrium."
+ },
+ "quasi-is-constant-pressure": {
+  "name": "Thought quasi-static means constant pressure",
+  "kind": "Wrong idea",
+  "fix": "Quasi-static is about staying near equilibrium. The pressure can change."
+ },
+ "heat-is-property": {
+  "name": "Treated heat as a property (a point function)",
+  "kind": "Wrong idea",
+  "fix": "Heat depends on the path. Only properties like U, P and T depend on the end states alone."
+ },
+ "point-path-swap": {
+  "name": "Mixed up point and path functions",
+  "kind": "Not learned yet",
+  "fix": "Properties are point functions. Heat and work are path functions."
+ },
+ "cycle-work-zero": {
+  "name": "Thought net work over a cycle is zero because the gas returns to its start",
+  "kind": "Wrong idea",
+  "fix": "Properties return to their start values. Work and heat do not need to: net work equals net heat."
+ },
+ "heat-in-only": {
+  "name": "Counted only the heat added, and forgot the heat rejected",
+  "kind": "Careless mistake",
+  "fix": "Add all heats with signs. Heat leaving counts as negative."
+ },
+ "zeroth-law-needs-contact": {
+  "name": "Thought two bodies must touch for the zeroth law to apply",
+  "kind": "Wrong idea",
+  "fix": "Each body only has to be in equilibrium with the same third body, such as a thermometer."
+ },
+ "zeroth-is-energy-conservation": {
+  "name": "Mixed up the zeroth law with energy conservation",
+  "kind": "Not learned yet",
+  "fix": "The zeroth law defines temperature. Energy conservation is the first law."
+ },
+ "kelvin-offset": {
+  "name": "Added or subtracted 273 the wrong way",
+  "kind": "Careless mistake",
+  "fix": "K = °C + 273. Kelvin numbers are bigger than °C numbers."
+ },
+ "delta-offset": {
+  "name": "Added 273 to a temperature difference",
+  "kind": "Wrong idea",
+  "fix": "A change of 1 K equals a change of 1 °C. Do not add 273 to differences."
+ },
+ "work-sign-reversed": {
+  "name": "Reversed the work sign convention",
+  "kind": "Wrong idea",
+  "fix": "W is positive when the system does work, and negative when work is done on it."
+ },
+ "work-always-positive": {
+  "name": "Took work as always positive",
+  "kind": "Wrong idea",
+  "fix": "Work done on the system is negative in this convention."
+ },
+ "pv-forgot-dv": {
+  "name": "Used P × V instead of P × ΔV",
+  "kind": "Careless mistake",
+  "fix": "Work = P × (V₂ − V₁), using the change in volume."
+ },
+ "work-needs-pressure-change": {
+  "name": "Thought work needs a pressure change instead of a volume change",
+  "kind": "Wrong idea",
+  "fix": "Displacement work needs the volume to change. A rigid tank does no such work."
+ },
+ "area-wrong-side": {
+  "name": "Took the area above the curve (or the wrong area) as the work",
+  "kind": "Wrong idea",
+  "fix": "Work is the area under the curve, down to the V axis."
+ },
+ "slope-is-work": {
+  "name": "Took the slope of the line as the work",
+  "kind": "Wrong idea",
+  "fix": "Work is the area under the curve, not its slope."
+ },
+ "ignores-pressure": {
+  "name": "Compared the volume change only and ignored the pressure",
+  "kind": "Wrong idea",
+  "fix": "Area = height × width. Both pressure and volume change matter."
+ },
+ "start-pressure-used": {
+  "name": "Used the starting pressure for the whole process",
+  "kind": "Careless mistake",
+  "fix": "When pressure changes, use the average pressure (or the area)."
+ },
+ "trapezoid-max-p": {
+  "name": "Used the final, highest pressure for the whole process",
+  "kind": "Careless mistake",
+  "fix": "For a straight line, use the average of P₁ and P₂."
+ },
+ "isochoric-work-nonzero": {
+  "name": "Thought a constant-volume process does work",
+  "kind": "Wrong idea",
+  "fix": "No volume change means no displacement work."
+ },
+ "process-type-swap": {
+  "name": "Mixed up constant-pressure and constant-volume lines",
+  "kind": "Not learned yet",
+  "fix": "Constant P is a horizontal line. Constant V is a vertical line."
+ },
+ "path-work-same": {
+  "name": "Thought work is the same on every path between two states",
+  "kind": "Wrong idea",
+  "fix": "Work is a path function. Each path has a different area under it."
+ },
+ "steeper-path-more-work": {
+  "name": "Thought the straight or steeper path does the most work",
+  "kind": "Wrong idea",
+  "fix": "Compare the areas under the paths, not their shape."
+ },
+ "work-only-pv": {
+  "name": "Thought only expansion and compression count as work",
+  "kind": "Wrong idea",
+  "fix": "Stirring, electric current and springs also transfer work."
+ },
+ "non-pv-work-is-heat": {
+  "name": "Called stirring or electrical work heat",
+  "kind": "Wrong idea",
+  "fix": "Shaft and electrical work are work. Heat needs a temperature difference."
+ },
+ "work-heat-swap": {
+  "name": "Mixed up what counts as work and what counts as heat",
+  "kind": "Wrong idea",
+  "fix": "Heat flows because of a temperature difference. Other energy crossing the boundary is work."
+ },
+ "net-work-sum-not-area": {
+  "name": "Added the works instead of finding the area enclosed",
+  "kind": "Wrong idea",
+  "fix": "Net work of a cycle is the area enclosed by the loop."
+ },
+ "cycle-direction-reversed": {
+  "name": "Got the direction of the cycle backwards",
+  "kind": "Wrong idea",
+  "fix": "Clockwise on a P–V diagram gives positive net work. Anticlockwise gives negative."
+ },
+ "heat-stored": {
+  "name": "Thought a hot body contains heat",
+  "kind": "Wrong idea",
+  "fix": "A hot body has internal energy. Heat is energy only while it crosses the boundary."
+ },
+ "heat-sign-reversed": {
+  "name": "Reversed the heat sign",
+  "kind": "Careless mistake",
+  "fix": "Q is positive when heat is added to the system."
+ },
+ "heat-direction-reversed": {
+  "name": "Drew heat flowing from cold to hot",
+  "kind": "Wrong idea",
+  "fix": "Heat flows from the hotter body to the colder one."
+ },
+ "forgot-mass": {
+  "name": "Left out the mass",
+  "kind": "Careless mistake",
+  "fix": "Q = m × c × ΔT. Multiply by the mass."
+ },
+ "temperature-not-difference": {
+  "name": "Used the final temperature instead of the change",
+  "kind": "Wrong idea",
+  "fix": "Use ΔT = T₂ − T₁, not T₂."
+ },
+ "higher-c-hotter": {
+  "name": "Thought a higher specific heat gives a bigger temperature rise",
+  "kind": "Wrong idea",
+  "fix": "ΔT = Q / (m c). A larger c means a smaller ΔT."
+ },
+ "same-q-same-dt": {
+  "name": "Thought the same heat gives the same temperature rise",
+  "kind": "Wrong idea",
+  "fix": "ΔT also depends on the mass and the specific heat."
+ },
+ "latent-sensible-mix": {
+  "name": "Mixed up sensible and latent heat steps",
+  "kind": "Wrong idea",
+  "fix": "A phase change uses m × L. A temperature change uses m c ΔT. Add both if both happen."
+ },
+ "latent-heat-raises-temperature": {
+  "name": "Thought temperature rises during melting or boiling",
+  "kind": "Wrong idea",
+  "fix": "During a phase change the heat changes the phase. The temperature stays constant."
+ },
+ "first-law-q-plus-w": {
+  "name": "Wrote ΔU = Q + W with W as work done by the system",
+  "kind": "Wrong idea",
+  "fix": "With W positive when done by the system: ΔU = Q − W."
+ },
+ "cycle-qw-zero": {
+  "name": "Thought net heat or net work is zero over a cycle",
+  "kind": "Wrong idea",
+  "fix": "Over a cycle ΔU = 0, so net heat equals net work. Neither has to be zero."
+ },
+ "kp-clausius-swap": {
+  "name": "Mixed up the Kelvin–Planck and Clausius statements",
+  "kind": "Not learned yet",
+  "fix": "Kelvin–Planck is about engines (heat to work). Clausius is about heat flowing from cold to hot."
+ },
+ "clausius-forbids-fridge": {
+  "name": "Thought Clausius says heat can never go from cold to hot",
+  "kind": "Wrong idea",
+  "fix": "It can, if work is supplied. Clausius forbids it happening by itself."
+ },
+ "PMM2-violates-first-law": {
+  "name": "Thought turning one reservoir’s heat fully into work breaks the first law",
+  "kind": "Wrong idea",
+  "fix": "Such a machine conserves energy. It breaks the second law."
+ },
+ "pmm1-violates-second": {
+  "name": "Thought work from nothing breaks only the second law",
+  "kind": "Wrong idea",
+  "fix": "More work out than energy in breaks the first law."
+ },
+ "efficiency-100-ok": {
+  "name": "Thought 100 % efficiency is possible if there is no friction",
+  "kind": "Wrong idea",
+  "fix": "Even without friction, an engine must reject some heat. Efficiency is below 100 %."
+ },
+ "turning-vs-facing": {
+  "name": "Mixed up turning with facing",
+  "kind": "Wrong idea",
+  "fix": "Turning cuts along the length of the work. Facing cuts across the end to make it flat."
+ },
+ "drill-vs-ream": {
+  "name": "Mixed up drilling with reaming",
+  "kind": "Wrong idea",
+  "fix": "Drilling makes the hole. Reaming only finishes a hole that already exists."
+ },
+ "tool-work-motion-swap": {
+  "name": "Swapped which one spins: tool or work",
+  "kind": "Wrong idea",
+  "fix": "In turning the work spins. In drilling and milling the tool spins."
+ },
+ "rpm-not-converted": {
+  "name": "Forgot to divide by 1000 (mm to m)",
+  "kind": "Careless mistake",
+  "fix": "v = πDN ÷ 1000 gives m/min when D is in mm."
+ },
+ "radius-for-diameter": {
+  "name": "Used the radius instead of the diameter",
+  "kind": "Careless mistake",
+  "fix": "The formula uses the diameter D of the work."
+ },
+ "speed-is-rpm": {
+  "name": "Thought cutting speed depends only on rpm",
+  "kind": "Wrong idea",
+  "fix": "Cutting speed is the speed at the surface, so it depends on both diameter and rpm."
+ },
+ "base-metal-melts-brazing": {
+  "name": "Thought the base metal melts in brazing or soldering",
+  "kind": "Wrong idea",
+  "fix": "Only the filler melts. In brazing and soldering the base metal stays solid."
+ },
+ "solder-vs-braze-temperature": {
+  "name": "Mixed up soldering and brazing temperatures",
+  "kind": "Not learned yet",
+  "fix": "Soldering uses a filler that melts below 450 °C. Brazing uses one that melts above 450 °C."
+ },
+ "braze-is-weld": {
+  "name": "Treated brazing as welding",
+  "kind": "Wrong idea",
+  "fix": "Welding fuses the base metals together. Brazing joins them with a different filler and does not melt them."
+ },
+ "arc-gas-swap": {
+  "name": "Mixed up arc welding and gas welding",
+  "kind": "Wrong idea",
+  "fix": "Arc welding gets its heat from an electric arc. Gas welding uses a flame."
+ },
+ "flux-filler-mixup": {
+  "name": "Took flux for filler metal",
+  "kind": "Wrong idea",
+  "fix": "Flux cleans and shields the joint. The filler is the metal that fills it."
+ },
+ "weld-step-slip": {
+  "name": "Welding steps in the wrong order",
+  "kind": "Careless mistake",
+  "fix": "Prepare and set up first, then weld, then clean off the slag."
+ },
+ "riser-gate-swap": {
+  "name": "Mixed up the gate and the riser",
+  "kind": "Wrong idea",
+  "fix": "The gate lets metal in. The riser holds extra metal to feed the casting as it shrinks."
+ },
+ "pour-before-closing": {
+  "name": "Poured before the mould was closed",
+  "kind": "Careless mistake",
+  "fix": "Close the mould first, then pour."
+ },
+ "pattern-left-in-mould": {
+  "name": "Left the pattern in the sand when closing the mould",
+  "kind": "Wrong idea",
+  "fix": "Remove the pattern first. The cavity it leaves is where the metal goes."
+ },
+ "pattern-same-size-as-casting": {
+  "name": "Made the pattern the same size as the casting",
+  "kind": "Wrong idea",
+  "fix": "The metal shrinks as it cools, so the pattern must be a little bigger."
+ },
+ "shrinkage-direction-swap": {
+  "name": "Made the pattern smaller to allow for shrinkage",
+  "kind": "Wrong idea",
+  "fix": "Shrinkage makes the casting smaller than the pattern, so the pattern is larger."
+ },
+ "allowance-purpose-swap": {
+  "name": "Mixed up shrinkage, draft and machining allowances",
+  "kind": "Not learned yet",
+  "fix": "Shrinkage: metal contracts. Draft: taper so the pattern lifts out. Machining: extra metal to cut away."
+ },
+ "machining-allowance-ignored": {
+  "name": "Left out the machining allowance",
+  "kind": "Careless mistake",
+  "fix": "Add the machining allowance to the casting size before adding shrinkage."
+ },
+ "open-closed-die-swap": {
+  "name": "Swapped open and closed die forging",
+  "kind": "Wrong idea",
+  "fix": "Open dies are flat and the metal spreads freely. Closed dies have a cavity that gives the shape."
+ },
+ "flash-open-die": {
+  "name": "Thought flash forms in open die forging",
+  "kind": "Wrong idea",
+  "fix": "Flash is the extra metal squeezed out of a closed die."
+ },
+ "forging-is-casting": {
+  "name": "Thought forging melts the metal",
+  "kind": "Wrong idea",
+  "fix": "Forging shapes hot, solid metal with force. Casting pours molten metal."
+ },
+ "upset-draw-swap": {
+  "name": "Swapped upsetting and drawing out",
+  "kind": "Wrong idea",
+  "fix": "Upsetting shortens and fattens. Drawing out lengthens and thins."
+ },
+ "forge-op-mixup": {
+  "name": "Mixed up other forging operations",
+  "kind": "Not learned yet",
+  "fix": "Fullering spreads metal, punching makes a hole, bending forms an angle."
+ },
+ "volume-not-conserved": {
+  "name": "Thought the volume changes when metal is forged",
+  "kind": "Wrong idea",
+  "fix": "The volume stays the same. A shorter bar must be thicker."
+ },
+ "area-diameter-mixup": {
+  "name": "Used the area ratio as the diameter ratio",
+  "kind": "Careless mistake",
+  "fix": "Area goes with diameter squared. Take the square root for the diameter."
+ },
+ "tailstock-drives-work": {
+  "name": "Thought the tailstock drives the work",
+  "kind": "Wrong idea",
+  "fix": "The headstock spindle drives the work. The tailstock only supports it."
+ },
+ "lathe-part-swap": {
+  "name": "Mixed up lathe parts and their jobs",
+  "kind": "Not learned yet",
+  "fix": "Carriage carries the tool. Tool post holds it. Bed guides both."
+ },
+ "lathe-spec-is-motor-power": {
+  "name": "Took motor power as the size of the lathe",
+  "kind": "Wrong idea",
+  "fix": "Lathe size is swing and distance between centres, not motor power."
+ },
+ "swing-is-length": {
+  "name": "Mixed up swing and length",
+  "kind": "Wrong idea",
+  "fix": "Swing is the largest diameter. Centre distance is the longest job."
+ },
+ "swing-is-radius": {
+  "name": "Took swing as the radius",
+  "kind": "Wrong idea",
+  "fix": "Swing is a diameter: twice the centre height."
+ },
+ "bed-vs-centre-length": {
+  "name": "Used the bed length for the longest job",
+  "kind": "Not learned yet",
+  "fix": "The longest job is the distance between centres, which is less than the bed length."
+ },
+ "boring-vs-turning": {
+  "name": "Mixed up boring and turning",
+  "kind": "Wrong idea",
+  "fix": "Boring enlarges a hole from inside. Turning cuts the outside."
+ },
+ "knurling-removes-metal": {
+  "name": "Thought knurling cuts chips",
+  "kind": "Wrong idea",
+  "fix": "Knurling presses a pattern into the surface. No chip is cut."
+ },
+ "lathe-sequence-slip": {
+  "name": "Lathe operations in the wrong order",
+  "kind": "Careless mistake",
+  "fix": "Mount, face, turn, finish the surface, and part off last."
+ },
+ "grind-for-bulk": {
+  "name": "Used grinding to remove a lot of metal",
+  "kind": "Wrong idea",
+  "fix": "Grinding is for fine finish. Remove bulk metal by cutting."
+ },
+ "machine-job-mismatch": {
+  "name": "Picked a machine that does not suit the job",
+  "kind": "Not learned yet",
+  "fix": "Saw cuts off, drill makes holes, mill makes flats and slots, grinder finishes."
+ },
+ "up-down-milling-swap": {
+  "name": "Swapped up milling and down milling",
+  "kind": "Wrong idea",
+  "fix": "Up milling: cutter turns against the feed. Down milling: cutter turns with the feed."
+ },
+ "down-milling-backlash": {
+  "name": "Ignored backlash in down milling",
+  "kind": "Not learned yet",
+  "fix": "Down milling pulls the work into the cutter, so it needs a machine with no backlash."
+ },
+ "cnc-needs-no-program": {
+  "name": "Thought a CNC machine works without a program",
+  "kind": "Wrong idea",
+  "fix": "CNC means computer numerical control: it follows a stored program."
+ },
+ "cnc-no-operator": {
+  "name": "Thought CNC needs no operator",
+  "kind": "Wrong idea",
+  "fix": "Someone still sets up the tools, loads the work and checks the first part."
+ },
+ "cnc-always-better": {
+  "name": "Thought CNC is best for every job",
+  "kind": "Wrong idea",
+  "fix": "CNC pays off for repeat or complex parts. A simple one-off may be quicker by hand."
+ },
+ "g00-is-cutting-feed": {
+  "name": "Thought G00 cuts at the set feed",
+  "kind": "Wrong idea",
+  "fix": "G00 is a rapid move with no cutting. G01 cuts at the feed rate."
+ },
+ "spindle-on-off-swap": {
+  "name": "Swapped spindle on and spindle stop",
+  "kind": "Careless mistake",
+  "fix": "M03 starts the spindle. M05 stops it."
+ },
+ "g-m-code-swap": {
+  "name": "Mixed up G codes and M codes",
+  "kind": "Not learned yet",
+  "fix": "G codes are moves. M codes are machine actions like spindle and program end."
+ },
+ "cnc-sequence-slip": {
+  "name": "Program lines in the wrong order",
+  "kind": "Careless mistake",
+  "fix": "Start the spindle, move to the start point, cut, clear the work, end."
+ },
+ "fdm-order-slip": {
+  "name": "FDM steps in the wrong order",
+  "kind": "Careless mistake",
+  "fix": "Model, slice, heat, print, then remove the part and supports."
+ },
+ "fdm-vs-other-am": {
+  "name": "Mixed up FDM with powder or resin printing",
+  "kind": "Wrong idea",
+  "fix": "FDM melts plastic filament and lays it down. It does not use powder or liquid resin."
+ },
+ "fdm-part-swap": {
+  "name": "Mixed up the parts of an FDM printer",
+  "kind": "Not learned yet",
+  "fix": "The spool feeds filament, the nozzle melts it, the bed holds the part."
+ },
+ "additive-removes-material": {
+  "name": "Thought additive manufacturing cuts material away",
+  "kind": "Wrong idea",
+  "fix": "Additive builds the part up layer by layer. Subtractive cuts it from a block."
+ },
+ "subtractive-builds-up": {
+  "name": "Thought machining builds a part up",
+  "kind": "Wrong idea",
+  "fix": "Machining starts from a block and removes metal as chips."
+ },
+ "additive-for-mass-production": {
+  "name": "Chose 3D printing for thousands of identical parts",
+  "kind": "Wrong idea",
+  "fix": "Printing is slow per part. Large batches suit dies, moulds or machining."
+ },
+ "complex-needs-machining": {
+  "name": "Thought complex internal shapes need machining",
+  "kind": "Wrong idea",
+  "fix": "Printing can build internal channels and lattices that tools cannot reach."
+ },
+ "waste-is-part-mass": {
+  "name": "Gave the part mass as the waste",
+  "kind": "Careless mistake",
+  "fix": "Waste = starting block − finished part."
+ },
+ "casting-for-one-off": {
+  "name": "Chose a tooling-heavy process for one or a few parts",
+  "kind": "Wrong idea",
+  "fix": "Patterns and dies cost a lot. For a few parts use machining or printing."
+ },
+ "ignore-shape-feature": {
+  "name": "Ignored a key shape feature (hollow, thin, long)",
+  "kind": "Not learned yet",
+  "fix": "Check the shape first: can the process make this feature?"
+ },
+ "ignore-material-property": {
+  "name": "Ignored the strength or material needed",
+  "kind": "Not learned yet",
+  "fix": "Check material and strength: forging is strong, casting less so, FDM is plastic."
+ },
+ "process-by-habit": {
+  "name": "Chose machining (or any familiar process) without comparing",
+  "kind": "Wrong idea",
+  "fix": "Compare quantity, shape, material and cost before choosing."
+ }
+}

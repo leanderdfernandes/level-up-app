@@ -1,0 +1,1703 @@
+{
+ "python-compiled-first": {
+  "name": "Thought Python must be compiled to machine code before it runs",
+  "kind": "Wrong idea",
+  "fix": "You run a .py file straight away: Python turns it into bytecode and runs it in one go.",
+  "kc": "P1.1"
+ },
+ "python-features-gap": {
+  "name": "Missed a feature of Python",
+  "kind": "Not learned yet",
+  "fix": "Python is interpreted, portable, dynamically typed, uses indentation and has a large standard library.",
+  "kc": "P1.1"
+ },
+ "error-skipped-line": {
+  "name": "Thought Python skips a line that fails",
+  "kind": "Wrong idea",
+  "fix": "An error stops the program at that line; lines before it have already run.",
+  "kc": "P1.1"
+ },
+ "pvm-is-hardware": {
+  "name": "Thought the Python virtual machine is a separate machine",
+  "kind": "Wrong idea",
+  "fix": "The PVM is a program, part of the python interpreter, that carries out bytecode.",
+  "kc": "P1.2"
+ },
+ "pyc-machine-code": {
+  "name": "Thought .pyc files hold machine code",
+  "kind": "Wrong idea",
+  "fix": "A .pyc holds bytecode for the PVM, not machine code for the CPU.",
+  "kc": "P1.2"
+ },
+ "pvm-runs-source": {
+  "name": "Thought the PVM reads the source text directly",
+  "kind": "Wrong idea",
+  "fix": "Python first compiles the whole file to bytecode; the PVM runs the bytecode.",
+  "kc": "P1.2"
+ },
+ "c-syntax": {
+  "name": "Expected C syntax such as braces and semicolons",
+  "kind": "Wrong idea",
+  "fix": "Python ends a statement at the end of the line and marks blocks with a colon and indentation.",
+  "kc": "P1.3"
+ },
+ "declare-types": {
+  "name": "Expected to declare variable types",
+  "kind": "Wrong idea",
+  "fix": "Python has no type words before names: x = 5 is enough, and the value carries the type.",
+  "kc": "P1.3"
+ },
+ "indent-cosmetic": {
+  "name": "Thought indentation is only for looks",
+  "kind": "Wrong idea",
+  "fix": "In Python the indentation is what marks which lines belong to a block.",
+  "kc": "P1.3"
+ },
+ "python-untyped": {
+  "name": "Thought Python values have no type",
+  "kind": "Wrong idea",
+  "fix": "Every value has a type; only the names are free to point at any type.",
+  "kc": "P1.3"
+ },
+ "docstring-ignored": {
+  "name": "Thought a docstring is thrown away like a comment",
+  "kind": "Wrong idea",
+  "fix": "A docstring is a real string: Python keeps it as the function’s __doc__.",
+  "kc": "P2.1"
+ },
+ "hash-in-string": {
+  "name": "Thought # inside a string starts a comment",
+  "kind": "Wrong idea",
+  "fix": "Inside quotes, # is just a character in the text.",
+  "kc": "P2.1"
+ },
+ "hash-not-comment": {
+  "name": "Missed that a # line is a comment",
+  "kind": "Not learned yet",
+  "fix": "Everything from a # (outside a string) to the end of the line is ignored.",
+  "kc": "P2.1"
+ },
+ "inline-comment-line": {
+  "name": "Thought a line with a comment at the end is skipped",
+  "kind": "Wrong idea",
+  "fix": "Code before the # still runs; only the rest of the line is ignored.",
+  "kc": "P2.1"
+ },
+ "docstring-anywhere": {
+  "name": "Thought any string in a function is its docstring",
+  "kind": "Not learned yet",
+  "fix": "Only a string on the first line of the body becomes the docstring.",
+  "kc": "P2.1"
+ },
+ "float-whole-is-int": {
+  "name": "Thought a whole-number float like 3.0 is an int",
+  "kind": "Wrong idea",
+  "fix": "A decimal point (or /) makes a float, even when the value is whole: 3.0 is a float.",
+  "kc": "P2.2"
+ },
+ "quoted-number": {
+  "name": "Thought digits in quotes are a number",
+  "kind": "Wrong idea",
+  "fix": "\"5\" is text (str). Quotes make a string, whatever is inside.",
+  "kc": "P2.2"
+ },
+ "types-never-equal": {
+  "name": "Thought values of different types are never equal",
+  "kind": "Wrong idea",
+  "fix": "5 == 5.0 is True: Python compares the numbers even though the types differ.",
+  "kc": "P2.2"
+ },
+ "base-prefix-ignored": {
+  "name": "Read 0b, 0o or 0x digits as a decimal number",
+  "kind": "Wrong idea",
+  "fix": "0b101 is binary for 5. print always shows the value in base 10.",
+  "kc": "P2.3"
+ },
+ "bool-is-string": {
+  "name": "Thought True and False are strings",
+  "kind": "Wrong idea",
+  "fix": "True and False are bool values, and in maths they act as 1 and 0.",
+  "kc": "P2.3"
+ },
+ "name-starts-digit": {
+  "name": "Started a name with a digit",
+  "kind": "Not learned yet",
+  "fix": "A name may contain digits but must start with a letter or _.",
+  "kc": "P2.4"
+ },
+ "name-bad-char": {
+  "name": "Used a hyphen, space or symbol in a name",
+  "kind": "Not learned yet",
+  "fix": "Names use only letters, digits and _. Write total_marks, not total-marks.",
+  "kc": "P2.4"
+ },
+ "name-is-keyword": {
+  "name": "Used a reserved word as a name",
+  "kind": "Not learned yet",
+  "fix": "Words like class, for, if and True belong to Python and can’t be names.",
+  "kc": "P2.4"
+ },
+ "caps-makes-constant": {
+  "name": "Thought UPPER_CASE makes a value constant",
+  "kind": "Wrong idea",
+  "fix": "Capitals only tell people “don’t change this”. Python still lets you reassign it.",
+  "kc": "P2.4"
+ },
+ "name-too-strict": {
+  "name": "Rejected a valid name",
+  "kind": "Not learned yet",
+  "fix": "Any mix of letters, digits and _ that doesn’t start with a digit and isn’t a keyword is valid.",
+  "kc": "P2.4"
+ },
+ "set-keeps-duplicates": {
+  "name": "Expected a set to keep duplicates",
+  "kind": "Wrong idea",
+  "fix": "A set holds each value once; repeats are dropped.",
+  "kc": "P2.5"
+ },
+ "set-indexing": {
+  "name": "Expected s[0] to work on a set",
+  "kind": "Wrong idea",
+  "fix": "A set has no positions, so s[0] is a TypeError. Use sorted(s)[0] or a loop.",
+  "kc": "P2.5"
+ },
+ "copy-shares": {
+  "name": "Thought .copy() still shares the list",
+  "kind": "Not learned yet",
+  "fix": ".copy() makes a new list; changing one leaves the other alone.",
+  "kc": "P2.6"
+ },
+ "int-rounds": {
+  "name": "Expected int() to round to the nearest whole number",
+  "kind": "Wrong idea",
+  "fix": "int() chops off the decimal part: int(3.9) is 3 and int(-3.9) is -3.",
+  "kc": "P2.6"
+ },
+ "assign-is-link": {
+  "name": "Thought a name updates when the name it was copied from changes",
+  "kind": "Wrong idea",
+  "fix": "y = x uses x’s value at that moment. Changing x later doesn’t touch y.",
+  "kc": "P3.2"
+ },
+ "assign-as-equation": {
+  "name": "Read x = x + 1 as an equation",
+  "kind": "Wrong idea",
+  "fix": "= means “work out the right side, then store it in the name on the left”.",
+  "kc": "P3.2"
+ },
+ "op-equals-swapped": {
+  "name": "Wrote =+ or =- instead of += or -=",
+  "kind": "Careless mistake",
+  "fix": "x =- 1 means x = -1. To subtract, the operator comes first: x -= 1.",
+  "kc": "P3.2"
+ },
+ "plus-plus": {
+  "name": "Expected x++ to work",
+  "kind": "Wrong idea",
+  "fix": "Python has no ++. Write x += 1.",
+  "kc": "P3.2"
+ },
+ "slash-floor-mixup": {
+  "name": "Mixed up / and //",
+  "kind": "Wrong idea",
+  "fix": "/ always gives a float; // gives the whole-number part, rounded down.",
+  "kc": "P3.1"
+ },
+ "floor-toward-zero": {
+  "name": "Thought // rounds toward zero",
+  "kind": "Wrong idea",
+  "fix": "// rounds down, toward minus infinity: -7 // 2 is -4.",
+  "kc": "P3.1"
+ },
+ "mod-is-quotient": {
+  "name": "Thought % gives the quotient",
+  "kind": "Wrong idea",
+  "fix": "% gives the remainder; // gives how many times it goes in.",
+  "kc": "P3.1"
+ },
+ "assign-for-equals": {
+  "name": "Used = where == was needed",
+  "kind": "Careless mistake",
+  "fix": "= stores a value; == asks “are these equal?”.",
+  "kc": "P3.3"
+ },
+ "and-evaluates-both": {
+  "name": "Thought and/or always check both sides",
+  "kind": "Wrong idea",
+  "fix": "and stops at the first false side, or at the first true side; the rest never runs.",
+  "kc": "P3.3"
+ },
+ "guard-order": {
+  "name": "Thought the order of the two sides of and/or doesn’t matter",
+  "kind": "Wrong idea",
+  "fix": "and/or work out the left side first and may stop there, so put the safety check on the left.",
+  "kc": "P3.3"
+ },
+ "chained-compare-error": {
+  "name": "Thought 0 < x < 10 is an error or reads left to right",
+  "kind": "Not learned yet",
+  "fix": "Python reads 0 < x < 10 as 0 < x and x < 10.",
+  "kc": "P3.3"
+ },
+ "and-returns-bool": {
+  "name": "Thought and/or always give True or False",
+  "kind": "Not learned yet",
+  "fix": "and gives back the first falsy value (or the last one); or gives back the first truthy value.",
+  "kc": "P3.3"
+ },
+ "bitwise-vs-logical": {
+  "name": "Confused & | ~ with and, or, not",
+  "kind": "Wrong idea",
+  "fix": "& | ~ work on each bit of a number; and, or, not work on whole true/false values.",
+  "kc": "P3.4"
+ },
+ "bitnot-flips-digits": {
+  "name": "Expected ~n to flip only the digits you see",
+  "kind": "Wrong idea",
+  "fix": "~n flips every bit, including the sign, so ~n is -(n + 1).",
+  "kc": "P3.4"
+ },
+ "shift-is-less-than": {
+  "name": "Read << as “less than”",
+  "kind": "Wrong idea",
+  "fix": "<< shifts bits left: n << k is n × 2ᵏ.",
+  "kc": "P3.4"
+ },
+ "shift-direction": {
+  "name": "Shifted the wrong way",
+  "kind": "Careless mistake",
+  "fix": "<< moves bits left (×2 per place); >> moves them right (÷2 per place).",
+  "kc": "P3.4"
+ },
+ "xor-is-power": {
+  "name": "Read ^ as “to the power of”",
+  "kind": "Wrong idea",
+  "fix": "^ is XOR on bits. Power is **.",
+  "kc": "P3.4"
+ },
+ "is-for-values": {
+  "name": "Used is to compare values",
+  "kind": "Wrong idea",
+  "fix": "== compares contents; is asks “are these the very same object?”.",
+  "kc": "P3.5"
+ },
+ "in-checks-dict-values": {
+  "name": "Thought in checks a dict’s values",
+  "kind": "Wrong idea",
+  "fix": "x in d looks only at the keys. Use x in d.values() for values.",
+  "kc": "P3.5"
+ },
+ "left-to-right": {
+  "name": "Worked strictly left to right",
+  "kind": "Wrong idea",
+  "fix": "Higher-precedence operators go first: ** then * / // % then + -.",
+  "kc": "P3.6"
+ },
+ "pow-left-assoc": {
+  "name": "Worked 2 ** 3 ** 2 from the left",
+  "kind": "Not learned yet",
+  "fix": "** groups from the right: 2 ** 3 ** 2 is 2 ** 9.",
+  "kc": "P3.6"
+ },
+ "not-after-and": {
+  "name": "Applied not after and",
+  "kind": "Not learned yet",
+  "fix": "not binds tighter than and, which binds tighter than or.",
+  "kc": "P3.6"
+ },
+ "neg-pow-precedence": {
+  "name": "Applied the minus sign before **",
+  "kind": "Not learned yet",
+  "fix": "** goes before unary minus: -3 ** 2 is -(3 ** 2) = -9.",
+  "kc": "P3.6"
+ },
+ "range-includes-stop": {
+  "name": "Counted the stop value of range",
+  "kind": "Wrong idea",
+  "fix": "range(a, b) stops just before b.",
+  "kc": "P5.3"
+ },
+ "range-starts-one": {
+  "name": "Started range(n) at 1",
+  "kind": "Wrong idea",
+  "fix": "range(n) starts at 0 and gives n numbers: 0 to n − 1.",
+  "kc": "P5.3"
+ },
+ "range-start-plus-one": {
+  "name": "Started range one past its start",
+  "kind": "Wrong idea",
+  "fix": "range(a, b) starts at a itself, not at a + 1.",
+  "kc": "P5.3"
+ },
+ "range-step-ignored": {
+  "name": "Ignored the step in range",
+  "kind": "Careless mistake",
+  "fix": "The third number is the step: range(1, 10, 3) gives 1, 4, 7.",
+  "kc": "P5.3"
+ },
+ "range-negative-step": {
+  "name": "Expected range to count down without a negative step",
+  "kind": "Not learned yet",
+  "fix": "To count down, start high and use a negative step: range(5, 0, -1).",
+  "kc": "P5.3"
+ },
+ "loop-var-after": {
+  "name": "Thought the loop variable goes one past the end",
+  "kind": "Wrong idea",
+  "fix": "After the loop, the variable keeps the last value it was given.",
+  "kc": "P5.3"
+ },
+ "accumulator-overwrite": {
+  "name": "Overwrote the total instead of adding to it",
+  "kind": "Wrong idea",
+  "fix": "total += i adds to the total; total = i replaces it.",
+  "kc": "P5.3"
+ },
+ "print-inside-loop": {
+  "name": "Mixed up printing inside and after the loop",
+  "kind": "Careless mistake",
+  "fix": "An indented print runs every pass; an unindented one runs once, after the loop.",
+  "kc": "P5.3"
+ },
+ "input-is-number": {
+  "name": "Thought input() gives a number",
+  "kind": "Wrong idea",
+  "fix": "input() always gives a string. Wrap it in int() or float() to do maths.",
+  "kc": "P4.2"
+ },
+ "string-times-int": {
+  "name": "Expected a string times a number to multiply",
+  "kind": "Wrong idea",
+  "fix": "A string times n repeats the string n times.",
+  "kc": "P4.2"
+ },
+ "int-of-float-text": {
+  "name": "Expected int() to accept \"3.5\"",
+  "kind": "Not learned yet",
+  "fix": "int() only reads whole-number text. Use float() for \"3.5\".",
+  "kc": "P4.2"
+ },
+ "input-prompt-returned": {
+  "name": "Thought the prompt is part of what input() returns",
+  "kind": "Wrong idea",
+  "fix": "The prompt is only shown. input() returns just what the user typed.",
+  "kc": "P4.2"
+ },
+ "print-no-sep-space": {
+  "name": "Expected no space between print items",
+  "kind": "Wrong idea",
+  "fix": "Commas in print put one space between the items; + joins strings with no space.",
+  "kc": "P4.1"
+ },
+ "print-end-newline": {
+  "name": "Forgot that end= joins the next print on",
+  "kind": "Not learned yet",
+  "fix": "end replaces the newline, so the next print carries on the same line.",
+  "kc": "P4.1"
+ },
+ "print-items-own-line": {
+  "name": "Thought each print item goes on its own line",
+  "kind": "Wrong idea",
+  "fix": "One print puts all its items on one line, a space between each, then one newline.",
+  "kc": "P4.1"
+ },
+ "sep-end-swap": {
+  "name": "Mixed up sep and end",
+  "kind": "Wrong idea",
+  "fix": "sep goes between the items; end goes once, after the last item.",
+  "kc": "P4.1"
+ },
+ "argv0-is-first-arg": {
+  "name": "Thought sys.argv[0] is the first argument",
+  "kind": "Wrong idea",
+  "fix": "sys.argv[0] is the script name; the first argument you type is sys.argv[1].",
+  "kc": "P4.3"
+ },
+ "argv-are-numbers": {
+  "name": "Thought arguments arrive as numbers",
+  "kind": "Wrong idea",
+  "fix": "Every item in sys.argv is a string. Wrap it in int() or float() to do maths.",
+  "kc": "P4.3"
+ },
+ "elif-all-true-run": {
+  "name": "Expected every true branch of an elif chain to run",
+  "kind": "Wrong idea",
+  "fix": "An if-elif chain runs only the first branch whose condition is True.",
+  "kc": "P5.1"
+ },
+ "indent-outside-branch": {
+  "name": "Misread which lines are inside a branch",
+  "kind": "Wrong idea",
+  "fix": "Only the indented lines belong to the branch; an unindented line runs every time.",
+  "kc": "P5.1"
+ },
+ "both-branches-run": {
+  "name": "Thought both branches of if-else run",
+  "kind": "Wrong idea",
+  "fix": "Exactly one branch runs: if when the condition is True, else otherwise.",
+  "kc": "P5.1"
+ },
+ "if-cond-misread": {
+  "name": "Worked out the condition wrongly",
+  "kind": "Careless mistake",
+  "fix": "Put the real value into the condition and check it, especially at the boundary: 60 > 60 is False.",
+  "kc": "P5.1"
+ },
+ "elif-wide-first": {
+  "name": "Put the wider condition first in an elif chain",
+  "kind": "Wrong idea",
+  "fix": "Python stops at the first True condition, so test the narrowest one first.",
+  "kc": "P5.1"
+ },
+ "while-no-update": {
+  "name": "Forgot to update the loop variable",
+  "kind": "Wrong idea",
+  "fix": "Something inside the loop must change the variable in the condition, or the loop never ends.",
+  "kc": "P5.2"
+ },
+ "while-off-by-one": {
+  "name": "Off by one on the last pass",
+  "kind": "Careless mistake",
+  "fix": "Check the condition with the last value: < stops before the limit, <= includes it.",
+  "kc": "P5.2"
+ },
+ "nested-add-not-multiply": {
+  "name": "Added inner and outer counts instead of multiplying",
+  "kind": "Wrong idea",
+  "fix": "The inner loop runs in full on every outer pass: 3 outer × 4 inner = 12.",
+  "kc": "P5.4"
+ },
+ "inner-var-keeps-value": {
+  "name": "Thought the inner loop variable keeps its value between outer passes",
+  "kind": "Wrong idea",
+  "fix": "Each outer pass starts the inner for loop again from the beginning of its range.",
+  "kc": "P5.4"
+ },
+ "nested-order-swap": {
+  "name": "Thought the outer variable changes fastest",
+  "kind": "Wrong idea",
+  "fix": "The inner variable changes fastest; the outer one moves on only after the inner loop finishes.",
+  "kc": "P5.4"
+ },
+ "filter-ignored": {
+  "name": "Counted every pass, ignoring the if",
+  "kind": "Careless mistake",
+  "fix": "Only the passes where the condition is True reach count += 1.",
+  "kc": "P5.4"
+ },
+ "break-leaves-all": {
+  "name": "Thought break leaves every loop",
+  "kind": "Wrong idea",
+  "fix": "break leaves only the loop it is in; the code after that loop still runs.",
+  "kc": "P5.5"
+ },
+ "continue-pass-swap": {
+  "name": "Swapped continue and pass",
+  "kind": "Wrong idea",
+  "fix": "continue skips the rest of this pass; pass does nothing and the pass carries on.",
+  "kc": "P5.5"
+ },
+ "break-continue-swap": {
+  "name": "Mixed up break and continue",
+  "kind": "Wrong idea",
+  "fix": "break ends the loop; continue skips to the next pass.",
+  "kc": "P5.5"
+ },
+ "assert-warns-continues": {
+  "name": "Thought assert prints a warning and carries on",
+  "kind": "Wrong idea",
+  "fix": "A failed assert stops the program with an AssertionError; nothing after it runs.",
+  "kc": "P5.6"
+ },
+ "assert-backwards": {
+  "name": "Thought assert stops when the condition is True",
+  "kind": "Wrong idea",
+  "fix": "assert states what should be True; it stops only when the condition is False.",
+  "kc": "P5.6"
+ },
+ "array-mixed-types": {
+  "name": "Thought an array can mix types like a list",
+  "kind": "Wrong idea",
+  "fix": "Every item in an array has the one type its type code names.",
+  "kc": "P6.1"
+ },
+ "array-converts-type": {
+  "name": "Expected the array to convert a value of the wrong type",
+  "kind": "Wrong idea",
+  "fix": "array('i', …) refuses text and floats with a TypeError; it does not convert them.",
+  "kc": "P6.1"
+ },
+ "array-fixed-length": {
+  "name": "Thought an array cannot grow",
+  "kind": "Wrong idea",
+  "fix": "Each item has a fixed size, but the array can still grow with append().",
+  "kc": "P6.1"
+ },
+ "array-typecode-meaning": {
+  "name": "Did not connect the type code to the item type",
+  "kind": "Not learned yet",
+  "fix": "'i' stores whole numbers and 'd' stores floats; whole numbers put in a 'd' array become floats.",
+  "kc": "P6.1"
+ },
+ "arange-includes-stop": {
+  "name": "Counted arange's stop value",
+  "kind": "Wrong idea",
+  "fix": "np.arange(a, b) stops just before b, like range.",
+  "kc": "P6.2"
+ },
+ "arange-start-ignored": {
+  "name": "Started arange at 0 when a start was given",
+  "kind": "Careless mistake",
+  "fix": "np.arange(a, b) starts at a, the first number given.",
+  "kc": "P6.2"
+ },
+ "zeros-shape-args": {
+  "name": "Passed the shape as two arguments",
+  "kind": "Not learned yet",
+  "fix": "Give the shape as one tuple: np.zeros((2, 3)).",
+  "kc": "P6.2"
+ },
+ "zeros-ones-mixup": {
+  "name": "Mixed up zeros() and ones()",
+  "kind": "Careless mistake",
+  "fix": "zeros() fills with 0, ones() fills with 1.",
+  "kc": "P6.2"
+ },
+ "shape-cols-rows": {
+  "name": "Gave the shape as (columns, rows)",
+  "kind": "Wrong idea",
+  "fix": "shape is (rows, columns): rows come first.",
+  "kc": "P6.3"
+ },
+ "size-is-rows": {
+  "name": "Thought size is the number of rows",
+  "kind": "Wrong idea",
+  "fix": "size counts every item: rows × columns. len(a) is the number of rows.",
+  "kc": "P6.3"
+ },
+ "shape-vs-size": {
+  "name": "Mixed up shape and size",
+  "kind": "Careless mistake",
+  "fix": "shape is a tuple of lengths; size is one number, the item count.",
+  "kc": "P6.3"
+ },
+ "size-adds-dims": {
+  "name": "Added the lengths instead of multiplying",
+  "kind": "Careless mistake",
+  "fix": "size is the product of the shape: (3, 4) holds 12 items.",
+  "kc": "P6.3"
+ },
+ "slice-includes-stop": {
+  "name": "Included the stop index of a slice",
+  "kind": "Wrong idea",
+  "fix": "a[s:e] stops just before index e.",
+  "kc": "P6.4"
+ },
+ "slice-start-skipped": {
+  "name": "Left out the start index of a slice",
+  "kind": "Careless mistake",
+  "fix": "a[s:e] includes index s itself.",
+  "kc": "P6.4"
+ },
+ "negative-index-off-by-one": {
+  "name": "Counted a[-1] as one before the last",
+  "kind": "Wrong idea",
+  "fix": "a[-1] is the last item, a[-2] the one before it.",
+  "kc": "P6.4"
+ },
+ "negative-index-error": {
+  "name": "Thought a negative index is an error",
+  "kind": "Not learned yet",
+  "fix": "Negative indexes count from the end: a[-1] is the last item.",
+  "kc": "P6.4"
+ },
+ "negative-index-mirrors": {
+  "name": "Read a[-k] as a[k]",
+  "kind": "Wrong idea",
+  "fix": "The minus sign means count from the end, so a[-k] is len(a) − k.",
+  "kc": "P6.4"
+ },
+ "row-col-swap": {
+  "name": "Swapped rows and columns",
+  "kind": "Wrong idea",
+  "fix": "In a[r, c] the first index picks the row, the second the column.",
+  "kc": "P6.5"
+ },
+ "slice-step-ignored": {
+  "name": "Ignored the step of a slice",
+  "kind": "Careless mistake",
+  "fix": "The third number is the step: a[::2] takes every second item.",
+  "kc": "P6.5"
+ },
+ "row-is-cell": {
+  "name": "Read a[r] on a 2D array as one cell",
+  "kind": "Wrong idea",
+  "fix": "One index on a 2D array picks a whole row.",
+  "kc": "P6.5"
+ },
+ "array-times-repeats": {
+  "name": "Expected array * n to repeat it like a list",
+  "kind": "Wrong idea",
+  "fix": "On an array, * multiplies every item; only lists repeat.",
+  "kc": "P6.6"
+ },
+ "array-plus-joins": {
+  "name": "Expected a + b to join two arrays",
+  "kind": "Wrong idea",
+  "fix": "On arrays, + adds item by item; only lists join.",
+  "kc": "P6.6"
+ },
+ "array-maths-needs-loop": {
+  "name": "Thought maths on a whole array is an error",
+  "kind": "Not learned yet",
+  "fix": "numpy does the maths on every item for you, no loop needed.",
+  "kc": "P6.6"
+ },
+ "array-times-matrix": {
+  "name": "Expected * to do matrix multiplication",
+  "kind": "Wrong idea",
+  "fix": "a * b multiplies the items in the same place, one pair at a time; nothing is summed.",
+  "kc": "P6.6"
+ },
+ "list-times-multiplies": {
+  "name": "Expected a list times n to multiply each item",
+  "kind": "Wrong idea",
+  "fix": "A list times n repeats the list; only an array multiplies each item.",
+  "kc": "P6.6"
+ },
+ "slice-is-copy": {
+  "name": "Expected changing a slice to leave the original alone",
+  "kind": "Wrong idea",
+  "fix": "A numpy slice is a view of the same data, so changes show in the original.",
+  "kc": "P6.7"
+ },
+ "view-offset-wrong": {
+  "name": "Forgot the view starts at the slice start",
+  "kind": "Careless mistake",
+  "fix": "For b = a[s:e], b[0] is a[s].",
+  "kc": "P6.7"
+ },
+ "slice-read-only": {
+  "name": "Thought the items of a slice cannot be changed",
+  "kind": "Wrong idea",
+  "fix": "You can assign to a slice item; the change goes through to the array it came from.",
+  "kc": "P6.7"
+ },
+ "copy-still-view": {
+  "name": "Thought copy() still shares the data",
+  "kind": "Wrong idea",
+  "fix": "copy() makes new data, so changing it leaves the original alone.",
+  "kc": "P6.7"
+ },
+ "index-starts-one": {
+  "name": "Started counting indexes at 1",
+  "kind": "Wrong idea",
+  "fix": "Indexes start at 0: s[0] is the first character.",
+  "kc": "P7.1"
+ },
+ "len-is-last-index": {
+  "name": "Thought s[len(s)] is the last character",
+  "kind": "Wrong idea",
+  "fix": "Indexes run 0 to len(s) − 1, so the last character is s[len(s) - 1].",
+  "kc": "P7.1"
+ },
+ "index-past-end-empty": {
+  "name": "Expected an index past the end to give an empty string",
+  "kind": "Not learned yet",
+  "fix": "Only slices forgive going past the end; s[i] past the end is an IndexError.",
+  "kc": "P7.1"
+ },
+ "reverse-slice-error": {
+  "name": "Thought s[::-1] is an error",
+  "kind": "Not learned yet",
+  "fix": "A step of −1 walks backwards, so s[::-1] is s reversed.",
+  "kc": "P7.2"
+ },
+ "string-compare-case": {
+  "name": "Thought 'Z' < 'a' is False",
+  "kind": "Wrong idea",
+  "fix": "Strings compare by character code, and every capital comes before every small letter.",
+  "kc": "P7.3"
+ },
+ "compare-by-length": {
+  "name": "Thought strings compare by length",
+  "kind": "Wrong idea",
+  "fix": "Strings compare character by character from the left, not by length.",
+  "kc": "P7.3"
+ },
+ "compare-strings-error": {
+  "name": "Thought strings cannot be compared with <",
+  "kind": "Not learned yet",
+  "fix": "< works on strings: it compares them character by character.",
+  "kc": "P7.3"
+ },
+ "string-times-error": {
+  "name": "Expected 'ab' * 2 to be an error",
+  "kind": "Not learned yet",
+  "fix": "A string times a whole number repeats it: 'ab' * 2 is 'abab'.",
+  "kc": "P7.3"
+ },
+ "string-times-once": {
+  "name": "Expected '!' * 3 to give one copy",
+  "kind": "Wrong idea",
+  "fix": "A string times n gives n copies joined: '!' * 3 is '!!!'.",
+  "kc": "P7.3"
+ },
+ "concat-error": {
+  "name": "Thought + cannot join strings",
+  "kind": "Not learned yet",
+  "fix": "+ joins two strings into one; it only fails when one side is not a string.",
+  "kc": "P7.3"
+ },
+ "concat-adds-space": {
+  "name": "Expected + to put a space between strings",
+  "kind": "Careless mistake",
+  "fix": "+ joins strings exactly as they are; add the space yourself.",
+  "kc": "P7.3"
+ },
+ "string-item-assign": {
+  "name": "Wrote s[0] = 'H' to change a string",
+  "kind": "Wrong idea",
+  "fix": "Strings can't be changed in place; build a new one: 'H' + s[1:].",
+  "kc": "P7.4"
+ },
+ "method-changes-string": {
+  "name": "Expected s.upper() to change s",
+  "kind": "Wrong idea",
+  "fix": "String methods return a new string; keep it with s = s.upper().",
+  "kc": "P7.4"
+ },
+ "reassign-not-allowed": {
+  "name": "Thought a string name cannot be given a new string",
+  "kind": "Wrong idea",
+  "fix": "The string can't change, but the name can point to a new string.",
+  "kc": "P7.4"
+ },
+ "find-raises": {
+  "name": "Expected find() to raise an error when missing",
+  "kind": "Wrong idea",
+  "fix": "find() gives −1 when the text is not there; index() is the one that raises.",
+  "kc": "P7.5"
+ },
+ "find-returns-none": {
+  "name": "Expected find() to give None when missing",
+  "kind": "Not learned yet",
+  "fix": "find() always gives a number: the index, or −1.",
+  "kc": "P7.5"
+ },
+ "find-gives-last": {
+  "name": "Expected find() to give the last match",
+  "kind": "Careless mistake",
+  "fix": "find() gives the index of the first match.",
+  "kc": "P7.5"
+ },
+ "index-like-find": {
+  "name": "Expected index() to give −1 like find()",
+  "kind": "Wrong idea",
+  "fix": "index() raises a ValueError when the text is missing.",
+  "kc": "P7.5"
+ },
+ "count-overlap": {
+  "name": "Counted overlapping matches",
+  "kind": "Wrong idea",
+  "fix": "count() moves past each match before looking again, so matches never overlap.",
+  "kc": "P7.5"
+ },
+ "in-whole-words": {
+  "name": "Thought in looks only for whole words",
+  "kind": "Wrong idea",
+  "fix": "in finds the text anywhere, even inside a longer word.",
+  "kc": "P7.5"
+ },
+ "in-strings-error": {
+  "name": "Thought in cannot look inside a string",
+  "kind": "Not learned yet",
+  "fix": "in works on strings too: 'ram' in 'program' is True.",
+  "kc": "P7.5"
+ },
+ "in-ignores-case": {
+  "name": "Thought in ignores capitals",
+  "kind": "Wrong idea",
+  "fix": "in is case-sensitive: 'Ram' is not in 'program'.",
+  "kc": "P7.5"
+ },
+ "strip-middle": {
+  "name": "Thought strip removes spaces in the middle",
+  "kind": "Wrong idea",
+  "fix": "strip() only trims the two ends; use replace() for the middle.",
+  "kc": "P7.6"
+ },
+ "strip-one-side": {
+  "name": "Thought strip() trims only the start",
+  "kind": "Not learned yet",
+  "fix": "strip() trims both ends; lstrip() and rstrip() trim one.",
+  "kc": "P7.6"
+ },
+ "strip-only-spaces": {
+  "name": "Thought strip can only remove spaces",
+  "kind": "Not learned yet",
+  "fix": "strip('-') trims the characters you give it from both ends.",
+  "kc": "P7.6"
+ },
+ "title-vs-capitalize": {
+  "name": "Mixed up title() and capitalize()",
+  "kind": "Careless mistake",
+  "fix": "title() capitalises every word; capitalize() only the first letter.",
+  "kc": "P7.6"
+ },
+ "fstring-missing-f": {
+  "name": "Forgot the f before the quote",
+  "kind": "Careless mistake",
+  "fix": "Without f, braces are printed as they are; write f'…{x}…'.",
+  "kc": "P7.7"
+ },
+ "format-truncates": {
+  "name": "Read {x:.2f} as cutting off digits",
+  "kind": "Wrong idea",
+  "fix": ".2f rounds to 2 decimal places; it does not cut off.",
+  "kc": "P7.7"
+ },
+ "format-spec-dot": {
+  "name": "Left out the dot in .2f",
+  "kind": "Not learned yet",
+  "fix": ".2f means 2 digits after the point; 2f means a width of 2.",
+  "kc": "P7.7"
+ },
+ "fstring-no-expressions": {
+  "name": "Thought braces only hold a variable name",
+  "kind": "Not learned yet",
+  "fix": "Any expression can go in the braces: {a + b} prints the sum.",
+  "kc": "P7.7"
+ },
+ "method-vs-function": {
+  "name": "Mixed up a function and a method",
+  "kind": "Not learned yet",
+  "fix": "A method is called on a value with a dot, like name.upper(); a function takes the value in brackets, like len(name).",
+  "kc": "P8.1"
+ },
+ "def-runs-body": {
+  "name": "Thought defining a function runs it",
+  "kind": "Wrong idea",
+  "fix": "def only creates the function. Its body runs each time you call it.",
+  "kc": "P8.1"
+ },
+ "call-without-parens": {
+  "name": "Wrote a function name without () and expected a call",
+  "kind": "Careless mistake",
+  "fix": "Only greet() calls the function; greet on its own just names it.",
+  "kc": "P8.1"
+ },
+ "call-before-def": {
+  "name": "Called a function before its def line ran",
+  "kind": "Wrong idea",
+  "fix": "Python runs from the top, so the def must run before the first call.",
+  "kc": "P8.1"
+ },
+ "print-is-return": {
+  "name": "Thought print gives the value back",
+  "kind": "Wrong idea",
+  "fix": "print only shows a value. Only return hands a value back to the caller.",
+  "kc": "P8.2"
+ },
+ "missing-return-none": {
+  "name": "Didn’t expect None from a function with no return",
+  "kind": "Not learned yet",
+  "fix": "A function that ends without return gives back None.",
+  "kc": "P8.2"
+ },
+ "code-after-return-runs": {
+  "name": "Expected code after return to run",
+  "kind": "Wrong idea",
+  "fix": "return ends the function at once; lines after it in that block never run.",
+  "kc": "P8.2"
+ },
+ "return-in-loop-continues": {
+  "name": "Expected the loop to carry on after return",
+  "kind": "Wrong idea",
+  "fix": "A return inside a loop ends the whole function on that pass.",
+  "kc": "P8.2"
+ },
+ "return-prints": {
+  "name": "Thought return shows the value on screen",
+  "kind": "Wrong idea",
+  "fix": "return hands the value back. Nothing appears unless the caller prints it.",
+  "kc": "P8.2"
+ },
+ "args-run-before-print": {
+  "name": "Expected print to show one call’s value before the next call runs",
+  "kind": "Wrong idea",
+  "fix": "Python runs every call inside the brackets first; then print shows all the values on one line.",
+  "kc": "P8.2"
+ },
+ "empty-loop-error": {
+  "name": "Expected a loop over an empty list to be an error",
+  "kind": "Wrong idea",
+  "fix": "A loop over an empty list just runs zero times.",
+  "kc": "P8.2"
+ },
+ "recursion-no-base-case": {
+  "name": "Left out a base case the calls can reach",
+  "kind": "Wrong idea",
+  "fix": "Every chain of calls must reach a base case that returns without calling again.",
+  "kc": "P8.8"
+ },
+ "recursion-no-progress": {
+  "name": "Made the recursive call move away from the base case",
+  "kind": "Careless mistake",
+  "fix": "Each call must get closer to the base case, for example n - 1 towards 0.",
+  "kc": "P8.8"
+ },
+ "recursion-adds-on-way-down": {
+  "name": "Did the work on the way down instead of on the way back up",
+  "kind": "Wrong idea",
+  "fix": "Code after the recursive call runs only when that call returns, innermost first.",
+  "kc": "P8.8"
+ },
+ "recursion-base-call-uncounted": {
+  "name": "Forgot to count the base-case call",
+  "kind": "Careless mistake",
+  "fix": "The call that hits the base case is a call too.",
+  "kc": "P8.8"
+ },
+ "recursion-return-ends-all": {
+  "name": "Thought the base case’s return ends every call",
+  "kind": "Wrong idea",
+  "fix": "return ends only the current call; the caller carries on from where it called.",
+  "kc": "P8.8"
+ },
+ "multi-return-last-only": {
+  "name": "Expected only one value to come back",
+  "kind": "Wrong idea",
+  "fix": "return a, b sends back both values, packed into one tuple.",
+  "kc": "P8.3"
+ },
+ "multi-return-is-list": {
+  "name": "Thought return a, b gives a list",
+  "kind": "Not learned yet",
+  "fix": "Values separated by commas make a tuple: (a, b), not [a, b].",
+  "kc": "P8.3"
+ },
+ "unpack-count-mismatch": {
+  "name": "Unpacked into the wrong number of names",
+  "kind": "Careless mistake",
+  "fix": "Give one name per returned value; extra or missing names are a ValueError.",
+  "kc": "P8.3"
+ },
+ "unpack-by-name": {
+  "name": "Thought unpacking matches names, not positions",
+  "kind": "Wrong idea",
+  "fix": "The first name gets the first value, whatever the names are.",
+  "kc": "P8.3"
+ },
+ "positional-after-keyword": {
+  "name": "Put a positional argument after a keyword one",
+  "kind": "Not learned yet",
+  "fix": "In a call, positional arguments come first, then keyword ones.",
+  "kc": "P8.4"
+ },
+ "default-before-nondefault": {
+  "name": "Put a default parameter before a non-default one",
+  "kind": "Not learned yet",
+  "fix": "In a def, parameters without defaults come first.",
+  "kc": "P8.4"
+ },
+ "keyword-by-position": {
+  "name": "Matched arguments to parameters the wrong way",
+  "kind": "Wrong idea",
+  "fix": "Positional arguments fill parameters left to right; keyword arguments match by name.",
+  "kc": "P8.4"
+ },
+ "keyword-order-matters": {
+  "name": "Thought keyword arguments must follow the parameter order",
+  "kind": "Wrong idea",
+  "fix": "Keyword arguments match by name, so they can come in any order.",
+  "kc": "P8.4"
+ },
+ "default-always-used": {
+  "name": "Mixed up when a default is used",
+  "kind": "Wrong idea",
+  "fix": "A default is used only when the call leaves that argument out.",
+  "kc": "P8.4"
+ },
+ "args-is-list": {
+  "name": "Thought *args is a list",
+  "kind": "Wrong idea",
+  "fix": "*args collects the extra values into a tuple, which can’t be changed.",
+  "kc": "P8.5"
+ },
+ "tuple-change-ignored": {
+  "name": "Expected a change to a tuple to be skipped quietly",
+  "kind": "Wrong idea",
+  "fix": "Trying to change a tuple stops the program with an error; nothing is skipped quietly.",
+  "kc": "P8.5"
+ },
+ "star-args-one-value": {
+  "name": "Thought *args takes just one value",
+  "kind": "Wrong idea",
+  "fix": "*args collects every extra positional value, however many there are.",
+  "kc": "P8.5"
+ },
+ "kwargs-values-only": {
+  "name": "Thought **kwargs keeps only the values",
+  "kind": "Not learned yet",
+  "fix": "**kwargs is a dict: each keyword name maps to its value.",
+  "kc": "P8.5"
+ },
+ "local-changes-global": {
+  "name": "Expected a local to change the global with the same name",
+  "kind": "Wrong idea",
+  "fix": "Assigning inside a function makes a new local name; the global is left alone.",
+  "kc": "P8.6"
+ },
+ "global-keyword-missing": {
+  "name": "Forgot global before assigning to a global",
+  "kind": "Not learned yet",
+  "fix": "To change a global inside a function, write global name first.",
+  "kc": "P8.6"
+ },
+ "assign-reads-global-first": {
+  "name": "Expected the global to be read before a local of that name exists",
+  "kind": "Wrong idea",
+  "fix": "If a function assigns a name anywhere, that name is local in the whole function.",
+  "kc": "P8.6"
+ },
+ "global-needed-to-read": {
+  "name": "Thought a function needs global just to read a global",
+  "kind": "Wrong idea",
+  "fix": "A function can read a global freely; global is needed only to assign to it.",
+  "kc": "P8.6"
+ },
+ "local-visible-outside": {
+  "name": "Expected a local to exist after the function ends",
+  "kind": "Wrong idea",
+  "fix": "Local names disappear when the call ends; return the value instead.",
+  "kc": "P8.6"
+ },
+ "local-names-confused": {
+  "name": "Mixed up which names are local",
+  "kind": "Not learned yet",
+  "fix": "A function’s locals are its parameters and the names it assigns, unless they are declared global.",
+  "kc": "P8.6"
+ },
+ "global-frozen-at-def": {
+  "name": "Thought a function keeps a global’s value from when it was defined",
+  "kind": "Wrong idea",
+  "fix": "A function reads a global’s value at the moment it runs.",
+  "kc": "P8.6"
+ },
+ "list-param-copied": {
+  "name": "Expected the function to get a copy of the list",
+  "kind": "Wrong idea",
+  "fix": "The parameter names the same list, so changing it changes the caller’s list.",
+  "kc": "P8.7"
+ },
+ "param-read-only": {
+  "name": "Thought a function can’t change or reassign its parameter",
+  "kind": "Wrong idea",
+  "fix": "A parameter is an ordinary local name: you can reassign it, and you can change the list it names.",
+  "kc": "P8.7"
+ },
+ "sort-largest-first": {
+  "name": "Thought sort puts the largest value first",
+  "kind": "Not learned yet",
+  "fix": "sort() and sorted() go from smallest to largest unless you pass reverse=True.",
+  "kc": "P8.7"
+ },
+ "rebind-param-changes-caller": {
+  "name": "Thought making a new list inside changes the caller’s list",
+  "kind": "Wrong idea",
+  "fix": "Only changing the list itself (append, sort, item = …) reaches the caller; a new list doesn’t.",
+  "kc": "P8.7"
+ },
+ "import-runs-nothing": {
+  "name": "Thought import runs nothing",
+  "kind": "Wrong idea",
+  "fix": "import runs the module’s top-level code once, then gives you its names.",
+  "kc": "P8.9"
+ },
+ "import-vs-from-import": {
+  "name": "Mixed up import m and from m import f",
+  "kind": "Not learned yet",
+  "fix": "After import m, write m.f(); after from m import f, write f().",
+  "kc": "P8.9"
+ },
+ "name-main-on-import": {
+  "name": "Mixed up when the __name__ == \"__main__\" block runs",
+  "kind": "Wrong idea",
+  "fix": "It runs when you run that file itself, not when another file imports it.",
+  "kc": "P8.9"
+ },
+ "list-times-int": {
+  "name": "Expected a list times n to hold n",
+  "kind": "Wrong idea",
+  "fix": "[0] * 3 repeats the items: [0, 0, 0].",
+  "kc": "P9.2"
+ },
+ "list-plus-adds": {
+  "name": "Expected + to add lists item by item",
+  "kind": "Wrong idea",
+  "fix": "+ joins two lists end to end; it does not add the numbers.",
+  "kc": "P9.2"
+ },
+ "list-plus-nests": {
+  "name": "Expected + to put one list inside another",
+  "kind": "Wrong idea",
+  "fix": "a + b is one flat list: the items of a, then the items of b.",
+  "kc": "P9.2"
+ },
+ "range-skips-start": {
+  "name": "Left out the start of a range and kept the stop",
+  "kind": "Wrong idea",
+  "fix": "range(a, b) includes a and stops just before b.",
+  "kc": "P9.1"
+ },
+ "sort-returns-none": {
+  "name": "Expected sort() or append() to hand back the list",
+  "kind": "Wrong idea",
+  "fix": "List methods change the list in place and return None. Write a.sort(), not a = a.sort().",
+  "kc": "P9.3"
+ },
+ "append-vs-extend": {
+  "name": "Mixed up append and extend",
+  "kind": "Wrong idea",
+  "fix": "append adds one item (even a whole list); extend adds each item of a list.",
+  "kc": "P9.3"
+ },
+ "remove-takes-index": {
+  "name": "Thought remove() takes an index",
+  "kind": "Wrong idea",
+  "fix": "remove(x) deletes the first item equal to x; pop(i) deletes the item at index i.",
+  "kc": "P9.3"
+ },
+ "insert-replaces": {
+  "name": "Thought inserting overwrites the item there",
+  "kind": "Wrong idea",
+  "fix": "insert(i, x) pushes the items from i onwards one place right; nothing is lost.",
+  "kc": "P9.3"
+ },
+ "insert-args-swapped": {
+  "name": "Swapped the arguments of insert",
+  "kind": "Careless mistake",
+  "fix": "insert(index, item): the position comes first.",
+  "kc": "P9.3"
+ },
+ "max-start-zero": {
+  "name": "Started the running max or min at 0",
+  "kind": "Wrong idea",
+  "fix": "Start with the first item, a[0]; 0 may beat every real value.",
+  "kc": "P9.4"
+ },
+ "max-flip-compare": {
+  "name": "Used the wrong comparison for max or min",
+  "kind": "Careless mistake",
+  "fix": "For the biggest keep t when t > best; for the smallest, when t < best.",
+  "kc": "P9.4"
+ },
+ "sum-len-mixup": {
+  "name": "Mixed up sum() and len()",
+  "kind": "Careless mistake",
+  "fix": "sum adds the items; len counts them.",
+  "kc": "P9.4"
+ },
+ "assign-copies-list": {
+  "name": "Thought b = a copies the list",
+  "kind": "Wrong idea",
+  "fix": "b = a gives the same list a second name. Use a.copy() for a separate list.",
+  "kc": "P9.5"
+ },
+ "rebind-vs-mutate": {
+  "name": "Mixed up building a new list with changing the shared one",
+  "kind": "Wrong idea",
+  "fix": "b = b + [x] builds a new list for b only; b.append(x) and b += [x] change the list every name sees.",
+  "kc": "P9.5"
+ },
+ "list-repeat-copies": {
+  "name": "Thought repeating a row makes separate rows",
+  "kind": "Wrong idea",
+  "fix": "[row, row] and [[0] * n] * m hold the same list several times; build each row separately.",
+  "kc": "P9.5"
+ },
+ "shallow-copy-deep": {
+  "name": "Thought copy() also copies the lists inside",
+  "kind": "Not learned yet",
+  "fix": "copy() makes a new outer list, but the inner lists are still shared.",
+  "kc": "P9.5"
+ },
+ "one-tuple-paren": {
+  "name": "Thought (5) is a tuple",
+  "kind": "Wrong idea",
+  "fix": "Brackets alone just group; the comma makes the tuple: (5,).",
+  "kc": "P9.6"
+ },
+ "tuple-needs-parens": {
+  "name": "Thought a tuple needs brackets",
+  "kind": "Not learned yet",
+  "fix": "The comma makes a tuple: t = 3, 4 is the tuple (3, 4).",
+  "kc": "P9.6"
+ },
+ "tuple-mutable": {
+  "name": "Tried to change a tuple in place",
+  "kind": "Wrong idea",
+  "fix": "Tuples can’t be changed. Build a new tuple from slices and assign it to the name.",
+  "kc": "P9.6"
+ },
+ "tuple-plus-item": {
+  "name": "Added a bare item to a tuple",
+  "kind": "Careless mistake",
+  "fix": "A tuple only joins with a tuple: t + (x,), not t + x.",
+  "kc": "P9.6"
+ },
+ "tuple-no-rebuild": {
+  "name": "Didn’t know a new tuple can be built from slices",
+  "kind": "Not learned yet",
+  "fix": "Slices of a tuple are tuples, and + joins them into a new one.",
+  "kc": "P9.6"
+ },
+ "tuple-deep-frozen": {
+  "name": "Thought a list inside a tuple can’t change",
+  "kind": "Wrong idea",
+  "fix": "The tuple can’t change which objects it holds, but a list inside it can still change.",
+  "kc": "P9.6"
+ },
+ "nested-index-once": {
+  "name": "Stopped after the first index",
+  "kind": "Careless mistake",
+  "fix": "t[1][0] first takes t[1], then item 0 of that.",
+  "kc": "P9.6"
+ },
+ "dict-by-position": {
+  "name": "Read a dict by position",
+  "kind": "Wrong idea",
+  "fix": "d[k] looks up the key k, not a position; there is no item 0 unless 0 is a key.",
+  "kc": "P10.1"
+ },
+ "get-default-ignored": {
+  "name": "Ignored the default given to get()",
+  "kind": "Not learned yet",
+  "fix": "d.get(k, 0) gives 0 when k is missing; only d.get(k) gives None.",
+  "kc": "P10.1"
+ },
+ "get-raises": {
+  "name": "Thought get() fails on a missing key",
+  "kind": "Not learned yet",
+  "fix": "get() never raises KeyError: it gives the default, or None.",
+  "kc": "P10.1"
+ },
+ "dict-key-case": {
+  "name": "Thought keys ignore upper and lower case",
+  "kind": "Careless mistake",
+  "fix": "\"Asha\" and \"asha\" are different keys.",
+  "kc": "P10.1"
+ },
+ "dict-duplicate-keys": {
+  "name": "Expected a repeated key to keep both values",
+  "kind": "Wrong idea",
+  "fix": "Keys are unique: a repeated key replaces the old value.",
+  "kc": "P10.2"
+ },
+ "dict-first-key-wins": {
+  "name": "Expected the first value of a repeated key to stay",
+  "kind": "Wrong idea",
+  "fix": "The later value replaces the earlier one.",
+  "kc": "P10.2"
+ },
+ "dict-loop-values": {
+  "name": "Thought for x in d gives the values",
+  "kind": "Wrong idea",
+  "fix": "Looping over a dict gives its keys. Use d.values() or d.items() for values.",
+  "kc": "P10.3"
+ },
+ "items-one-name": {
+  "name": "Took one name from items() as the key",
+  "kind": "Wrong idea",
+  "fix": "items() gives (key, value) pairs; write for k, v in d.items().",
+  "kc": "P10.3"
+ },
+ "count-missing-key": {
+  "name": "Added 1 to a key that isn’t there yet",
+  "kind": "Wrong idea",
+  "fix": "The first time, the key is missing: use counts.get(w, 0) + 1, or set it to 1 first.",
+  "kc": "P10.4"
+ },
+ "count-reset-each-time": {
+  "name": "Set the count to 1 every time",
+  "kind": "Wrong idea",
+  "fix": "counts[w] = 1 restarts the count; add to what is there instead.",
+  "kc": "P10.4"
+ },
+ "runtime-vs-syntax": {
+  "name": "Mixed up syntax errors and runtime errors",
+  "kind": "Wrong idea",
+  "fix": "A syntax error is broken grammar, found before anything runs; a runtime error happens while valid code runs.",
+  "kc": "P11.1"
+ },
+ "syntax-error-runs-earlier": {
+  "name": "Thought lines before a syntax error still run",
+  "kind": "Wrong idea",
+  "fix": "Python checks the whole file first. One syntax error means no line runs at all.",
+  "kc": "P11.1"
+ },
+ "error-at-cause": {
+  "name": "Picked the line that set up the bad value, not the line that failed",
+  "kind": "Wrong idea",
+  "fix": "The error is raised by the line that tries the impossible step, even if the bad value came from earlier.",
+  "kc": "P11.1"
+ },
+ "traceback-top-line": {
+  "name": "Read the top of the traceback as the failing line",
+  "kind": "Wrong idea",
+  "fix": "Read a traceback from the bottom: the last File line is where the error happened.",
+  "kc": "P11.1"
+ },
+ "try-rest-runs": {
+  "name": "Expected the rest of the try block to run after an error",
+  "kind": "Wrong idea",
+  "fix": "The moment a line in try fails, Python jumps straight to except. Later try lines are skipped.",
+  "kc": "P11.2"
+ },
+ "except-always-runs": {
+  "name": "Thought except runs even when nothing fails",
+  "kind": "Wrong idea",
+  "fix": "except runs only if a matching error happened in try.",
+  "kc": "P11.2"
+ },
+ "after-try-skipped": {
+  "name": "Thought the program stops after an except block",
+  "kind": "Wrong idea",
+  "fix": "Once an error is caught, the program carries on after the whole try statement.",
+  "kc": "P11.2"
+ },
+ "catch-not-except": {
+  "name": "Wrote catch instead of except",
+  "kind": "Careless mistake",
+  "fix": "Python’s keyword is except, not catch as in Java or C++: except ValueError:",
+  "kc": "P11.2"
+ },
+ "except-wrong-type-catches": {
+  "name": "Expected except to catch a different type of error",
+  "kind": "Wrong idea",
+  "fix": "except ValueError catches only ValueError. Any other error still crashes the program.",
+  "kc": "P11.2"
+ },
+ "int-text-typeerror": {
+  "name": "Called int('abc') a TypeError",
+  "kind": "Wrong idea",
+  "fix": "A string is the right type for int(); a bad value inside it is a ValueError.",
+  "kc": "P11.3"
+ },
+ "missing-key-indexerror": {
+  "name": "Called a missing dict key an IndexError",
+  "kind": "Wrong idea",
+  "fix": "A missing dictionary key is a KeyError. IndexError is for list positions.",
+  "kc": "P11.3"
+ },
+ "str-plus-int-valueerror": {
+  "name": "Called adding a string and a number a ValueError",
+  "kind": "Wrong idea",
+  "fix": "Mixing types that can’t work together, like str + int, is a TypeError.",
+  "kc": "P11.3"
+ },
+ "missing-key-none": {
+  "name": "Expected a missing key to give None",
+  "kind": "Wrong idea",
+  "fix": "d[key] raises KeyError for a missing key. Only d.get(key) gives None.",
+  "kc": "P10.1"
+ },
+ "error-name-guess": {
+  "name": "Guessed the error type from the words in the code",
+  "kind": "Not learned yet",
+  "fix": "Bad value: ValueError. Bad position: IndexError. Missing key: KeyError. Wrong type: TypeError.",
+  "kc": "P11.3"
+ },
+ "finally-skipped-on-error": {
+  "name": "Thought finally is skipped after an error",
+  "kind": "Wrong idea",
+  "fix": "finally runs every time: error or not, caught or not.",
+  "kc": "P11.4"
+ },
+ "else-runs-after-error": {
+  "name": "Thought else runs after an error",
+  "kind": "Wrong idea",
+  "fix": "else runs only when try finished with no error.",
+  "kc": "P11.4"
+ },
+ "finally-before-else": {
+  "name": "Put finally before else",
+  "kind": "Careless mistake",
+  "fix": "The order is try, then except or else, then finally last.",
+  "kc": "P11.4"
+ },
+ "raise-not-exception-subclass": {
+  "name": "Made an error class that doesn’t inherit from Exception",
+  "kind": "Not learned yet",
+  "fix": "Write class MyError(Exception): so Python can raise and catch it.",
+  "kc": "P11.5"
+ },
+ "return-instead-of-raise": {
+  "name": "Returned the error instead of raising it",
+  "kind": "Wrong idea",
+  "fix": "return hands back an object quietly; raise stops the function and signals the error.",
+  "kc": "P11.5"
+ },
+ "raise-continues": {
+  "name": "Thought code after raise still runs",
+  "kind": "Wrong idea",
+  "fix": "raise ends the function at once, like return, but with an error.",
+  "kc": "P11.5"
+ },
+ "except-subclass-missed": {
+  "name": "Thought except can’t catch a subclass of its error",
+  "kind": "Not learned yet",
+  "fix": "except ValueError also catches any error class built on ValueError.",
+  "kc": "P11.5"
+ },
+ "class-is-object": {
+  "name": "Thought the class is the object",
+  "kind": "Wrong idea",
+  "fix": "A class is the blueprint. Each object made from it is separate and holds its own values.",
+  "kc": "P12.1"
+ },
+ "objects-share-state": {
+  "name": "Thought all objects of a class share one set of values",
+  "kind": "Wrong idea",
+  "fix": "self.x belongs to one object. Changing it on one object leaves the others alone.",
+  "kc": "P12.1"
+ },
+ "attr-method-mixup": {
+  "name": "Mixed up attributes and methods",
+  "kind": "Careless mistake",
+  "fix": "Attributes are data an object holds (s.name). Methods are actions it does (s.greet()).",
+  "kc": "P12.1"
+ },
+ "encap-abstraction-swap": {
+  "name": "Swapped encapsulation and abstraction",
+  "kind": "Wrong idea",
+  "fix": "Encapsulation guards data behind methods. Abstraction lets you use something without knowing how it works.",
+  "kc": "P12.2"
+ },
+ "oop-pillar-mixup": {
+  "name": "Mixed up inheritance or polymorphism with the other OOP ideas",
+  "kind": "Not learned yet",
+  "fix": "Inheritance reuses a parent class; polymorphism lets one call behave differently per object.",
+  "kc": "P12.2"
+ },
+ "underscore-is-lock": {
+  "name": "Thought a leading underscore locks an attribute",
+  "kind": "Wrong idea",
+  "fix": "_name only says “internal, please don’t touch”. Python still lets outside code read and change it.",
+  "kc": "P12.2"
+ },
+ "guard-ignored": {
+  "name": "Ignored the check inside the method",
+  "kind": "Careless mistake",
+  "fix": "Read the if inside the method: it decides whether the change happens.",
+  "kc": "P12.2"
+ },
+ "parent-method-runs": {
+  "name": "Expected the parent method to run when the child overrides it",
+  "kind": "Wrong idea",
+  "fix": "If the child defines a method with the same name, the child’s version runs. Call super() to run the parent’s too.",
+  "kc": "P12.3"
+ },
+ "child-lacks-parent-method": {
+  "name": "Thought a child class can’t use methods it didn’t write",
+  "kind": "Wrong idea",
+  "fix": "A child class inherits every method of its parent unless it overrides it.",
+  "kc": "P12.3"
+ },
+ "init-args-from-parent": {
+  "name": "Expected the child to take the parent’s __init__ arguments",
+  "kind": "Not learned yet",
+  "fix": "When the child has its own __init__, its parameters are the ones that count.",
+  "kc": "P12.3"
+ },
+ "one-name-one-behaviour": {
+  "name": "Thought one method name means one behaviour",
+  "kind": "Wrong idea",
+  "fix": "The same call runs whichever version belongs to the object’s own class.",
+  "kc": "P12.4"
+ },
+ "poly-needs-shared-parent": {
+  "name": "Thought polymorphism needs a shared parent class",
+  "kind": "Not learned yet",
+  "fix": "Python only checks the object has the method. Unrelated classes with the same method name work.",
+  "kc": "P12.4"
+ },
+ "self-missing-param": {
+  "name": "Left self out of the parameter list",
+  "kind": "Wrong idea",
+  "fix": "Every method’s first parameter is self: def show(self):",
+  "kc": "P13.1"
+ },
+ "local-not-attribute": {
+  "name": "Wrote name = n instead of self.name = n",
+  "kind": "Wrong idea",
+  "fix": "Without self., the value goes in a local variable that vanishes when the method ends.",
+  "kc": "P13.1"
+ },
+ "self-passed-explicitly": {
+  "name": "Passed self by hand when calling a method",
+  "kind": "Wrong idea",
+  "fix": "Python passes self for you: write p.show(), not p.show(p).",
+  "kc": "P13.1"
+ },
+ "init-misspelt": {
+  "name": "Misspelt __init__",
+  "kind": "Careless mistake",
+  "fix": "The set-up method must be named __init__, with two underscores each side.",
+  "kc": "P13.1"
+ },
+ "classvar-one-object": {
+  "name": "Expected changing a class variable to touch only one object",
+  "kind": "Wrong idea",
+  "fix": "A class variable is shared: change it once and every object that hasn’t its own copy sees the change.",
+  "kc": "P13.2"
+ },
+ "instance-assign-changes-class": {
+  "name": "Assigned through an object and expected the class value to change",
+  "kind": "Wrong idea",
+  "fix": "obj.x = v makes a new variable on that one object. Only Class.x = v changes the shared one.",
+  "kc": "P13.2"
+ },
+ "classvar-copied": {
+  "name": "Thought each object copies the class variable when it’s made",
+  "kind": "Wrong idea",
+  "fix": "Objects don’t copy class variables; they look them up on the class each time.",
+  "kc": "P13.2"
+ },
+ "self-cant-see-classvar": {
+  "name": "Thought self can’t reach a class variable",
+  "kind": "Wrong idea",
+  "fix": "self.x looks on the object first, then on its class.",
+  "kc": "P13.2"
+ },
+ "static-gets-self": {
+  "name": "Gave a static method self",
+  "kind": "Wrong idea",
+  "fix": "A static method gets no automatic first argument: no self, no cls.",
+  "kc": "P13.3"
+ },
+ "classmethod-gets-object": {
+  "name": "Thought a class method needs or gets an object",
+  "kind": "Wrong idea",
+  "fix": "A class method gets the class as cls. Call it on the class; no object is needed.",
+  "kc": "P13.3"
+ },
+ "method-kind-mixup": {
+  "name": "Picked a method kind that doesn’t match what it needs",
+  "kind": "No pattern yet",
+  "fix": "Needs this object: instance method. Needs the class: class method. Needs neither: static method.",
+  "kc": "P13.3"
+ },
+ "image-is-text": {
+  "name": "Thought images and other media are text files",
+  "kind": "Wrong idea",
+  "fix": "Images, audio and programs are binary: bytes that aren’t meant to be read as characters.",
+  "kc": "P14.1"
+ },
+ "code-is-binary": {
+  "name": "Thought a .py or .csv file is binary",
+  "kind": "Wrong idea",
+  "fix": "If a plain text editor shows it as readable characters, it’s a text file.",
+  "kc": "P14.1"
+ },
+ "binary-read-as-str": {
+  "name": "Expected reading in binary mode to give a string",
+  "kind": "Not learned yet",
+  "fix": "'rb' gives bytes, and len() counts bytes, not characters.",
+  "kc": "P14.1"
+ },
+ "binary-cant-open": {
+  "name": "Thought Python can’t open binary files",
+  "kind": "Wrong idea",
+  "fix": "open(name, 'rb') opens any file; you get its raw bytes.",
+  "kc": "P14.1"
+ },
+ "w-appends": {
+  "name": "Expected 'w' to add to the end",
+  "kind": "Wrong idea",
+  "fix": "'w' wipes the file the moment it opens. Use 'a' to add to the end.",
+  "kc": "P14.2"
+ },
+ "r-creates-file": {
+  "name": "Expected 'r' to create a missing file",
+  "kind": "Wrong idea",
+  "fix": "'r' only opens a file that exists; a missing one raises FileNotFoundError.",
+  "kc": "P14.2"
+ },
+ "r-can-write": {
+  "name": "Expected to write to a file opened with 'r'",
+  "kind": "Wrong idea",
+  "fix": "'r' opens a file for reading only; writing to it is an error. Use 'w' or 'a'.",
+  "kc": "P14.2"
+ },
+ "a-overwrites": {
+  "name": "Thought 'a' replaces the file",
+  "kind": "Wrong idea",
+  "fix": "'a' keeps what’s there and writes after it.",
+  "kc": "P14.2"
+ },
+ "w-wipes-each-write": {
+  "name": "Thought each write() wipes the file",
+  "kind": "Wrong idea",
+  "fix": "'w' wipes once, when the file opens. Writes after that add on.",
+  "kc": "P14.2"
+ },
+ "readline-no-newline": {
+  "name": "Forgot each line keeps its \\n",
+  "kind": "Wrong idea",
+  "fix": "Lines read from a file end in \\n. Use .strip() to remove it.",
+  "kc": "P14.3"
+ },
+ "readline-restarts": {
+  "name": "Expected reading to restart from the top",
+  "kind": "Wrong idea",
+  "fix": "Each read carries on from where the last one stopped.",
+  "kc": "P14.3"
+ },
+ "readlines-gives-text": {
+  "name": "Thought readlines() gives one string",
+  "kind": "Not learned yet",
+  "fix": "readlines() gives a list with one string per line, each ending in \\n.",
+  "kc": "P14.3"
+ },
+ "file-not-iterable": {
+  "name": "Thought you can’t loop over a file directly",
+  "kind": "Not learned yet",
+  "fix": "for line in f: gives one line at a time.",
+  "kc": "P14.3"
+ },
+ "write-adds-newline": {
+  "name": "Expected write() to add a newline",
+  "kind": "Wrong idea",
+  "fix": "write() writes exactly what you give it. Add \"\\n\" yourself.",
+  "kc": "P14.4"
+ },
+ "write-after-with": {
+  "name": "Forgot the file is closed after the with block",
+  "kind": "Wrong idea",
+  "fix": "Leaving the with block closes the file. Do all reading and writing inside it.",
+  "kc": "P14.4"
+ },
+ "write-number": {
+  "name": "Expected write() to accept a number",
+  "kind": "Not learned yet",
+  "fix": "write() only takes strings: write(str(n)).",
+  "kc": "P14.4"
+ },
+ "unit-slip": {
+  "name": "Right number, wrong unit",
+  "kind": "Careless mistake",
+  "fix": "Check which unit the answer is in."
+ },
+ "decimal-shift": {
+  "name": "Decimal point in the wrong place",
+  "kind": "Careless mistake",
+  "fix": "Check the size of your answer."
+ },
+ "sign-slip": {
+  "name": "Right size, wrong sign",
+  "kind": "Careless mistake",
+  "fix": "Check the sign."
+ }
+}
