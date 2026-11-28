@@ -5,7 +5,8 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { bank, buildsOn, COURSES, current, dayLabel, levelOf, topicName, useStore } from '../src/store';
 import { useTheme } from '../src/theme';
 import { H as HP } from '../src/haptics';
-import { Btn, Card, H, LevelChip, Ring, Row, Rise, Screen, Txt } from '../src/ui';
+import { Btn, Card, H, LevelChip, Row, Rise, Screen, Txt } from '../src/ui';
+import { Ring } from '../src/motion';
 
 export default function WarmDone() {
   const { st } = useStore(), c = useTheme(), { c: id = 'mec', topic, right = '0', of = '0' } = useLocalSearchParams();

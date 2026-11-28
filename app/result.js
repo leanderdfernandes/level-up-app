@@ -1,12 +1,13 @@
 // After the level-up moment, three beats as designed (DM-HS-06b/c/d): Score → Week (streak) → Before you go.
 // Flow: Finish quiz → Level-up (bee + levels) → Score → Week → Before you go → Back to course.
-import React, { useEffect, useRef, useState } from 'react';
-import { Animated, Pressable, TextInput, View } from 'react-native';
+import React, { useEffect, useState } from 'react';
+import { Pressable, TextInput, View } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
 import { bank, COURSES, current, dayLabel, E, levelOf, topicName, useStore, weekActivity } from '../src/store';
 import { useTheme, F, LEVEL_NAMES } from '../src/theme';
 import { H as HP, play } from '../src/haptics';
-import { Bar, BeeFlight, Btn, Card, EASE, Icon, LevelChip, POP, Ring, Row, Rise, Screen, Txt } from '../src/ui';
+import { Bar, BeeFlight, Btn, Card, Icon, LevelChip, Row, Rise, Screen, Txt } from '../src/ui';
+import { CountUp, PopIn, RiseIn, Ring } from '../src/motion';
 
 export default function Result() {
   const { st } = useStore(), c = useTheme(), { c: id = 'mec', mode } = useLocalSearchParams();
@@ -26,46 +27,48 @@ export default function Result() {
   );
 }
 
+// DM-HS-06b: the ring draws (honey, 1100 @200) while the count runs (900 out @200); headline rises @900, sub @1000.
 function Score({ q, id }) {
   const word = q.score === q.total ? 'Spot on' : q.score / q.total >= 0.75 ? 'Strong quiz' : q.score / q.total >= 0.5 ? 'Good start' : 'Every answer counts';
   return (
-    <View style={{ alignItems: 'center', gap: 10, marginTop: 60 }}>
-      <Ring value={q.score / q.total} count={q.score} suffix={`/ ${q.total}`} sub="right" size={200} delay={200} duration={1000} onClose={() => HP.snap()} />
-      <Rise delay={1100}><Txt w="s" size={30} style={{ lineHeight: 38, marginTop: 16 }}>{word}</Txt></Rise>
-      <Rise delay={1200}><Txt dim>On {topicName(id, COURSES[id].quizTopics[0])}</Txt></Rise>
+    <View style={{ alignItems: 'center', marginTop: 56 }}>
+      <Ring value={q.score / q.total} count={q.score} suffix={`/ ${q.total}`} sub="right" size={200} delay={200} duration={1100} countDur={900} onClose={() => HP.snap()} />
+      <RiseIn delay={900}><Txt w="s" size={30} style={{ lineHeight: 38, marginTop: 28, letterSpacing: -0.4 }}>{word}</Txt></RiseIn>
+      <RiseIn delay={1000}><Txt dim style={{ marginTop: 6 }}>On {topicName(id, COURSES[id].quizTopics[0])} from today</Txt></RiseIn>
     </View>
   );
 }
 
-// The streak: real active days this week across courses. Each day pops in; today lands last with a ring.
+// DM-HS-06c: the flame pops (640 pop @150), the count ticks up to today's total (500 out @700), headline rises @900,
+// the week rises @1000 with the earlier days already checked, and only TODAY pops in (640 pop @1000): your week grew today.
 function Week({ st }) {
   const c = useTheme(), days = weekActivity(Object.fromEntries(Object.entries(st.courses).map(([k, v]) => [k, v.s])));
   const today = 4, n = days.filter(Boolean).length; // Fri 11 Sep
-  const flame = useRef(new Animated.Value(0)).current, pops = useRef(days.map(() => new Animated.Value(0))).current;
-  useEffect(() => {
-    Animated.timing(flame, { toValue: 1, duration: 600, delay: 100, easing: POP, useNativeDriver: true }).start();
-    Animated.stagger(140, pops.map(p => Animated.timing(p, { toValue: 1, duration: 380, easing: POP, useNativeDriver: true }))).start();
-    const hits = days.map((d, i) => (d ? [i * 140 + 230, i === today ? 'win' : 'snap'] : null)).filter(Boolean); // on each day's pop peak; today lands with the success
-    return play(hits);
-  }, []);
+  useEffect(() => play([[1000 + 260, 'win']]), []); // on today's pop peak
   return (
-    <View style={{ alignItems: 'center', gap: 14, marginTop: 50 }}>
-      <Animated.View renderToHardwareTextureAndroid style={{ transform: [{ scale: flame }], opacity: flame }}><Icon name="local-fire-department" size={110} color={c.honey} /></Animated.View>
-      <Rise delay={300}><Txt w="s" size={32} style={{ lineHeight: 40 }}>{n} day{n === 1 ? '' : 's'} this week</Txt></Rise>
-      <Row gap={8} style={{ marginTop: 4 }}>
-        {['M', 'T', 'W', 'T', 'F', 'S', 'S'].map((d, i) => (
-          <View key={i} style={{ alignItems: 'center', gap: 6 }}>
-            <Txt w={i === today ? 's' : 'r'} size={12} dim={i !== today}>{d}</Txt>
-            <View style={{ width: 40, height: 40, alignItems: 'center', justifyContent: 'center' }}>
-              <View style={{ position: 'absolute', width: 38, height: 38, borderRadius: 19, borderWidth: 1, borderColor: c.hair, backgroundColor: c.surface }} />
-              {days[i] ? <Animated.View renderToHardwareTextureAndroid style={{ width: 38, height: 38, borderRadius: 19, backgroundColor: c.honey, alignItems: 'center', justifyContent: 'center', opacity: pops[i], transform: [{ scale: pops[i].interpolate({ inputRange: [0, 1], outputRange: [0.3, 1] }) }] }}>
-                <Icon name="check" size={18} color={c.onHoney} /></Animated.View> : null}
-              {i === today ? <View style={{ position: 'absolute', width: 46, height: 46, borderRadius: 23, borderWidth: 2, borderColor: c.honey }} /> : null}
+    <View style={{ alignItems: 'center', gap: 14, marginTop: 44 }}>
+      <PopIn delay={150}><Icon name="local-fire-department" size={120} color={c.honey} /></PopIn>
+      <RiseIn delay={900} style={{ flexDirection: 'row', alignItems: 'center' }}>
+        <CountUp from={Math.max(0, n - 1)} to={n} delay={700} dur={500} style={{ fontFamily: F.s, fontSize: 32, lineHeight: 40, color: c.ink, letterSpacing: -0.6 }} />
+        <Txt w="s" size={32} style={{ lineHeight: 40, letterSpacing: -0.6 }}> day{n === 1 ? '' : 's'} this week</Txt>
+      </RiseIn>
+      <RiseIn delay={1000} style={{ flexDirection: 'row', gap: 6, marginTop: 4 }}>
+        {['M', 'T', 'W', 'T', 'F', 'S', 'S'].map((d, i) => {
+          const done = days[i], isToday = i === today, later = i > today;
+          const dot = <View style={{ width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center', backgroundColor: done ? c.honey : c.surface, borderWidth: done ? 0 : 1, borderColor: later ? c.hair : c.strong }}>
+            {done ? <Icon name="check" size={20} color={c.onHoney} /> : null}</View>;
+          return (
+            <View key={i} style={{ alignItems: 'center', gap: 8, width: 42 }}>
+              <Txt w={isToday ? 's' : 'r'} size={12} dim={!isToday}>{d}</Txt>
+              <View style={{ width: 46, height: 46, alignItems: 'center', justifyContent: 'center' }}>
+                {isToday && done ? <PopIn delay={1000}>{dot}</PopIn> : dot}
+                {isToday ? <View style={{ position: 'absolute', width: 46, height: 46, borderRadius: 23, borderWidth: 2, borderColor: c.honey }} /> : null}
+              </View>
             </View>
-          </View>
-        ))}
-      </Row>
-      <Rise delay={1400}><Txt dim style={{ textAlign: 'center', marginTop: 6 }}>{n >= 4 ? 'Your best week yet. ' : ''}Holidays and exam days never break your week.</Txt></Rise>
+          );
+        })}
+      </RiseIn>
+      <RiseIn delay={1000}><Txt dim style={{ textAlign: 'center', marginTop: 4 }}>Holidays and exam days never break your week.</Txt></RiseIn>
     </View>
   );
 }

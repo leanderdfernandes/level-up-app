@@ -8,7 +8,8 @@ import { COURSES, setPhase, useStore } from '../src/store';
 import { useTheme } from '../src/theme';
 import { haptic, H } from '../src/haptics';
 import { listen, ROLL, scanRoll } from '../src/ble';
-import { BeeFlight, Btn, Cover, EASE, Icon, Nav, Pill, Ring, Row, Rise, Screen, Seg, Txt } from '../src/ui';
+import { BeeFlight, Btn, Cover, EASE, Icon, Nav, Pill, Row, Rise, Screen, Seg, Txt } from '../src/ui';
+import { Ring } from '../src/motion';
 
 export default function Attend() {
   const { st } = useStore();
@@ -31,15 +32,15 @@ function Faculty() {
 
   if (step === 'marked') return (
     <Screen footer={<>
-      <Rise delay={1500}><Btn title="Confirm topics" onPress={() => router.replace({ pathname: '/covered', params: { c: id } })} /></Rise>
+      <Rise delay={1300}><Btn title="Confirm topics" onPress={() => router.replace({ pathname: '/covered', params: { c: id } })} /></Rise>
       <Btn kind="quiet" title="Back to course" onPress={() => router.dismissTo({ pathname: '/course', params: { c: id } })} />
     </>}>
       <View style={{ alignItems: 'center', gap: 6, marginTop: 24 }}>
-        <BeeFlight />
-        <Rise delay={500}><Txt w="s" size={30} style={{ textAlign: 'center', lineHeight: 38 }}>Attendance marked</Txt></Rise>
-        <Rise delay={600}><Txt dim style={{ textAlign: 'center' }}>{cfg.name} · {cfg.session.label} · 9:58 am</Txt></Rise>
-        <View style={{ marginTop: 24 }}><Ring value={n / 60} count={n} sub="of 60 present" delay={700} onClose={() => H.win()} /></View>
-        <Rise delay={1700}><Txt dim style={{ marginTop: 12 }}>{60 - n} absent</Txt></Rise>
+        <BeeFlight delay={1650} duration={1900} />
+        <Rise delay={400}><Txt w="s" size={30} style={{ textAlign: 'center', lineHeight: 38 }}>Attendance marked</Txt></Rise>
+        <Rise delay={480}><Txt dim style={{ textAlign: 'center' }}>{cfg.name} · {cfg.session.label} · 9:58 am</Txt></Rise>
+        <View style={{ marginTop: 24 }}><Ring value={n / 60} count={n} sub="of 60 present" delay={200} duration={1100} onClose={() => H.win()} /></View>
+        <Rise delay={1300}><Txt dim style={{ marginTop: 12 }}>{60 - n} absent</Txt></Rise>
       </View>
     </Screen>
   );
@@ -115,17 +116,17 @@ function Student() {
   }, []);
 
   if (step === 'marked') return (
-    <Screen footer={<Rise delay={1700}><Btn title="Back to schedule" onPress={() => router.dismissTo({ pathname: '/course', params: { c: id, tab: 'Schedule' } })} /></Rise>}>
+    <Screen footer={<Rise delay={1300}><Btn title="Back to schedule" onPress={() => router.dismissTo({ pathname: '/course', params: { c: id, tab: 'Schedule' } })} /></Rise>}>
       <View style={{ alignItems: 'center', gap: 6, marginTop: 16 }}>
         <Row gap={8} style={{ borderWidth: 1, borderColor: c.hair, backgroundColor: c.surface, borderRadius: 999, padding: 4, paddingRight: 14 }}>
           <View style={{ width: 28, height: 28, borderRadius: 14, overflow: 'hidden' }}><Cover id={id} glyph={cfg.glyph} height={28} radius={14} /></View>
           <Txt w="m" size={13}>{cfg.name} · {cfg.session.time} · {cfg.session.room}</Txt>
         </Row>
-        <BeeFlight height={96} />
-        <Rise delay={450}><Txt w="s" size={32} style={{ lineHeight: 40 }}>You're marked</Txt></Rise>
-        <Rise delay={550}><Txt dim>Marked at 9:57 am</Txt></Rise>
-        <View style={{ marginTop: 20 }}><Ring value={0.92} count={92} suffix="%" sub={cfg.name} tick={0.75} delay={650} onClose={() => H.win()} /></View>
-        <Rise delay={1600} style={{ alignItems: 'center', gap: 8, marginTop: 8 }}>
+        <BeeFlight height={96} delay={1650} duration={1900} />
+        <Rise delay={400}><Txt w="s" size={32} style={{ lineHeight: 40 }}>You're marked</Txt></Rise>
+        <Rise delay={480}><Txt dim>Marked at 9:57 am</Txt></Rise>
+        <View style={{ marginTop: 20 }}><Ring value={0.92} count={92} suffix="%" sub={cfg.name} tick={0.75} delay={200} duration={1100} onClose={() => H.win()} /></View>
+        <Rise delay={1300} style={{ alignItems: 'center', gap: 8, marginTop: 8 }}>
           <Txt dim>Overall 84% · 109 of 130</Txt>
           <Row gap={6}>{[0, 1, 2, 3].map(i => <View key={i} style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: c.honey, opacity: 0.55 + i * 0.15 }} />)}<Txt size={13} dim> 4 in a row</Txt></Row>
         </Rise>

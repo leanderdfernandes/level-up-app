@@ -38,6 +38,7 @@ export default function Quiz() {
     return null;
   }, []);
   const total = list ? list.length : CLASS_N;
+  const before = useMemo(() => Object.fromEntries(Object.entries(get().courses).map(([k, v]) => [k, v.s])), []); // levels before this quiz
   const [answers, setAnswers] = useState([]);
   const pick = ans => list ? list[ans.length] : { ...nextClassItem(id0, get().courses[id0].s, ans), id: id0 };
   const [cur, setCur] = useState(() => (total ? pick([]) : null));
@@ -82,7 +83,9 @@ export default function Quiz() {
     }
     if (mode === 'warmup' && !topic) setCourse(update, id0, x => ({ ...x, stu: { ...x.stu, warm: true, phase: 'before' } }));
     if (mode === 'warmup') return router.replace({ pathname: '/warmdone', params: { c: id0, topic: topic ?? '', right: answers.filter(a => a.ok).length, of: answers.length } });
-    router.dismissTo({ pathname: '/course', params: { c: id0, tab: 'Schedule' } }); // every quiz ends on the course schedule
+    // practice: the same level-up moment for the topics it touched, then back to the schedule
+    const touched = [...new Set(answers.map(a => a.id + ':' + a.topic))].map(g => { const [gid, n] = g.split(':'); return `${gid}:${n}:${levelOf(before[gid], +n)}:${levelOf(get().courses[gid].s, +n)}`; });
+    router.replace({ pathname: '/levelup', params: { c: id0, mode: 'practice', rows: touched.join(',') } });
   };
   const next = () => {
     if (answers.length < total) { H.select(); setDone(null); setReady(false); setCur(pick(answers)); return; }
