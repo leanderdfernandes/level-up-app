@@ -9,15 +9,16 @@ import { H as HP, play } from '../src/haptics';
 import { Bar, BeeFlight, Btn, Card, EASE, Icon, LevelChip, POP, Ring, Row, Rise, Screen, Txt } from '../src/ui';
 
 export default function Result() {
-  const { st } = useStore(), c = useTheme(), { c: id = 'mec' } = useLocalSearchParams();
-  const [step, setStep] = useState(0);
+  const { st } = useStore(), c = useTheme(), { c: id = 'mec', mode } = useLocalSearchParams();
+  const revision = mode === 'revision';
+  const [step, setStep] = useState(revision ? 1 : 0); // a revision goes straight to the week
   const q = st.courses[id].stu.quiz;
-  if (!q) return null;
-  const back = () => router.dismissTo({ pathname: '/course', params: { c: id } });
+  if (!q && !revision) return null;
+  const back = () => router.dismissTo({ pathname: '/course', params: { c: id, tab: 'Schedule' } }); // every quiz ends on the course schedule
   const next = () => { HP.select(); setStep(step + 1); };
   return (
     <View style={{ flex: 1, backgroundColor: c.canvas }}>
-      <Screen key={step} footer={step < 2 ? <Btn title="Continue" onPress={next} /> : <BeforeFooter id={id} back={back} />}>
+      <Screen key={step} footer={revision ? <Btn title="Back to schedule" onPress={back} /> : step < 2 ? <Btn title="Continue" onPress={next} /> : <BeforeFooter id={id} back={back} />}>
         <Pressable onPress={back} hitSlop={10} style={{ width: 44, height: 44, justifyContent: 'center', marginTop: 24 }} accessibilityLabel="Close"><Icon name="close" /></Pressable>
         {step === 0 ? <Score q={q} id={id} /> : step === 1 ? <Week st={st} /> : <Before st={st} id={id} q={q} />}
       </Screen>
@@ -114,6 +115,6 @@ function BeforeFooter({ id, back }) {
   const { plan } = bank(id), cur = current(id), nx = plan.find(p => p.day > cur.day);
   return <>
     {nx ? <Txt size={12} dim style={{ textAlign: 'center' }}>Next class {dayLabel(nx.day)}, {COURSES[id].time} · {topicName(id, nx.topic)}</Txt> : null}
-    <Btn title="Back to course" onPress={back} />
+    <Btn title="Back to schedule" onPress={back} />
   </>;
 }

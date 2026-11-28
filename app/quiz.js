@@ -4,7 +4,7 @@ import React, { useMemo, useRef, useState } from 'react';
 import { Animated, View } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { bank, Check, CLASS_N, COURSES, E, nextClassItem, practiceItems, revisionItems, revisionState, setCourse, topicName, useStore, warmupItems } from '../src/store';
+import { bank, Check, CLASS_N, COURSES, E, levelOf, nextClassItem, practiceItems, revisionItems, revisionState, setCourse, topicName, useStore, warmupItems } from '../src/store';
 import { alignKey } from '../src/engine/swap';
 import QuestionView from '../src/QuestionView';
 import { useTheme } from '../src/theme';
@@ -69,18 +69,20 @@ export default function Quiz() {
       return router.replace({ pathname: '/levelup', params: { c: id0 } });
     }
     if (mode === 'revision') {
-      const won = [];
+      // Close each revised topic in the engine, then play the same level-up moment: Proficient → Mastered (or holding).
+      const rows = [];
       const groups = [...new Set(answers.map(a => a.id + ':' + a.topic))];
       for (const g of groups) {
         const [gid, n] = g.split(':'), results = answers.filter(a => a.id + ':' + a.topic === g);
-        let ev; setCourse(update, gid, co => { const r = E.closeRecheck(co.s, +n, results); ev = r.event; return { ...co, s: r.state }; });
-        if (ev?.mastered || ev?.kept) won.push(`${gid}:${n}`);
+        const from = levelOf(get().courses[gid].s, +n);
+        setCourse(update, gid, co => ({ ...co, s: E.closeRecheck(co.s, +n, results).state }));
+        rows.push(`${gid}:${n}:${from}:${levelOf(get().courses[gid].s, +n)}`);
       }
-      return router.replace({ pathname: '/mastered', params: { won: won.join(','), tried: groups.join(',') } });
+      return router.replace({ pathname: '/levelup', params: { c: groups[0].split(':')[0], mode: 'revision', rows: rows.join(',') } });
     }
     if (mode === 'warmup' && !topic) setCourse(update, id0, x => ({ ...x, stu: { ...x.stu, warm: true, phase: 'before' } }));
     if (mode === 'warmup') return router.replace({ pathname: '/warmdone', params: { c: id0, topic: topic ?? '', right: answers.filter(a => a.ok).length, of: answers.length } });
-    router.back();
+    router.dismissTo({ pathname: '/course', params: { c: id0, tab: 'Schedule' } }); // every quiz ends on the course schedule
   };
   const next = () => {
     if (answers.length < total) { H.select(); setDone(null); setReady(false); setCur(pick(answers)); return; }

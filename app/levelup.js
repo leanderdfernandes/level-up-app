@@ -16,10 +16,11 @@ const APath = Animated.createAnimatedComponent(Path);
 const t = (v, to, duration, delay, easing = EASE, native = true) => Animated.timing(v, { toValue: to, duration, delay, easing, useNativeDriver: native });
 
 export default function LevelUp() {
-  const { st } = useStore(), c = useTheme(), ins = useSafeAreaInsets(), { c: id = 'mec' } = useLocalSearchParams();
+  const { st } = useStore(), c = useTheme(), ins = useSafeAreaInsets(), { c: id = 'mec', mode, rows: rowsParam } = useLocalSearchParams(), revision = mode === 'revision';
   const co = st.courses[id], cfg = COURSES[id];
   // Rows: every topic that moved since the start of the day (warm-up included), then the quiz topics; biggest jump last.
   const rows = useMemo(() => {
+    if (rowsParam) return rowsParam.split(',').map(x => { const [cid, n, from, to] = x.split(':'); return { cid, n: +n, from: +from, to: +to }; }).sort((a, b) => (a.to - a.from) - (b.to - b.from));
     const ns = [...new Set([...Object.keys(co.start).map(Number).filter(n => levelOf(co.s, n) !== co.start[n]), ...cfg.quizTopics])];
     return ns.map(n => ({ n, from: co.start[n] ?? 0, to: levelOf(co.s, n) })).sort((a, b) => (a.to - a.from) - (b.to - b.from)).slice(-4);
   }, []);
@@ -47,11 +48,11 @@ export default function LevelUp() {
       t(end, 1, 360, S0 + rows.length * GAP + 300),
     ]).start();
     const ups = rows.map((r, i) => [r, i]).filter(([r]) => r.to !== r.from);
-    return play([[720, 'win'], ...ups.slice(-3).map(([, i], k, arr) => [S0 + i * GAP + 260 + 180, ['rise1', 'rise2', 'rise3'][k + 3 - arr.length]])]); // each on its frame: tick squash, then each chip's peak
+    return play([[720, 'win'], ...ups.slice(-3).map(([, i], k, arr) => [S0 + i * GAP + 260 + 180, rows[i].to >= 4 ? 'land' : ['rise1', 'rise2', 'rise3'][k + 3 - arr.length]])]); // each on its frame: tick squash, then each chip's peak
   }, []);
 
   const pct = l => [0, 25, 50, 75, 100][l];
-  const back = () => router.dismissTo({ pathname: '/course', params: { c: id } });
+  const back = () => router.dismissTo({ pathname: '/course', params: { c: id, tab: 'Schedule' } });
   return (
     <View style={{ flex: 1, backgroundColor: c.canvas, paddingTop: ins.top + 8, paddingHorizontal: 16, paddingBottom: ins.bottom + 16 }}>
       <Pressable onPress={back} hitSlop={10} style={{ width: 44, height: 44, justifyContent: 'center' }}><Icon name="close" /></Pressable>
@@ -71,7 +72,7 @@ export default function LevelUp() {
       </View>
       <Animated.View renderToHardwareTextureAndroid style={{ alignItems: 'center', opacity: head, transform: [{ translateY: head.interpolate({ inputRange: [0, 1], outputRange: [10, 0] }) }] }}>
         <Txt w="s" size={28} style={{ lineHeight: 34 }}>{rows.some(r => r.to > r.from) ? 'Nice work, Riya' : 'Keep going, Riya'}</Txt>
-        <Txt dim style={{ marginTop: 4 }}>Your levels after {cfg.session.isToday ? 'today' : cfg.session.label}’s quiz</Txt>
+        <Txt dim style={{ marginTop: 4 }}>{revision ? 'Your levels after revision' : `Your levels after ${cfg.session.isToday ? 'today' : cfg.session.label}’s quiz`}</Txt>
       </Animated.View>
 
       <Animated.View renderToHardwareTextureAndroid style={{ marginTop: 24, backgroundColor: c.surface, borderRadius: 16, borderWidth: 1, borderColor: c.hair, paddingHorizontal: 14, overflow: 'hidden',
@@ -83,7 +84,7 @@ export default function LevelUp() {
               <Animated.View pointerEvents="none" style={{ position: 'absolute', left: -14, right: -14, top: 0, bottom: 0, backgroundColor: c.greenZone, opacity: v.wash }} />
               <Row gap={10}>
                 <View style={{ flex: 1 }}>
-                  <Txt w="m" size={15}>{topicName(id, r.n)}</Txt>
+                  <Txt w="m" size={15}>{topicName(r.cid || id, r.n)}</Txt>{revision ? <Txt size={12} dim>{COURSES[r.cid].name}</Txt> : null}
                   <Animated.View style={{ opacity: up ? v.in : 1, flexDirection: 'row', alignItems: 'center', gap: 4 }}>
                     {r.to > r.from ? <Icon name="arrow-upward" size={13} color={c.greenText} /> : null}
                     <Txt w="m" size={12} color={r.to > r.from ? c.greenText : c.ink2}>{cap}</Txt>
@@ -92,7 +93,8 @@ export default function LevelUp() {
                 <Animated.View style={{ height: 32, borderRadius: 999, backgroundColor: c.sunken, flexDirection: 'row', alignItems: 'center', gap: 6, paddingLeft: 9, paddingRight: 11, overflow: 'hidden', transform: [{ scale: v.pop.interpolate({ inputRange: [0, 1], outputRange: [1, 1.08] }) }] }}>
                   <View style={{ width: 11, height: 11 }}>
                     <View style={{ position: 'absolute', width: 11, height: 11, borderRadius: 3, backgroundColor: r.from ? c.l[r.from] : c.sunken, borderWidth: r.from ? 0 : 1, borderColor: c.strong }} />
-                    <Animated.View style={{ position: 'absolute', width: 11, height: 11, borderRadius: 3, backgroundColor: r.to ? c.l[r.to] : c.sunken, opacity: up ? v.in : 1 }} />
+                    <Animated.View style={{ position: 'absolute', width: 11, height: 11, borderRadius: 3, backgroundColor: r.to >= 4 ? 'transparent' : r.to ? c.l[r.to] : c.sunken, opacity: up ? v.in : 1 }} />
+                    {r.to >= 4 ? <Animated.View style={{ position: 'absolute', left: -3, top: -3, opacity: up ? v.in : 1 }}><Icon name="star" size={17} color={c.honey} /></Animated.View> : null}
                   </View>
                   <View style={{ height: 32, justifyContent: 'center' }}>
                     {up ? <Animated.Text style={{ position: 'absolute', fontFamily: F.m, fontSize: 13, color: c.ink2, opacity: v.out.interpolate({ inputRange: [0, 1], outputRange: [1, 0] }), transform: [{ translateY: v.out.interpolate({ inputRange: [0, 1], outputRange: [0, -24] }) }] }}>{NAME(r.from)}</Animated.Text> : null}
@@ -112,7 +114,7 @@ export default function LevelUp() {
       </Animated.View>
       <Animated.View style={{ flex: 1, justifyContent: 'space-between', opacity: end, transform: [{ translateY: end.interpolate({ inputRange: [0, 1], outputRange: [12, 0] }) }] }}>
         <Txt w="m" color={c.greenText} style={{ textAlign: 'center', marginTop: 18 }}>{summary}</Txt>
-        <Btn title="Continue" onPress={() => router.replace({ pathname: '/result', params: { c: id } })} />
+        <Btn title="Continue" onPress={() => router.replace({ pathname: '/result', params: { c: id, ...(revision ? { mode: 'revision' } : {}) } })} />
       </Animated.View>
     </View>
   );
