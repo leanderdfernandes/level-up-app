@@ -32,7 +32,7 @@ function Score({ q, id }) {
   const word = q.score === q.total ? 'Spot on' : q.score / q.total >= 0.75 ? 'Strong quiz' : q.score / q.total >= 0.5 ? 'Good start' : 'Every answer counts';
   return (
     <View style={{ alignItems: 'center', marginTop: 56 }}>
-      <Ring value={q.score / q.total} count={q.score} suffix={`/ ${q.total}`} sub="right" size={200} delay={200} duration={1100} countDur={900} onClose={() => HP.snap()} />
+      <Ring value={q.score / q.total} count={q.score} suffix={`of ${q.total}`} sub="right" size={200} delay={200} duration={1100} countDur={900} onClose={() => HP.snap()} />
       <RiseIn delay={900}><Txt w="s" size={30} style={{ lineHeight: 38, marginTop: 28, letterSpacing: -0.4 }}>{word}</Txt></RiseIn>
       <RiseIn delay={1000}><Txt dim style={{ marginTop: 6 }}>On {topicName(id, COURSES[id].quizTopics[0])} from today</Txt></RiseIn>
     </View>
@@ -106,8 +106,8 @@ function Before({ st, id, q }) {
           <Txt w="s">{q.missed.length} to look at</Txt><Row gap={2}><Txt w="m" size={13} color={c.greenText}>Why</Txt><Icon name={why ? 'expand-less' : 'expand-more'} size={18} color={c.greenText} /></Row></Pressable>
         {why ? q.missed.slice(0, 3).map(m => <View key={m.q} style={{ gap: 2, borderTopWidth: 1, borderColor: c.hair, paddingTop: 8 }}>
           <Txt size={12} dim>Question {m.q} · {m.stem}</Txt>
-          {m.mine ? <Row gap={6}><Icon name="close" size={16} color={c.neg} /><Txt size={13} color={c.neg} style={{ flex: 1 }}>{m.mine} · Your answer</Txt></Row> : null}
-          <Row gap={6} style={{ alignItems: 'flex-start' }}><Icon name="check" size={16} color={c.greenText} /><Txt size={13} color={c.greenText} style={{ flex: 1 }}>{m.right}{m.mine ? ' · Correct' : ''}</Txt></Row>
+          {m.mine ? <Txt size={13} dim>You wrote {m.mine}</Txt> : null}
+          <Txt size={13} color={c.greenText}>Correct: {m.right}</Txt>
         </View>) : null}
       </View> : <Row gap={6}><Icon name="check-circle" size={18} color={c.greenText} /><Txt size={13} color={c.greenText}>Nothing to look at. Every answer right.</Txt></Row>}
     </Card></Rise>

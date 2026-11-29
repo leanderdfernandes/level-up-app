@@ -4,7 +4,7 @@ import React, { useMemo, useRef, useState } from 'react';
 import { Animated, View } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { bank, Check, CLASS_N, COURSES, E, levelOf, nextClassItem, practiceItems, revisionItems, revisionState, setCourse, topicName, useStore, warmupItems } from '../src/store';
+import { bank, Check, CLASS_N, COURSES, current, E, levelOf, nextClassItem, practiceItems, revisionItems, revisionState, setCourse, topicName, useStore, warmupItems } from '../src/store';
 import { alignKey } from '../src/engine/swap';
 import QuestionView from '../src/QuestionView';
 import { useTheme } from '../src/theme';
@@ -17,10 +17,11 @@ const RIGHT = ['Right', 'Nice', 'Spot on'];
 const plain = h => String(h || '').replace(/<[^>]+>/g, ' ').replace(/\[\[\w+\]\]/g, '___').replace(/\s+/g, ' ').trim();
 function explain(item, key, resp) {
   const opt = id => plain(item.ask?.options?.find(o => o.id === id)?.html);
-  const stem = plain(item.stem).slice(0, 70);
+  const cut = (t, n) => (t.length > n ? `${t.slice(0, n - 1).trimEnd()}…` : t); // no words cut mid-way without a mark
+  const stem = cut(plain(item.stem), 70);
   if (item.ask?.type === 'choice' && !item.ask.multi && !item.ask.reason) return { stem, mine: resp ? opt(resp) : 'No answer', right: opt(key.answer) };
   if (item.ask?.type === 'number') return { stem, mine: resp?.v != null && resp.v !== '' ? `${resp.v} ${resp.unit || ''}`.trim() : 'No answer', right: `${key.answer} ${key.unit || ''}`.trim() };
-  return { stem, mine: null, right: plain(item.solution?.html).slice(0, 90) };
+  return { stem, mine: null, right: cut(plain(item.solution?.html), 90) };
 }
 
 export default function Quiz() {
@@ -81,8 +82,8 @@ export default function Quiz() {
       }
       return router.replace({ pathname: '/levelup', params: { c: groups[0].split(':')[0], mode: 'revision', rows: rows.join(',') } });
     }
-    if (mode === 'warmup' && !topic) setCourse(update, id0, x => ({ ...x, stu: { ...x.stu, warm: true, phase: 'before' } }));
-    if (mode === 'warmup') return router.replace({ pathname: '/warmdone', params: { c: id0, topic: topic ?? '', right: answers.filter(a => a.ok).length, of: answers.length } });
+    if (mode === 'warmup' && (!topic || +topic === current(id0).topic)) setCourse(update, id0, x => ({ ...x, stu: { ...x.stu, warm: true, phase: 'before' } }));
+    if (mode === 'warmup') return router.replace({ pathname: '/warmdone', params: { c: id0, topic: topic ?? '', right: answers.filter(a => a.ok).length, of: answers.length, checked: [...new Set(answers.map(a => a.topic))].join(',') } });
     // practice: the same level-up moment for the topics it touched, then back to the schedule
     const touched = [...new Set(answers.map(a => a.id + ':' + a.topic))].map(g => { const [gid, n] = g.split(':'); return `${gid}:${n}:${levelOf(before[gid], +n)}:${levelOf(get().courses[gid].s, +n)}`; });
     router.replace({ pathname: '/levelup', params: { c: id0, mode: 'practice', rows: touched.join(',') } });

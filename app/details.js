@@ -18,7 +18,7 @@ export default function Details() {
       <Screen>
         <Rise><Card style={{ backgroundColor: c.greenZone, borderColor: 'transparent' }}>
           <Txt size={12} color={c.greenText}>Attendance</Txt>
-          {fac ? <><Txt w="s" size={26}>57 / 60 present</Txt><Txt size={13} dim>3 absent · Arjun, Dev, Tejas</Txt></>
+          {fac ? <><Txt w="s" size={26}>57 of 60 present</Txt><Txt size={13} dim>3 absent · Arjun, Dev, Tejas</Txt></>
             : <><Txt w="s" size={22}>{marked ? 'Marked 9:57 am' : 'Not marked yet'}</Txt><Txt size={13} dim>{cfg.name} 92% · overall 84%</Txt></>}
         </Card></Rise>
         <Rise delay={50}><Card><Txt w="m">{cfg.session.label}</Txt><Txt size={13} dim>{cfg.session.range} · {cfg.session.kind} · {cfg.session.room}</Txt></Card></Rise>

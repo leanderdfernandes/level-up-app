@@ -134,8 +134,8 @@ export function Seg({ tabs, value, onChange }) {
   return (
     <Row gap={4} style={{ backgroundColor: c.sunken, borderRadius: 999, padding: 4 }}>
       {tabs.map(t => (
-        <Pressable key={t} onPress={() => { if (t !== value) { HP.select(); onChange(t); } }} style={{ flex: 1, minHeight: 38, borderRadius: 999, alignItems: 'center', justifyContent: 'center', backgroundColor: value === t ? c.surface : 'transparent' }}>
-          <Txt w="m" size={13} dim={value !== t}>{t}</Txt>
+        <Pressable key={t} onPress={() => { if (t !== value) { HP.select(); onChange(t); } }} style={{ flex: 1, minHeight: 38, borderRadius: 999, alignItems: 'center', justifyContent: 'center', backgroundColor: value === t ? c.greenZone : 'transparent' }}>
+          <Txt w={value === t ? 's' : 'm'} size={13} dim={value !== t} color={value === t ? c.greenText : undefined}>{t}</Txt>
         </Pressable>
       ))}
     </Row>

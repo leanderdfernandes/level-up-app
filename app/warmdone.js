@@ -9,7 +9,7 @@ import { Btn, Card, H, LevelChip, Row, Rise, Screen, Txt } from '../src/ui';
 import { Ring } from '../src/motion';
 
 export default function WarmDone() {
-  const { st } = useStore(), c = useTheme(), { c: id = 'mec', topic, right = '0', of = '0' } = useLocalSearchParams();
+  const { st } = useStore(), c = useTheme(), { c: id = 'mec', topic, right = '0', of = '0', checked } = useLocalSearchParams();
   const tn = topic ? +topic : current(id).topic, p = bank(id).plan.find(x => x.topic === tn), s = st.courses[id].s;
   const r = +right, n = +of || 1;
   useEffect(() => { const t = setTimeout(() => (r / n >= 0.5 ? HP.win() : null), 1000); return () => clearTimeout(t); }, []);
@@ -21,7 +21,7 @@ export default function WarmDone() {
         <Rise delay={920}><Txt dim style={{ textAlign: 'center' }}>For {topicName(id, tn)} · {dayLabel(p.day)}, {COURSES[id].time}</Txt></Rise>
       </View>
       <Rise delay={1000}><H>What it checked</H></Rise>
-      <Rise delay={1060}><Card pad={0} style={{ gap: 0 }}>{buildsOn(id, s, tn).map((t, i) => <Row key={t} style={{ padding: 14, borderTopWidth: i ? 1 : 0, borderColor: c.hair, justifyContent: 'space-between' }}>
+      <Rise delay={1060}><Card pad={0} style={{ gap: 0 }}>{(checked ? checked.split(',').map(Number) : buildsOn(id, s, tn)).map((t, i) => <Row key={t} style={{ padding: 14, borderTopWidth: i ? 1 : 0, borderColor: c.hair, justifyContent: 'space-between' }}>
         <Txt w="m" size={15} style={{ flex: 1 }}>{topicName(id, t)}</Txt><LevelChip level={levelOf(s, t)} /></Row>)}</Card></Rise>
       <Txt size={13} dim>Your answers count toward these topics, like any quiz.</Txt>
     </Screen>

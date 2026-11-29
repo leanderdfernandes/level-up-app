@@ -15,14 +15,15 @@ export function sessionAction(st, id) {
   if (st.role === 'faculty') {
     const p = co.fac.phase;
     return {
-      daybefore: { cta: 'Send readiness check', kind: 'outline', side: '30 not ready', go: '/upcoming', sub: (cfg.session.isToday ? 'today' : cfg.session.label.split(' ')[0]) },
+      daybefore: { cta: 'Send readiness check', kind: 'outline', side: '30 not ready', go: '/session', sub: (cfg.session.isToday ? 'today' : cfg.session.label.split(' ')[0]) },
       before: { right: ['19 of 30', 'now ready'], sub: 'in 10 min', cta: 'Take attendance', go: '/attend' },
       class: { right: ['In class', `ends ${cfg.session.ends}`], sub: 'now', live: true, cta: 'Take attendance', go: '/attend' },
       ending: { cta: 'Take attendance', go: '/attend', sub: `ends ${cfg.session.ends}`, live: true },
-      scanning: { pill: '41 / 60', go: '/attend', sub: 'now', live: true, cta: 'Continue attendance' },
-      marked: { cta: 'Confirm topics', go: '/covered', side: '57 / 60 here', sub: 'ended', live: true },
-      quiz: { right: ['Quiz 31 / 57', 'answered'], sub: (cfg.session.isToday ? 'today' : cfg.session.label.split(' ')[0]), covered: true },
-      done: { right: ['57 / 60', 'avg 4.9 of 8'], sub: (cfg.session.isToday ? 'today' : cfg.session.label.split(' ')[0]), covered: true, dot: true, rest: true },
+      scanning: { pill: '41 of 60', go: '/attend', sub: 'now', live: true, cta: 'Continue attendance' },
+      marked: { cta: 'Confirm topics', go: '/covered', side: '57 of 60 here', sub: 'ended', live: true },
+      quiz: { right: ['Quiz 31 of 57', 'answered'], sub: (cfg.session.isToday ? 'today' : cfg.session.label.split(' ')[0]), covered: true },
+      done: id === 'mec' ? { right: co.reteachAdded ? ['Reteach added', 'Mon 14 Sep'] : ['Needs you', '25 missed Q4'], sub: (cfg.session.isToday ? 'today' : cfg.session.label.split(' ')[0]), covered: true, dot: !co.reteachAdded, rest: true }
+        : { right: ['57 of 60', 'avg 4.9 of 8'], sub: (cfg.session.isToday ? 'today' : cfg.session.label.split(' ')[0]), covered: true, rest: true },
     }[p];
   }
   const p = co.stu.phase;
@@ -54,7 +55,7 @@ export function SessionTile({ st, id }) {
           <Txt size={12} dim>Session {cfg.session.n} · {a.covered ? 'covered · 1 quiz' : `${cfg.session.kind} · ${cfg.session.room}`}</Txt>
         </View>
         {a.right ? <View style={{ alignItems: 'flex-end' }}>
-          <Row gap={4}>{a.dot ? <View style={{ width: 7, height: 7, borderRadius: 4, backgroundColor: c.caution }} /> : null}<Txt w="s" size={14}>{a.right[0]}</Txt></Row>
+          <Row gap={4}>{a.dot ? <View style={{ width: 7, height: 7, borderRadius: 4, backgroundColor: c.honey }} /> : null}<Txt w="s" size={14}>{a.right[0]}</Txt></Row>
           <Txt size={12} dim>{a.right[1]}</Txt>
         </View> : null}
         {a.pill ? <Row gap={6} style={{ borderWidth: 1, borderColor: c.strong, borderRadius: 999, paddingHorizontal: 10, paddingVertical: 4 }}><View style={{ width: 7, height: 7, borderRadius: 4, backgroundColor: c.ink }} /><Txt w="s" size={13}>{a.pill}</Txt></Row> : null}
@@ -72,14 +73,15 @@ export function SessionTile({ st, id }) {
   );
 }
 
-export function RevisionRow({ st }) {
+export function RevisionRow({ st, bare }) {
   const c = useTheme(), rev = revisionState(Object.fromEntries(Object.entries(st.courses).map(([k, v]) => [k, v.s])));
+  const P = bare ? Press : Card, pp = bare ? { style: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 14 } } : { pad: 14, style: { flexDirection: 'row', alignItems: 'center', gap: 12 } };
   return (
-    <Card onPress={() => router.push('/revision')} haptic="select" pad={14} style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+    <P onPress={() => router.push('/revision')} haptic="select" {...pp}>
       <Icon name="star" color={c.honey} />
       <View style={{ flex: 1 }}><Txt w="m">Revision</Txt><Txt size={13} dim>{rev.due.length ? `${rev.due.length} due · about ${rev.due.length * 2} min` : 'Nothing due · next one coming up'}</Txt></View>
       <Icon name="chevron-right" color={c.ink3} />
-    </Card>
+    </P>
   );
 }
 

@@ -43,6 +43,7 @@ for (const id of Object.keys(COURSES)) {
   }
   // 6. warm-up and practice
   console.log('  warm-up for this session:', warmupItems(id, s).length, 'questions');
+  if (id === 'mec') ok(warmupItems(id, s).length >= 1, 'Fri 11 Sep readiness check has a question');
   for (const t of ix.topics) { const p = practiceItems(id, s, t.n); ok(p.length === 3 && p.every(x => x.item), `practice on topic ${t.n}`); }
 }
 const rv = revisionState(Object.fromEntries(Object.keys(COURSES).map(id => [id, seed(id)])));

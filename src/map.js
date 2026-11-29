@@ -34,19 +34,19 @@ function Node({ t, i, st, id, width }) {
     <Animated.View renderToHardwareTextureAndroid style={{ height: size + 38, marginBottom: 4, opacity: pop, transform: [{ translateX: shake }] }}>
       <Pressable onPress={tap} style={{ position: 'absolute', left, top: 22 }} hitSlop={8}>
         <Animated.View style={{ transform: [{ scale: pop.interpolate({ inputRange: [0, 1], outputRange: [0.4, 1] }) }] }}>
-          {ring ? <View style={{ position: 'absolute', left: -6, top: -6, width: size + 12, height: size + 12, borderRadius: (size + 12) / 2, borderWidth: 3, borderColor: c.honey }} /> : null}
+          {ring ? <View style={{ position: 'absolute', left: -6, top: -6, width: size + 12, height: size + 12, borderRadius: (size + 12) / 2, borderWidth: 3, borderColor: lvl >= 4 ? c.honey : c.strong }} /> : null}
           <View style={{ width: size, height: size, borderRadius: size / 2, backgroundColor: fill, alignItems: 'center', justifyContent: 'center', borderWidth: fac && locked ? 2 : locked ? 1 : 0, borderColor: fac ? c.green : c.hair }}>
             {locked ? <Icon name="lock-outline" color={c.ink3} /> : !fac && lvl >= 4 ? <Icon name="star" size={30} color={c.onDeep} /> : <Txt w="s" size={start ? 26 : 20} color={fg}>{i + 1}</Txt>}
           </View>
         </Animated.View>
         {start ? <Animated.View style={{ position: 'absolute', top: -34, alignSelf: 'center', alignItems: 'center', transform: [{ translateY: bob.interpolate({ inputRange: [0, 1], outputRange: [0, -5] }) }] }}>
-          <View style={{ backgroundColor: c.dark ? c.ink : '#161616', borderRadius: 10, paddingHorizontal: 12, paddingVertical: 5 }}><Txt w="s" size={13} color={c.dark ? '#161616' : '#fff'}>Start</Txt></View>
-          <View style={{ width: 0, height: 0, borderLeftWidth: 6, borderRightWidth: 6, borderTopWidth: 6, borderLeftColor: 'transparent', borderRightColor: 'transparent', borderTopColor: c.dark ? c.ink : '#161616' }} />
+          <View style={{ backgroundColor: c.green, borderRadius: 10, paddingHorizontal: 12, paddingVertical: 5 }}><Txt w="s" size={13} color={c.onGreen}>Start</Txt></View>
+          <View style={{ width: 0, height: 0, borderLeftWidth: 6, borderRightWidth: 6, borderTopWidth: 6, borderLeftColor: 'transparent', borderRightColor: 'transparent', borderTopColor: c.green }} />
         </Animated.View> : null}
       </Pressable>
       <Pressable onPress={tap} style={{ position: 'absolute', top: 22, height: size, justifyContent: 'center', gap: 2, ...(textLeft ? { left: left + size + 18, right: 0 } : { left: 0, right: width - left + 18, alignItems: 'flex-end' }) }}>
         <Txt w="m" size={15} dim={locked} numberOfLines={2} style={{ textAlign: textLeft ? 'left' : 'right' }}>{topicName(id, t.topic)}</Txt>
-        <Txt size={12} dim>Level {i + 1} · {today ? (cur.isToday ? 'today' : cur.label) : dayLabel(t.day)}</Txt>
+        <Txt size={12} dim>Topic {i + 1} · {today ? (cur.isToday ? 'today' : cur.label) : dayLabel(t.day)}</Txt>
         {!fac && !locked ? <View style={{ alignSelf: textLeft ? 'flex-start' : 'flex-end' }}><LevelChip level={lvl} /></View> : null}
       </Pressable>
     </Animated.View>
@@ -62,12 +62,12 @@ export function LevelMap({ st, id }) {
     <View onLayout={e => setW(e.nativeEvent.layout.width)}>
       <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8, paddingBottom: 12 }}>
         {ix.units.map(x => { const on = x.n === unit;
-          return <Pressable key={x.n} onPress={() => { if (!on) { HP.select(); setUnit(x.n); } }} style={{ height: 36, paddingHorizontal: 14, borderRadius: 999, justifyContent: 'center', backgroundColor: on ? c.ink : c.surface, borderWidth: on ? 0 : 1, borderColor: c.hair }}>
-            <Txt w="m" size={13} color={on ? c.canvas : c.ink}>Unit {x.n}{x.n === cur.unit ? ' · now' : ''}</Txt></Pressable>; })}
+          return <Pressable key={x.n} onPress={() => { if (!on) { HP.select(); setUnit(x.n); } }} style={{ height: 36, paddingHorizontal: 14, borderRadius: 999, justifyContent: 'center', backgroundColor: on ? c.surface : 'transparent', borderWidth: 1, borderColor: on ? c.strong : c.hair }}>
+            <Txt w={on ? 's' : 'm'} size={13} dim={!on}>Unit {x.n}{x.n === cur.unit ? ' · now' : ''}</Txt></Pressable>; })}
       </ScrollView>
-      <View style={{ backgroundColor: c.scrim, borderRadius: 16, padding: 16, flexDirection: 'row', alignItems: 'center', marginBottom: 12 }}>
-        <View style={{ flex: 1 }}><Txt size={12} color={c.onScrim} style={{ opacity: 0.72 }}>Unit {u.n} · {u.hours} hours</Txt><Txt w="s" size={17} color={c.onScrim} numberOfLines={2}>{u.name}</Txt></View>
-        <Txt w="s" size={14} color={c.onScrim}>{taught} of {nodes.length}</Txt>
+      <View style={{ backgroundColor: c.surface, borderWidth: 1, borderColor: c.hair, borderRadius: 16, padding: 16, flexDirection: 'row', alignItems: 'center', marginBottom: 12 }}>
+        <View style={{ flex: 1 }}><Txt size={12} dim>Unit {u.n} · {u.hours} hours</Txt><Txt w="s" size={17} numberOfLines={2}>{u.name}</Txt></View>
+        <View style={{ marginLeft: 12, alignItems: 'flex-end' }}><Txt w="s" size={15}>{taught} of {nodes.length}</Txt><Txt size={11} dim>taught</Txt></View>
       </View>
       {w ? nodes.map((t, i) => <Node key={`${unit}-${t.n}`} t={t} i={i} st={st} id={id} width={w} />) : null}
     </View>

@@ -1,7 +1,7 @@
 // Motion kit for the hero moments, on Reanimated (UI thread). Curves are the design system's exact easings
 // (mocks/v10-demo canvas kit: --ease-*); durations come from the boards' keyframes.
 import React, { useEffect } from 'react';
-import { TextInput, View } from 'react-native';
+import { Platform, StyleSheet, TextInput, View } from 'react-native';
 import Animated, { Easing, useAnimatedProps, useAnimatedStyle, useSharedValue, withDelay, withTiming } from 'react-native-reanimated';
 import Svg, { Circle } from 'react-native-svg';
 import { useTheme, F } from './theme';
@@ -39,7 +39,9 @@ export function CountUp({ from = 0, to, delay = 0, dur = 900, ease = EASE.out, s
   const v = useSharedValue(from);
   useEffect(() => { v.value = at(delay, to, dur, ease); }, [to]);
   const props = useAnimatedProps(() => ({ text: String(Math.round(v.value)), defaultValue: String(from) }));
-  return <ATextInput editable={false} underlineColorAndroid="transparent" animatedProps={props} defaultValue={String(from)} style={[{ padding: 0, margin: 0 }, style]} />;
+  // Web only: react-native-web draws a TextInput ~850px wide, pushing the number out of the ring. Size it to the final digits.
+  const w = Math.ceil(String(Math.max(from, to)).length * (StyleSheet.flatten(style)?.fontSize ?? 16) * 0.66);
+  return <ATextInput editable={false} underlineColorAndroid="transparent" animatedProps={props} defaultValue={String(from)} style={[{ padding: 0, margin: 0 }, Platform.OS === 'web' && { width: w, textAlign: 'center' }, style]} />;
 }
 
 // Ring that draws to `value` (0..1) with the honey curve while its centre counts up (the boards' k-ring2 + k-count).

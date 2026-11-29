@@ -88,7 +88,12 @@ export const snapshot = (id, s) => Object.fromEntries(bank(id).ix.topics.map(t =
 // Class quiz = the session's one topic; the engine picks each question from everything answered so far in this quiz.
 export const nextClassItem = (id, s, asked) => { const tn = current(id).topic; return { ...E.nextForTopic(bank(id).ix, s, tn, asked), topic: tn }; };
 // Readiness check before a session: the engine's before-class check on the earlier skills that topic builds on (prereqs < 70%).
-export const warmupItems = (id, s, tn = current(id).topic) => E.prereqItems(bank(id).ix, s, tn);
+export const warmupItems = (id, s, tn = current(id).topic) => {
+  const w = E.prereqItems(bank(id).ix, s, tn);
+  // The replayed term proves Fri 11 Sep's one prerequisite, so the engine asks nothing; the story (fac.js STORY.ready)
+  // is 1 question on Second moment of area (topic 16), so the demo asks that.
+  return w.length || id !== 'mec' || tn !== current(id).topic ? w : E.catchUpItems(bank(id).ix, s, bank(id).ix.topic[16].kcs, 1);
+};
 export const buildsOn = (id, s, tn = current(id).topic) => E.prereqsFor(bank(id).ix, s, tn).all.map(k => bank(id).ix.kcs[k].topic).filter((t, i, a) => a.indexOf(t) === i);
 export const practiceItems = (id, s, tn) => E.catchUpItems(bank(id).ix, s, bank(id).ix.topic[tn].kcs, 3);
 
@@ -130,7 +135,7 @@ export function studentState(id, roll) {
   cfg.ability = { default: base }; cfg.seed = roll * 31 + 7;
   try { return (others[k] = seed(id)); } finally { Object.assign(cfg, saved); }
 }
-const STORY_ATT = { 23: 84, 38: 68, 11: 74, 4: 71 };
+const STORY_ATT = { 23: 84, 38: 68, 11: 74, 4: 71, 19: 71 };
 export const attendanceOf = roll => STORY_ATT[roll] ?? 76 + (hash(roll + 5) % 22);
 
 // Streak: the days this week (Mon–Sun) with any answer in any course, straight from the engine's answer log.

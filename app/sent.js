@@ -17,11 +17,13 @@ export default function Sent() {
     Animated.parallel([Animated.timing(s, { toValue: 1, duration: 500, easing: POP, useNativeDriver: false }), Animated.timing(d, { toValue: 1, duration: 420, delay: 250, easing: EASE, useNativeDriver: false })]).start();
     const t = setTimeout(() => HP.win(), 620); return () => clearTimeout(t);
   }, []);
-  const home = () => { router.dismissAll(); router.replace('/courses'); };
+  // back from here lands on the course, not the course list
+  const to = path => { router.dismissTo({ pathname: '/course', params: { c: id } }); router.push({ pathname: path, params: { c: id } }); };
+  const home = () => to('/session');
   return (
     <Screen footer={<>
-      <Btn title="Back to courses" onPress={home} />
-      <Btn kind="quiet" title="See live results" onPress={() => { router.dismissAll(); router.push({ pathname: '/fquiz', params: { c: id } }); }} />
+      <Btn title="Back to the session" onPress={home} />
+      <Btn kind="quiet" title="See live results" onPress={() => to('/fquiz')} />
     </>}>
       <View style={{ alignItems: 'center', gap: 10, marginTop: 64 }}>
         <Animated.View style={{ width: 88, height: 88, borderRadius: 44, backgroundColor: c.green, alignItems: 'center', justifyContent: 'center', transform: [{ scale: s }] }}>

@@ -11,7 +11,7 @@ const CLOCK = ['daybefore', 'before', 'class', 'ending', 'quiz', 'done'];
 
 function Toggle({ value, onChange }) {
   const c = useTheme();
-  return <Switch value={value} onValueChange={v => { (v ? HP.toggleOn : HP.toggleOff)(); onChange(v); }} trackColor={{ true: c.green, false: c.sunken }} thumbColor="#fff" />;
+  return <Switch value={value} onValueChange={v => { (v ? HP.toggleOn : HP.toggleOff)(); onChange(v); }} trackColor={{ true: c.green, false: c.sunken }} thumbColor="#fff" activeThumbColor="#fff" />;
 }
 const Group = ({ title, children }) => <View style={{ gap: 8, marginTop: 8 }}><Txt size={13} dim>{title}</Txt><Card pad={0} style={{ gap: 0 }}>{children}</Card></View>;
 function Item({ title, sub, right, first, onPress }) {
@@ -26,7 +26,7 @@ export default function Settings() {
   const phase = st.courses.mec[fac ? 'fac' : 'stu'].phase;
   const setClock = p => { HP.select(); setCourse(update, 'mec', co => ({ ...co, fac: { ...co.fac, phase: p }, stu: { ...co.stu, phase: p === 'done' && !co.stu.quiz ? 'quiz' : p } })); };
   const doReset = () => {
-    const run = () => { HP.destroy(); reset(); router.dismissAll(); router.replace('/courses'); };
+    const run = () => { HP.destroy(); reset(); if (router.canDismiss()) router.dismissAll(); router.replace('/courses'); };
     if (Platform.OS === 'web') return run();
     Alert.alert('Reset the demo?', 'Both courses go back to Fri 11 Sep, before class. Levels are replayed from the start.', [{ text: 'Cancel', style: 'cancel' }, { text: 'Reset', style: 'destructive', onPress: run }]);
   };

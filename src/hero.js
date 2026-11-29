@@ -1,15 +1,14 @@
 // Photo-led detail screen: full-bleed course photo under the status bar, a floating header with a blurred back chip,
-// parallax as you scroll, then the header settles into a sticky blurred bar (soft shadow + hairline) with the title.
+// parallax as you scroll, then the header settles into a solid sticky bar (hairline) with the title.
 // Tabs (passed as `sticky`) pin right under that bar. No gradients: blur does the scrim's job (Hive DS).
 import React, { useRef, useState } from 'react';
-import { Animated, Platform, Pressable, StatusBar, View, useWindowDimensions } from 'react-native';
+import { Animated, Pressable, StatusBar, View, useWindowDimensions } from 'react-native';
 import { BlurView } from 'expo-blur';
 import { router, useIsFocused } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTheme } from './theme';
 import { Cover, Icon, Txt } from './ui';
 
-const ABlur = Animated.createAnimatedComponent(BlurView);
 
 export function HeroScreen({ id, glyph, small, title, sub, sticky, children }) {
   const c = useTheme(), ins = useSafeAreaInsets(), { width } = useWindowDimensions();
@@ -55,10 +54,9 @@ export function HeroScreen({ id, glyph, small, title, sub, sticky, children }) {
         shadowColor: '#000', shadowOpacity: c.dark ? 0.4 : 0.08, shadowRadius: 10, shadowOffset: { width: 0, height: 4 } }}>{sticky}</Animated.View> : null}
       {/* floating header: blurred chip over the photo, then a sticky blurred bar */}
       <View pointerEvents="box-none" style={{ position: 'absolute', top: 0, left: 0, right: 0, height: BAR }}>
-        <Animated.View style={{ ...abs, opacity: solid, shadowColor: '#000', shadowOpacity: c.dark ? 0.5 : 0.12, shadowRadius: 12, shadowOffset: { width: 0, height: 4 }, elevation: 0 }}>
-          <ABlur intensity={Platform.OS === 'android' ? 60 : 80} tint={c.dark ? 'dark' : 'light'} style={abs} />
-          <View style={{ ...abs, backgroundColor: c.canvas, opacity: Platform.OS === 'ios' ? 0.55 : 0.78 }} />
-          <View style={{ position: 'absolute', left: 0, right: 0, bottom: 0, height: 1, backgroundColor: c.hair }} />
+        {/* solid once the photo has gone (user, 2026-11-29: content must never show through the title, like App Store / Airbnb) */}
+        <Animated.View style={{ ...abs, opacity: solid, backgroundColor: c.canvas, shadowColor: '#000', shadowOpacity: pinned ? 0 : (c.dark ? 0.5 : 0.1), shadowRadius: 12, shadowOffset: { width: 0, height: 4 }, elevation: 0 }}>
+          <View style={{ position: 'absolute', left: 0, right: 0, bottom: 0, height: 1, backgroundColor: c.hair, opacity: pinned ? 0 : 1 }} />
         </Animated.View>
         <View style={{ position: 'absolute', left: 8, right: 8, bottom: 6, height: 44, flexDirection: 'row', alignItems: 'center', gap: 8 }}>
           <Pressable onPress={back} hitSlop={6} accessibilityLabel="Back" style={{ width: 40, height: 40, borderRadius: 20, overflow: 'hidden', alignItems: 'center', justifyContent: 'center' }}>
