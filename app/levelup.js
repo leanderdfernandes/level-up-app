@@ -20,6 +20,8 @@ const STEP = l => [0, 25, 50, 75, 100][l];
 const APath = Animated.createAnimatedComponent(Path);
 const T = (to, duration, easing) => withTiming(to, { duration, easing });
 
+const TICK_MAX = 4.28; // the tick's largest scale in the level-up beat
+
 export default function LevelUp() {
   const { st } = useStore(), c = useTheme(), ins = useSafeAreaInsets();
   const { c: id = 'mec', mode, rows: rowsParam } = useLocalSearchParams(), revision = mode === 'revision', practice = mode === 'practice';
@@ -50,7 +52,8 @@ export default function LevelUp() {
     stops.current.push(stop);
     return stop;
   }, []);
-  const tickStyle = useAnimatedStyle(() => ({ transform: [{ translateY: ty.value }, { scaleX: sx.value }, { scaleY: sy.value }] }));
+  // The tick is DRAWN at its largest size (4.28 x 27.5) and scaled down: scaling a small SVG up rasterises it on Android (pixelated).
+  const tickStyle = useAnimatedStyle(() => ({ transform: [{ translateY: ty.value }, { scaleX: sx.value / TICK_MAX }, { scaleY: sy.value / TICK_MAX }] }));
   const drawProps = useAnimatedProps(() => ({ strokeDashoffset: 1 - draw.value }));
   const L = useAnimatedStyle(() => ({ opacity: wm.value, transform: [{ translateX: (1 - wm.value) * 16 }] }));
   const R = useAnimatedStyle(() => ({ opacity: wm.value, transform: [{ translateX: -(1 - wm.value) * 16 }] }));
@@ -72,11 +75,12 @@ export default function LevelUp() {
         <View style={{ height: 112, alignItems: 'center', justifyContent: 'center' }} accessibilityLabel="Level-Up">
           <View style={{ flexDirection: 'row', alignItems: 'flex-end' }}>
             <Animated.Text style={[{ fontFamily: F.s, fontSize: 32, lineHeight: 36, letterSpacing: -0.64, color: brand }, L]}>Le</Animated.Text>
-            <Animated.View style={[{ width: 27.5, height: 27.5, marginBottom: 6, marginHorizontal: -1, zIndex: 3 }, tickStyle]}>
+            <View style={{ width: 27.5, height: 27.5, marginBottom: 6, marginHorizontal: -1, zIndex: 3, alignItems: 'center', justifyContent: 'center' }}>
+            <Animated.View style={[{ position: 'absolute', width: 27.5 * TICK_MAX, height: 27.5 * TICK_MAX }, tickStyle]}>
               <Svg width="100%" height="100%" viewBox="0 0 18 18" style={{ overflow: 'visible' }}>
                 <APath d="M3.4 8.6 L7.67 14.2 L16.3 2" stroke={brand} strokeWidth={3.6} strokeLinecap="round" strokeLinejoin="round" fill="none" strokeDasharray="1 1" pathLength={1} animatedProps={drawProps} />
               </Svg>
-            </Animated.View>
+            </Animated.View></View>
             <Animated.Text style={[{ fontFamily: F.s, fontSize: 32, lineHeight: 36, letterSpacing: -0.64, color: brand }, R]}>el-Up</Animated.Text>
           </View>
         </View>

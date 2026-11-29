@@ -34,7 +34,8 @@
     "ios": "expo start --ios",
     "web": "expo start --web",
     "sync-engine": "node scripts/sync-engine.js",
-    "check-engines": "node scripts/check-engines.mjs"
+    "check-engines": "node scripts/check-engines.mjs",
+    "class-data": "node scripts/class-data.mjs"
   },
   "private": true
 }

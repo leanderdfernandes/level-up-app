@@ -1,5 +1,5 @@
 // Engine self-check for both demo courses, running the app's own model code. `npm run check-engines`. Exits 1 on any failure.
-import { bank, CLASS_N, COURSES, Check, current, dayLabel, E, levelOf, nextClassItem, practiceItems, revisionItems, revisionState, seed, topicName, TODAY, warmupItems } from '../src/model.js';
+import { replayStudent, slimState, studentState, bank, CLASS_N, COURSES, Check, current, dayLabel, E, levelOf, nextClassItem, practiceItems, revisionItems, revisionState, seed, topicName, TODAY, warmupItems } from '../src/model.js';
 
 let fail = 0;
 const ok = (cond, msg) => { if (!cond) { fail++; console.log('  FAIL', msg); } };
@@ -43,7 +43,8 @@ for (const id of Object.keys(COURSES)) {
   }
   // 6. warm-up and practice
   console.log('  warm-up for this session:', warmupItems(id, s).length, 'questions');
-  if (id === 'mec') ok(warmupItems(id, s).length >= 1, 'Fri 11 Sep readiness check has a question');
+  ok(warmupItems(id, s).length >= 1, "the current session's readiness check has a question");
+  for (const r of [1, 38, c.students]) ok(JSON.stringify(studentState(id, r)) === JSON.stringify(slimState(replayStudent(id, r))), `src/classData.js is stale for roll ${r}: run npm run class-data`);
   for (const t of ix.topics) { const p = practiceItems(id, s, t.n); ok(p.length === 3 && p.every(x => x.item), `practice on topic ${t.n}`); }
 }
 const rv = revisionState(Object.fromEntries(Object.keys(COURSES).map(id => [id, seed(id)])));

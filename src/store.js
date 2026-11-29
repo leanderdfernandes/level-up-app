@@ -10,6 +10,7 @@ export const PHASES = ['daybefore', 'before', 'class', 'ending', 'scanning', 'ma
 export const PHASE_LABEL = { daybefore: 'Day before', before: 'Before class', class: 'In class', ending: 'Class ending', scanning: 'Scanning', marked: 'Marked', quiz: 'Quiz open', done: 'Done' };
 
 const KEY = 'levelup-demo-v3';
+export const STORE_KEY = KEY;
 const freshCourse = id => { const s = seed(id); return { s, start: snapshot(id, s), fac: { phase: COURSES[id].start.fac }, stu: { phase: COURSES[id].start.stu } }; };
 const fresh = role => ({ v: 3, role: role ?? null, courses: Object.fromEntries(Object.keys(COURSES).map(id => [id, freshCourse(id)])), newCourse: null });
 

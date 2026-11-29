@@ -4,6 +4,7 @@
 import * as E from './engine/engine.js';
 import Check from './engine/check.js';
 import DATA from './data.js';
+import CLASS from './classData.js';
 
 if (!globalThis.structuredClone) globalThis.structuredClone = o => JSON.parse(JSON.stringify(o)); // engine state is plain JSON
 export { E, Check };
@@ -90,9 +91,13 @@ export const nextClassItem = (id, s, asked) => { const tn = current(id).topic; r
 // Readiness check before a session: the engine's before-class check on the earlier skills that topic builds on (prereqs < 70%).
 export const warmupItems = (id, s, tn = current(id).topic) => {
   const w = E.prereqItems(bank(id).ix, s, tn);
-  // The replayed term proves Fri 11 Sep's one prerequisite, so the engine asks nothing; the story (fac.js STORY.ready)
-  // is 1 question on Second moment of area (topic 16), so the demo asks that.
-  return w.length || id !== 'mec' || tn !== current(id).topic ? w : E.catchUpItems(bank(id).ix, s, bank(id).ix.topic[16].kcs, 1);
+  if (w.length || tn !== current(id).topic) return w;
+  // The replayed term proves the current session's prerequisites, so the engine would ask nothing and the demo's
+  // readiness check would be empty. Ask 1 question on what it builds on: MEC's story says Second moment of area
+  // (topic 16, fac.js STORY.ready); other courses take their weakest prerequisite skill, else the previous session's topic.
+  const { ix, plan } = bank(id), pre = E.prereqsFor(ix, s, tn).all, prev = plan[plan.findIndex(p => p.topic === tn) - 1];
+  const kcs = id === 'mec' ? ix.topic[16].kcs : pre.length ? [...pre].sort((a, b) => E.kcP(s, a) - E.kcP(s, b)).slice(0, 1) : prev ? ix.topic[prev.topic].kcs : [];
+  return kcs.length ? E.catchUpItems(ix, s, kcs, 1) : [];
 };
 export const buildsOn = (id, s, tn = current(id).topic) => E.prereqsFor(bank(id).ix, s, tn).all.map(k => bank(id).ix.kcs[k].topic).filter((t, i, a) => a.indexOf(t) === i);
 export const practiceItems = (id, s, tn) => E.catchUpItems(bank(id).ix, s, bank(id).ix.topic[tn].kcs, 3);
@@ -128,12 +133,22 @@ for (const id of Object.keys(COURSES)) Object.defineProperties(COURSES[id], {
 const hash = n => ((n * 2654435761) >>> 0) % 1000;
 const others = {};
 const WEAK = { 38: 0.38, 11: 0.42, 19: 0.5, 22: 0.52 }; // the students the brief says need help
-export function studentState(id, roll) {
-  const k = id + ':' + roll; if (others[k]) return others[k];
+export function replayStudent(id, roll) {
   const cfg = COURSES[id], base = WEAK[roll] ?? 0.42 + (hash(roll) % 48) / 100;
   const saved = { ability: cfg.ability, seed: cfg.seed };
   cfg.ability = { default: base }; cfg.seed = roll * 31 + 7;
-  try { return (others[k] = seed(id)); } finally { Object.assign(cfg, saved); }
+  try { return seed(id); } finally { Object.assign(cfg, saved); }
+}
+// What the faculty screens read from a classmate's state: levels, skills, quizzes, last 3 answers per topic.
+export function slimState(s) {
+  const last = {}; for (const a of s.answers) (last[a.topic] = last[a.topic] || []).push({ topic: a.topic, kc: a.kc, ok: a.ok });
+  const slim = { v: s.v, today: s.today, kc: s.kc, topic: s.topic, sessions: s.sessions, seen: {}, log: [], answers: Object.values(last).flatMap(x => x.slice(-3)) };
+  return JSON.parse(JSON.stringify(slim, (k, v) => (typeof v === 'number' && !Number.isInteger(v) ? +v.toFixed(4) : v))); // 4 decimals: half the size
+}
+// Precomputed (src/classData.js): replaying 60 students on the phone froze the app. Replays only as a fallback.
+export function studentState(id, roll) {
+  const k = id + ':' + roll; if (others[k]) return others[k];
+  return (others[k] = CLASS[id]?.[roll] ?? slimState(replayStudent(id, roll)));
 }
 const STORY_ATT = { 23: 84, 38: 68, 11: 74, 4: 71, 19: 71 };
 export const attendanceOf = roll => STORY_ATT[roll] ?? 76 + (hash(roll + 5) % 22);
